@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4150,
+ "runNumber": 4151,
  "deadlineHit": false,
- "generatedAt": "2026-11-28T16:15:24Z",
- "generatedAtET": "Sat Nov 28, 11:15 AM ET",
+ "generatedAt": "2026-11-28T16:25:23Z",
+ "generatedAtET": "Sat Nov 28, 11:25 AM ET",
  "today": "2026-11-28",
- "lastRunAt": "2026-11-28T16:15:24Z",
+ "lastRunAt": "2026-11-28T16:25:23Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 4.4,
+  "seconds": 2.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,19 +149,20 @@
    "cbb": 818,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 12,
+  "simTeamsUploaded": 1202,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 280 graded",
- "propBot": "ok: 44686 legs graded in 21 days (0 this run), 3612 waiting; researched 298 players, moved 210, kept out 3; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 44686 legs graded in 21 days (0 this run), 3622 waiting; researched 298 players, moved 210, kept out 3; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 19:05Z after 28 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "no games in play",
  "fanduel": "ok: FanDuel lines on 22 cards, 873 player stats, FanDuel-only players on 0 cards; not in the feed (2): LV@CLE, CAR@TB",
- "fanduelDirect": "ok: 22 games, 1822 player markets (23 FanDuel games in odds.json, pulled 2026-11-28T16:15:24Z; 7s)",
+ "fanduelDirect": "ok: 22 games, 1822 player markets (23 FanDuel games in odds.json, pulled 2026-11-28T16:25:23Z; 5s)",
  "espnXref": "ok: 18 FanDuel players added from ESPN rosters on 9 cards {'nba': 1, 'nfl': 17}; 37 stats from game logs, 0 from FanDuel's price only; 8 not on either ESPN roster",
  "errors": [],
  "requests": 1147,
  "failedRequests": 2,
  "retries": 2,
- "seconds": 47.1
+ "seconds": 33.0
 }
