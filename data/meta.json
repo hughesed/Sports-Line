@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4152,
+ "runNumber": 4153,
  "deadlineHit": false,
- "generatedAt": "2026-11-28T16:35:28Z",
- "generatedAtET": "Sat Nov 28, 11:35 AM ET",
+ "generatedAt": "2026-11-28T16:45:29Z",
+ "generatedAtET": "Sat Nov 28, 11:45 AM ET",
  "today": "2026-11-28",
- "lastRunAt": "2026-11-28T16:35:28Z",
+ "lastRunAt": "2026-11-28T16:45:29Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.6,
+  "seconds": 3.5,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,20 @@
    "cbb": 818,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 13,
   "simTeamsUploaded": 1202,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 280 graded",
- "propBot": "ok: 44686 legs graded in 21 days (0 this run), 3651 waiting; researched 298 players, moved 210, kept out 3; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 44686 legs graded in 21 days (0 this run), 3657 waiting; researched 298 players, moved 210, kept out 3; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 19:05Z after 28 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 22 cards, 877 player stats, FanDuel-only players on 0 cards; not in the feed (2): LV@CLE, CAR@TB",
- "fanduelDirect": "ok: 22 games, 1835 player markets (23 FanDuel games in odds.json, pulled 2026-11-28T16:35:28Z; 6s)",
+ "fanduel": "ok: FanDuel lines on 22 cards, 876 player stats, FanDuel-only players on 0 cards; not in the feed (2): LV@CLE, CAR@TB",
+ "fanduelDirect": "ok: 22 games, 1833 player markets (23 FanDuel games in odds.json, pulled 2026-11-28T16:45:29Z; 5s)",
  "espnXref": "ok: 18 FanDuel players added from ESPN rosters on 9 cards {'nba': 1, 'nfl': 17}; 37 stats from game logs, 0 from FanDuel's price only; 8 not on either ESPN roster",
  "errors": [],
- "requests": 1150,
- "failedRequests": 0,
- "retries": 0,
- "seconds": 44.1
+ "requests": 1147,
+ "failedRequests": 2,
+ "retries": 2,
+ "seconds": 49.2
 }
