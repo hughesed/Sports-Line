@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4226,
+ "runNumber": 4227,
  "deadlineHit": false,
- "generatedAt": "2026-11-29T04:35:41Z",
- "generatedAtET": "Sat Nov 28, 11:35 PM ET",
+ "generatedAt": "2026-11-29T04:45:36Z",
+ "generatedAtET": "Sat Nov 28, 11:45 PM ET",
  "today": "2026-11-28",
- "lastRunAt": "2026-11-29T04:35:41Z",
+ "lastRunAt": "2026-11-29T04:45:36Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -60,7 +60,7 @@
    "teamLevel": 0,
    "carried": 6,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 1843,
    "lastFinal": "2026-11-29"
   },
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 6.4,
+  "seconds": 1.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,19 @@
    "cbb": 820,
    "nhl": 32
   },
-  "gamesUploaded": 7,
-  "simTeamsUploaded": 1204,
+  "gamesUploaded": 2,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 285 graded",
- "propBot": "ok: 47390 legs graded in 21 days (122 this run), 3130 waiting; researched 223 players, moved 162, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47390 legs graded in 21 days (0 this run), 3130 waiting; researched 223 players, moved 162, kept out 1; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 07:25Z after 31 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 07:25Z)",
  "fanduel": "ok: FanDuel lines on 23 cards, 746 player stats, FanDuel-only players on 0 cards; not in the feed (1): CAR@TB",
- "fanduelDirect": "ok: 23 games, 1496 player markets (23 FanDuel games in odds.json, pulled 2026-11-29T04:35:41Z; 6s)",
+ "fanduelDirect": "kept (23 FanDuel games in odds.json, pulled 2026-11-29T04:35:41Z; 0s)",
  "espnXref": "ok: 17 FanDuel players added from ESPN rosters on 8 cards {'nfl': 17}; 33 stats from game logs, 0 from FanDuel's price only",
  "errors": [],
- "requests": 1053,
- "failedRequests": 8,
- "retries": 8,
- "seconds": 36.5
+ "requests": 1051,
+ "failedRequests": 10,
+ "retries": 10,
+ "seconds": 31.5
 }
