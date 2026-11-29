@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4241,
+ "runNumber": 4242,
  "deadlineHit": false,
- "generatedAt": "2026-11-29T11:06:09Z",
- "generatedAtET": "Sun Nov 29, 6:06 AM ET",
+ "generatedAt": "2026-11-29T11:36:09Z",
+ "generatedAtET": "Sun Nov 29, 6:36 AM ET",
  "today": "2026-11-29",
- "lastRunAt": "2026-11-29T11:06:09Z",
+ "lastRunAt": "2026-11-29T11:36:09Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -139,7 +139,7 @@
   },
   "calls": 7,
   "failedCalls": 2,
-  "seconds": 5.3,
+  "seconds": 2.6,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,19 +149,19 @@
    "cbb": 820,
    "nhl": 32
   },
-  "gamesUploaded": 13,
+  "gamesUploaded": 12,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 285 graded",
- "propBot": "ok: 45956 legs graded in 21 days (0 this run), 3699 waiting; researched 274 players, moved 207, kept out 8; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (odds feed backing off until 11:36Z after 32 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
+ "propBot": "ok: 45956 legs graded in 21 days (0 this run), 3705 waiting; researched 274 players, moved 207, kept out 8; calibration on: cfb, nba, nfl, nhl",
+ "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NBA: skipped (rate limited); NCAAB: skipped (rate limited); NHL: skipped (rate limited); NCAAF: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-11-29T15:36:27Z",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 23 cards, 1068 player stats, FanDuel-only players on 0 cards; not in the feed (1): CAR@TB",
- "fanduelDirect": "ok: 23 games, 2154 player markets (23 FanDuel games in odds.json, pulled 2026-11-29T11:06:09Z; 7s)",
+ "fanduel": "ok: FanDuel lines on 23 cards, 1074 player stats, FanDuel-only players on 0 cards; not in the feed (1): CAR@TB",
+ "fanduelDirect": "ok: 23 games, 2166 player markets (23 FanDuel games in odds.json, pulled 2026-11-29T11:36:09Z; 4s)",
  "espnXref": "ok: 20 FanDuel players added from ESPN rosters on 11 cards {'nfl': 17, 'nba': 3}; 53 stats from game logs, 0 from FanDuel's price only",
  "errors": [],
  "requests": 1135,
- "failedRequests": 3,
- "retries": 3,
- "seconds": 37.1
+ "failedRequests": 1,
+ "retries": 1,
+ "seconds": 40.7
 }
