@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4238,
+ "runNumber": 4239,
  "deadlineHit": false,
- "generatedAt": "2026-11-29T09:35:57Z",
- "generatedAtET": "Sun Nov 29, 4:35 AM ET",
+ "generatedAt": "2026-11-29T10:06:00Z",
+ "generatedAtET": "Sun Nov 29, 5:06 AM ET",
  "today": "2026-11-29",
- "lastRunAt": "2026-11-29T09:35:57Z",
+ "lastRunAt": "2026-11-29T10:06:00Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 11,
-   "playerLevel": 7,
+   "playerLevel": 8,
    "teamLevel": 0,
-   "carried": 4,
+   "carried": 3,
    "error": null,
    "newFinals": 0,
    "storeGames": 2917,
@@ -139,7 +139,7 @@
   },
   "calls": 7,
   "failedCalls": 2,
-  "seconds": 4.6,
+  "seconds": 4.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,19 +149,19 @@
    "cbb": 820,
    "nhl": 32
   },
-  "gamesUploaded": 13,
+  "gamesUploaded": 11,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 285 graded",
- "propBot": "ok: 45956 legs graded in 21 days (0 this run), 3671 waiting; researched 274 players, moved 207, kept out 8; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 45956 legs graded in 21 days (0 this run), 3694 waiting; researched 274 players, moved 207, kept out 8; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 11:36Z after 32 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
- "oddsLive": "kept (odds feed backing off until 11:36Z)",
+ "oddsLive": "no games in play",
  "fanduel": "ok: FanDuel lines on 23 cards, 1074 player stats, FanDuel-only players on 0 cards; not in the feed (1): CAR@TB",
- "fanduelDirect": "ok: 23 games, 2166 player markets (23 FanDuel games in odds.json, pulled 2026-11-29T09:35:57Z; 8s)",
- "espnXref": "ok: 19 FanDuel players added from ESPN rosters on 10 cards {'nfl': 17, 'nba': 2}; 45 stats from game logs, 0 from FanDuel's price only",
+ "fanduelDirect": "ok: 23 games, 2166 player markets (23 FanDuel games in odds.json, pulled 2026-11-29T10:06:00Z; 8s)",
+ "espnXref": "ok: 20 FanDuel players added from ESPN rosters on 11 cards {'nfl': 17, 'nba': 3}; 53 stats from game logs, 0 from FanDuel's price only",
  "errors": [],
- "requests": 1221,
- "failedRequests": 2,
- "retries": 2,
- "seconds": 54.8
+ "requests": 1222,
+ "failedRequests": 4,
+ "retries": 4,
+ "seconds": 50.2
 }
