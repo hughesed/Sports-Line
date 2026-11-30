@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4346,
+ "runNumber": 4347,
  "deadlineHit": false,
- "generatedAt": "2026-11-30T12:02:36Z",
- "generatedAtET": "Mon Nov 30, 7:02 AM ET",
+ "generatedAt": "2026-11-30T12:32:38Z",
+ "generatedAtET": "Mon Nov 30, 7:32 AM ET",
  "today": "2026-11-30",
- "lastRunAt": "2026-11-30T12:02:36Z",
+ "lastRunAt": "2026-11-30T12:32:38Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 4.4,
+  "seconds": 4.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -150,18 +150,19 @@
    "nhl": 32
   },
   "gamesUploaded": 11,
+  "simTeamsUploaded": 1205,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 295 graded",
- "propBot": "ok: 46951 legs graded in 21 days (0 this run), 2168 waiting; researched 174 players, moved 152, kept out 1; calibration on: cfb, nba, nfl, nhl",
- "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NBA: skipped (rate limited); NCAAB: skipped (rate limited); NHL: skipped (rate limited); NCAAF: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-11-30T16:03:00Z",
+ "propBot": "ok: 46951 legs graded in 21 days (0 this run), 2172 waiting; researched 174 players, moved 152, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (odds feed backing off until 16:03Z after 39 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "no games in play",
  "fanduel": "ok: FanDuel lines on 18 cards, 729 player stats, FanDuel-only players on 0 cards; not in the feed (2): RID@CONN, SEMO@WICH",
- "fanduelDirect": "ok: 18 games, 1438 player markets (18 FanDuel games in odds.json, pulled 2026-11-30T12:02:36Z; 4s)",
- "espnXref": "ok: 9 FanDuel players added from ESPN rosters on 5 cards {'nhl': 3, 'nba': 3, 'nfl': 3}; 33 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
+ "fanduelDirect": "ok: 18 games, 1438 player markets (18 FanDuel games in odds.json, pulled 2026-11-30T12:32:38Z; 4s)",
+ "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 3 cards {'nba': 3, 'nfl': 3}; 24 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "errors": [],
- "requests": 504,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 52.3
+ "requests": 500,
+ "failedRequests": 5,
+ "retries": 5,
+ "seconds": 34.9
 }
