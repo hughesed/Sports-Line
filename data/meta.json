@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4358,
+ "runNumber": 4359,
  "deadlineHit": false,
- "generatedAt": "2026-11-30T16:29:51Z",
- "generatedAtET": "Mon Nov 30, 11:29 AM ET",
+ "generatedAt": "2026-11-30T16:39:55Z",
+ "generatedAtET": "Mon Nov 30, 11:39 AM ET",
  "today": "2026-11-30",
- "lastRunAt": "2026-11-30T16:29:51Z",
+ "lastRunAt": "2026-11-30T16:39:55Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.7,
+  "seconds": 5.6,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,20 @@
    "cbb": 821,
    "nhl": 32
   },
-  "gamesUploaded": 5,
+  "gamesUploaded": 11,
   "simTeamsUploaded": 1205,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 295 graded",
- "propBot": "ok: 46951 legs graded in 21 days (0 this run), 2306 waiting; researched 177 players, moved 154, kept out 3; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 46951 legs graded in 21 days (0 this run), 2342 waiting; researched 181 players, moved 157, kept out 3; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 20:10Z after 40 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 18 cards, 748 player stats, FanDuel-only players on 0 cards; not in the feed (2): RID@CONN, SEMO@WICH",
- "fanduelDirect": "kept (18 FanDuel games in odds.json, pulled 2026-11-30T16:20:01Z; 0s)",
- "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 3 cards {'nba': 2, 'nfl': 3}; 13 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
+ "fanduel": "ok: FanDuel lines on 18 cards, 760 player stats, FanDuel-only players on 0 cards; not in the feed (2): RID@CONN, SEMO@WICH",
+ "fanduelDirect": "ok: 18 games, 1454 player markets (18 FanDuel games in odds.json, pulled 2026-11-30T16:39:55Z; 6s)",
+ "espnXref": "ok: 9 FanDuel players added from ESPN rosters on 5 cards {'nhl': 2, 'nba': 4, 'nfl': 3}; 25 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "errors": [],
- "requests": 503,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 30.7
+ "requests": 510,
+ "failedRequests": 5,
+ "retries": 5,
+ "seconds": 38.8
 }
