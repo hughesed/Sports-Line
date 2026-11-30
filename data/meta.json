@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4375,
+ "runNumber": 4376,
  "deadlineHit": false,
- "generatedAt": "2026-11-30T19:18:22Z",
- "generatedAtET": "Mon Nov 30, 2:18 PM ET",
+ "generatedAt": "2026-11-30T19:28:26Z",
+ "generatedAtET": "Mon Nov 30, 2:28 PM ET",
  "today": "2026-11-30",
- "lastRunAt": "2026-11-30T19:18:22Z",
+ "lastRunAt": "2026-11-30T19:28:26Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 14,
-   "playerLevel": 5,
+   "playerLevel": 6,
    "teamLevel": 0,
-   "carried": 9,
+   "carried": 8,
    "error": null,
    "newFinals": 0,
    "storeGames": 2927,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 2.8,
+  "seconds": 4.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,19 @@
    "cbb": 821,
    "nhl": 32
   },
-  "gamesUploaded": 10,
-  "simTeamsUploaded": 1205,
+  "gamesUploaded": 5,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 295 graded",
- "propBot": "ok: 46951 legs graded in 21 days (0 this run), 2439 waiting; researched 170 players, moved 145, kept out 6; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 46951 legs graded in 21 days (0 this run), 2440 waiting; researched 169 players, moved 144, kept out 7; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 20:10Z after 40 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 20:10Z)",
  "fanduel": "ok: FanDuel lines on 20 cards, 592 player stats, FanDuel-only players on 0 cards; not in the feed (2): RID@CONN, SEMO@WICH",
- "fanduelDirect": "ok: 20 games, 1140 player markets (22 FanDuel games in odds.json, pulled 2026-11-30T19:18:22Z; 3s)",
+ "fanduelDirect": "kept (22 FanDuel games in odds.json, pulled 2026-11-30T19:18:22Z; 0s)",
  "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "errors": [],
- "requests": 480,
+ "requests": 485,
  "failedRequests": 7,
  "retries": 7,
- "seconds": 30.1
+ "seconds": 33.0
 }
