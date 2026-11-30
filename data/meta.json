@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4301,
+ "runNumber": 4302,
  "deadlineHit": false,
- "generatedAt": "2026-11-30T00:04:13Z",
- "generatedAtET": "Sun Nov 29, 7:04 PM ET",
+ "generatedAt": "2026-11-30T00:14:15Z",
+ "generatedAtET": "Sun Nov 29, 7:14 PM ET",
  "today": "2026-11-29",
- "lastRunAt": "2026-11-30T00:04:13Z",
+ "lastRunAt": "2026-11-30T00:14:15Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -16,8 +16,8 @@
    "teamLevel": 0,
    "carried": 3,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 459,
+   "newFinals": 1,
+   "storeGames": 460,
    "lastFinal": "2026-11-29"
   },
   "wnba": {
@@ -71,7 +71,7 @@
    "teamLevel": 6,
    "carried": 5,
    "error": null,
-   "newFinals": 2,
+   "newFinals": 0,
    "storeGames": 7925,
    "lastFinal": "2026-11-29"
   },
@@ -111,20 +111,20 @@
   "sched": 314,
   "pastp": 17,
   "predictions": 1229,
-  "graded": 1143,
-  "storeGames": 16406
+  "graded": 1144,
+  "storeGames": 16407
  },
  "calibration": {
   "slopes": {
    "cfb": 0.8731,
-   "nfl": 1.1369,
+   "nfl": 1.1374,
    "nhl": 1.0178,
    "nba": 1.1114,
    "cbb": 0.935
   },
-  "graded": 1143,
+  "graded": 1144,
   "accML": 0.665,
-  "accBook": 0.661
+  "accBook": 0.662
  },
  "social": {
   "enabled": true,
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.9,
+  "seconds": 1.7,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -154,15 +154,15 @@
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 288 graded",
- "propBot": "ok: 47769 legs graded in 21 days (0 this run), 3130 waiting; researched 122 players, moved 98, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47927 legs graded in 21 days (158 this run), 2962 waiting; researched 122 players, moved 98, kept out 1; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 03:44Z after 36 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 03:44Z)",
  "fanduel": "ok: FanDuel lines on 14 cards, 293 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@GS, SEMO@WICH",
- "fanduelDirect": "ok: 14 games, 525 player markets (15 FanDuel games in odds.json, pulled 2026-11-30T00:04:13Z; 3s)",
+ "fanduelDirect": "ok: 14 games, 534 player markets (15 FanDuel games in odds.json, pulled 2026-11-30T00:14:15Z; 3s)",
  "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "errors": [],
- "requests": 440,
+ "requests": 442,
  "failedRequests": 6,
  "retries": 6,
- "seconds": 24.1
+ "seconds": 25.3
 }
