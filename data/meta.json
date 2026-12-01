@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4430,
+ "runNumber": 4431,
  "deadlineHit": false,
- "generatedAt": "2026-12-01T04:30:24Z",
- "generatedAtET": "Mon Nov 30, 11:30 PM ET",
+ "generatedAt": "2026-12-01T04:40:15Z",
+ "generatedAtET": "Mon Nov 30, 11:40 PM ET",
  "today": "2026-11-30",
- "lastRunAt": "2026-12-01T04:30:24Z",
+ "lastRunAt": "2026-12-01T04:40:15Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 9,
   "failedCalls": 2,
-  "seconds": 6.2,
+  "seconds": 3.7,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,7 +149,7 @@
    "cbb": 822,
    "nhl": 32
   },
-  "gamesUploaded": 3,
+  "gamesUploaded": 0,
   "simTeamsUploaded": 1206,
   "configured": true
  },
@@ -158,11 +158,11 @@
  "odds": "kept (odds feed backing off until 08:20Z after 43 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 08:20Z)",
  "fanduel": "ok: FanDuel lines on 21 cards, 338 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
- "fanduelDirect": "ok: 21 games, 605 player markets (22 FanDuel games in odds.json, pulled 2026-12-01T04:30:24Z; 5s)",
+ "fanduelDirect": "kept (22 FanDuel games in odds.json, pulled 2026-12-01T04:30:24Z; 0s)",
  "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 30 not on either ESPN roster",
  "errors": [],
- "requests": 473,
- "failedRequests": 15,
- "retries": 15,
- "seconds": 28.3
+ "requests": 432,
+ "failedRequests": 17,
+ "retries": 17,
+ "seconds": 27.7
 }
