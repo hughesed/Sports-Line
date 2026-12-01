@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4466,
+ "runNumber": 4467,
  "deadlineHit": false,
- "generatedAt": "2026-12-01T17:45:38Z",
- "generatedAtET": "Tue Dec 1, 12:45 PM ET",
+ "generatedAt": "2026-12-01T17:55:40Z",
+ "generatedAtET": "Tue Dec 1, 12:55 PM ET",
  "today": "2026-12-01",
- "lastRunAt": "2026-12-01T17:45:38Z",
+ "lastRunAt": "2026-12-01T17:55:40Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 4.1,
+  "seconds": 4.0,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,19 @@
    "cbb": 822,
    "nhl": 32
   },
-  "gamesUploaded": 11,
-  "simTeamsUploaded": 1206,
+  "gamesUploaded": 6,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 302 graded",
- "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2368 waiting; researched 217 players, moved 199, kept out 8; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2368 waiting; researched 217 players, moved 199, kept out 9; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 20:35Z after 46 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 20:35Z)",
  "fanduel": "ok: FanDuel lines on 22 cards, 876 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
- "fanduelDirect": "ok: 22 games, 1661 player markets (27 FanDuel games in odds.json, pulled 2026-12-01T17:45:38Z; 5s)",
- "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 4 cards {'nba': 5}; 20 stats from game logs, 0 from FanDuel's price only; 34 not on either ESPN roster",
+ "fanduelDirect": "kept (27 FanDuel games in odds.json, pulled 2026-12-01T17:45:38Z; 0s)",
+ "espnXref": "ok: 4 FanDuel players added from ESPN rosters on 3 cards {'nba': 4}; 17 stats from game logs, 0 from FanDuel's price only; 34 not on either ESPN roster",
  "errors": [],
- "requests": 597,
+ "requests": 596,
  "failedRequests": 9,
  "retries": 9,
- "seconds": 42.4
+ "seconds": 32.2
 }
