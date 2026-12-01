@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4491,
+ "runNumber": 4492,
  "deadlineHit": false,
- "generatedAt": "2026-12-01T21:56:38Z",
- "generatedAtET": "Tue Dec 1, 4:56 PM ET",
+ "generatedAt": "2026-12-01T22:06:41Z",
+ "generatedAtET": "Tue Dec 1, 5:06 PM ET",
  "today": "2026-12-01",
- "lastRunAt": "2026-12-01T21:56:38Z",
+ "lastRunAt": "2026-12-01T22:06:41Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 13,
-   "playerLevel": 8,
+   "playerLevel": 7,
    "teamLevel": 0,
-   "carried": 5,
+   "carried": 6,
    "error": null,
    "newFinals": 0,
    "storeGames": 2934,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 6,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 4.4,
+  "seconds": 3.3,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,19 +149,19 @@
    "cbb": 822,
    "nhl": 32
   },
-  "gamesUploaded": 0,
+  "gamesUploaded": 12,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 302 graded",
- "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2507 waiting; researched 218 players, moved 200, kept out 8; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2521 waiting; researched 219 players, moved 200, kept out 8; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 00:36Z after 47 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 00:36Z)",
- "fanduel": "ok: FanDuel lines on 22 cards, 887 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
- "fanduelDirect": "kept (27 FanDuel games in odds.json, pulled 2026-12-01T21:46:34Z; 0s)",
- "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 8 stats from game logs, 0 from FanDuel's price only; 38 not on either ESPN roster",
+ "fanduel": "ok: FanDuel lines on 21 cards, 842 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
+ "fanduelDirect": "ok: 21 games, 1615 player markets (27 FanDuel games in odds.json, pulled 2026-12-01T22:06:41Z; 5s)",
+ "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 4 stats from game logs, 0 from FanDuel's price only; 38 not on either ESPN roster",
  "errors": [],
- "requests": 603,
+ "requests": 596,
  "failedRequests": 9,
  "retries": 9,
- "seconds": 32.3
+ "seconds": 42.2
 }
