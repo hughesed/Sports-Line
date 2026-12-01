@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4444,
+ "runNumber": 4445,
  "deadlineHit": false,
- "generatedAt": "2026-12-01T10:04:41Z",
- "generatedAtET": "Tue Dec 1, 5:04 AM ET",
+ "generatedAt": "2026-12-01T10:34:43Z",
+ "generatedAtET": "Tue Dec 1, 5:34 AM ET",
  "today": "2026-12-01",
- "lastRunAt": "2026-12-01T10:04:41Z",
+ "lastRunAt": "2026-12-01T10:34:43Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 13,
-   "playerLevel": 8,
+   "playerLevel": 7,
    "teamLevel": 0,
-   "carried": 5,
+   "carried": 6,
    "error": null,
    "newFinals": 0,
    "storeGames": 2934,
@@ -139,7 +139,7 @@
   },
   "calls": 7,
   "failedCalls": 2,
-  "seconds": 4.0,
+  "seconds": 3.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,19 +149,19 @@
    "cbb": 822,
    "nhl": 32
   },
-  "gamesUploaded": 14,
+  "gamesUploaded": 9,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 302 graded",
- "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2125 waiting; researched 201 players, moved 184, kept out 7; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2187 waiting; researched 202 players, moved 185, kept out 7; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 12:34Z after 44 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 21 cards, 812 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
- "fanduelDirect": "ok: 21 games, 1549 player markets (22 FanDuel games in odds.json, pulled 2026-12-01T10:04:41Z; 5s)",
+ "fanduel": "ok: FanDuel lines on 21 cards, 835 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
+ "fanduelDirect": "ok: 21 games, 1595 player markets (22 FanDuel games in odds.json, pulled 2026-12-01T10:34:43Z; 5s)",
  "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 8 stats from game logs, 0 from FanDuel's price only; 34 not on either ESPN roster",
  "errors": [],
- "requests": 562,
- "failedRequests": 18,
- "retries": 18,
- "seconds": 39.2
+ "requests": 563,
+ "failedRequests": 13,
+ "retries": 13,
+ "seconds": 36.2
 }
