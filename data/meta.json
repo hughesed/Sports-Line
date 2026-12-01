@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4501,
+ "runNumber": 4502,
  "deadlineHit": false,
- "generatedAt": "2026-12-01T23:36:59Z",
- "generatedAtET": "Tue Dec 1, 6:36 PM ET",
+ "generatedAt": "2026-12-01T23:42:27Z",
+ "generatedAtET": "Tue Dec 1, 6:42 PM ET",
  "today": "2026-12-01",
- "lastRunAt": "2026-12-01T23:36:59Z",
+ "lastRunAt": "2026-12-01T23:42:27Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -110,7 +110,7 @@
   "window": 554,
   "sched": 385,
   "pastp": 16,
-  "predictions": 1262,
+  "predictions": 1263,
   "graded": 1183,
   "storeGames": 16455
  },
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 7.4,
+  "seconds": 5.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,20 @@
    "cbb": 822,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 6,
   "simTeamsUploaded": 1206,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 302 graded",
- "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2742 waiting; researched 222 players, moved 202, kept out 7; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47277 legs graded in 21 days (0 this run), 2747 waiting; researched 222 players, moved 202, kept out 6; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 00:36Z after 47 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 00:36Z)",
- "fanduel": "ok: FanDuel lines on 21 cards, 926 player stats, FanDuel-only players on 0 cards; not in the feed (2): LAC@PHX, KC@LAR",
- "fanduelDirect": "ok: 21 games, 1767 player markets (26 FanDuel games in odds.json, pulled 2026-12-01T23:36:59Z; 7s)",
+ "fanduel": "ok: FanDuel lines on 21 cards, 926 player stats, FanDuel-only players on 0 cards; not in the feed (3): UNI@KU, LAC@PHX, KC@LAR",
+ "fanduelDirect": "kept (26 FanDuel games in odds.json, pulled 2026-12-01T23:36:59Z; 0s)",
  "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 38 not on either ESPN roster",
  "errors": [],
  "requests": 608,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 41.8
+ "failedRequests": 9,
+ "retries": 9,
+ "seconds": 37.5
 }
