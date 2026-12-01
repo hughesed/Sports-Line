@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4405,
+ "runNumber": 4406,
  "deadlineHit": false,
- "generatedAt": "2026-12-01T00:19:25Z",
- "generatedAtET": "Mon Nov 30, 7:19 PM ET",
+ "generatedAt": "2026-12-01T00:29:28Z",
+ "generatedAtET": "Mon Nov 30, 7:29 PM ET",
  "today": "2026-11-30",
- "lastRunAt": "2026-12-01T00:19:25Z",
+ "lastRunAt": "2026-12-01T00:29:28Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.3,
+  "seconds": 5.8,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,20 +149,20 @@
    "cbb": 821,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 15,
   "simTeamsUploaded": 1205,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 295 graded",
- "propBot": "ok: 46982 legs graded in 21 days (0 this run), 3107 waiting; researched 197 players, moved 170, kept out 0; calibration on: cfb, nba, nfl, nhl",
- "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NBA: skipped (rate limited); NCAAB: skipped (rate limited); NHL: skipped (rate limited); NCAAF: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-12-01T04:19:40Z",
+ "propBot": "ok: 46982 legs graded in 21 days (0 this run), 3118 waiting; researched 197 players, moved 170, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (odds feed backing off until 04:19Z after 42 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 04:19Z)",
  "fanduel": "ok: FanDuel lines on 20 cards, 721 player stats, FanDuel-only players on 0 cards; not in the feed (1): SEMO@WICH",
- "fanduelDirect": "ok: 20 games, 1280 player markets (20 FanDuel games in odds.json, pulled 2026-12-01T00:19:25Z; 5s)",
+ "fanduelDirect": "ok: 20 games, 1280 player markets (20 FanDuel games in odds.json, pulled 2026-12-01T00:29:28Z; 6s)",
  "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 3 cards {'nba': 2, 'nfl': 3}; 12 stats from game logs, 0 from FanDuel's price only",
  "errors": [],
- "requests": 521,
+ "requests": 518,
  "failedRequests": 12,
  "retries": 12,
- "seconds": 41.1
+ "seconds": 40.8
 }
