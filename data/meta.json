@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4520,
+ "runNumber": 4521,
  "deadlineHit": false,
- "generatedAt": "2026-12-02T02:43:04Z",
- "generatedAtET": "Tue Dec 1, 9:43 PM ET",
+ "generatedAt": "2026-12-02T02:53:08Z",
+ "generatedAtET": "Tue Dec 1, 9:53 PM ET",
  "today": "2026-12-01",
- "lastRunAt": "2026-12-02T02:43:04Z",
+ "lastRunAt": "2026-12-02T02:53:08Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -44,8 +44,8 @@
   },
   "nba": {
    "status": "ok",
-   "games": 6,
-   "playerLevel": 2,
+   "games": 9,
+   "playerLevel": 5,
    "teamLevel": 0,
    "carried": 4,
    "error": null,
@@ -66,23 +66,23 @@
   },
   "cbb": {
    "status": "ok",
-   "games": 19,
+   "games": 20,
    "playerLevel": 0,
-   "teamLevel": 6,
-   "carried": 13,
+   "teamLevel": 8,
+   "carried": 12,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 7983,
+   "newFinals": 5,
+   "storeGames": 7988,
    "lastFinal": "2026-12-02"
   },
   "nhl": {
    "status": "ok",
-   "games": 7,
+   "games": 8,
    "playerLevel": 0,
-   "teamLevel": 4,
-   "carried": 3,
+   "teamLevel": 2,
+   "carried": 6,
    "error": null,
-   "newFinals": 3,
+   "newFinals": 0,
    "storeGames": 440,
    "lastFinal": "2026-12-02"
   },
@@ -104,15 +104,15 @@
   }
  },
  "counts": {
-  "slate": 33,
-  "playerCards": 13,
-  "teamCards": 20,
+  "slate": 38,
+  "playerCards": 16,
+  "teamCards": 22,
   "window": 554,
   "sched": 385,
   "pastp": 16,
-  "predictions": 1272,
-  "graded": 1191,
-  "storeGames": 16495
+  "predictions": 1276,
+  "graded": 1193,
+  "storeGames": 16500
  },
  "calibration": {
   "slopes": {
@@ -120,10 +120,10 @@
    "nfl": 1.1254,
    "nhl": 1.0359,
    "nba": 1.0753,
-   "cbb": 0.9498
+   "cbb": 0.9664
   },
-  "graded": 1191,
-  "accML": 0.667,
+  "graded": 1193,
+  "accML": 0.666,
   "accBook": 0.663
  },
  "social": {
@@ -139,30 +139,30 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.7,
+  "seconds": 6.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
    "wnba": 15,
    "mlb": 30,
    "cfb": 245,
-   "cbb": 824,
+   "cbb": 825,
    "nhl": 32
   },
-  "gamesUploaded": 14,
-  "simTeamsUploaded": 1208,
+  "gamesUploaded": 15,
+  "simTeamsUploaded": 1209,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 304 graded",
- "propBot": "ok: 47978 legs graded in 21 days (80 this run), 3016 waiting; researched 125 players, moved 118, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47978 legs graded in 21 days (0 this run), 3021 waiting; researched 125 players, moved 118, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 04:42Z after 48 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 04:42Z)",
- "fanduel": "ok: FanDuel lines on 10 cards, 638 player stats, FanDuel-only players on 0 cards; not in the feed (1): KC@LAR",
- "fanduelDirect": "ok: 10 games, 1151 player markets (14 FanDuel games in odds.json, pulled 2026-12-02T02:43:04Z; 4s)",
- "espnXref": "ok: 30 FanDuel players added from ESPN rosters on 3 cards {'nhl': 30}; 82 stats from game logs, 0 from FanDuel's price only",
+ "fanduel": "ok: FanDuel lines on 16 cards, 638 player stats, FanDuel-only players on 0 cards; not in the feed (1): KC@LAR",
+ "fanduelDirect": "ok: 16 games, 1165 player markets (18 FanDuel games in odds.json, pulled 2026-12-02T02:53:08Z; 5s)",
+ "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
  "errors": [],
- "requests": 452,
+ "requests": 517,
  "failedRequests": 7,
  "retries": 7,
- "seconds": 27.7
+ "seconds": 39.4
 }
