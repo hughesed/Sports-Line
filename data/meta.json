@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4564,
+ "runNumber": 4565,
  "deadlineHit": false,
- "generatedAt": "2026-12-02T17:21:04Z",
- "generatedAtET": "Wed Dec 2, 12:21 PM ET",
+ "generatedAt": "2026-12-02T17:31:06Z",
+ "generatedAtET": "Wed Dec 2, 12:31 PM ET",
  "today": "2026-12-02",
- "lastRunAt": "2026-12-02T17:21:04Z",
+ "lastRunAt": "2026-12-02T17:31:06Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 5.9,
+  "seconds": 2.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -150,19 +150,18 @@
    "nhl": 32
   },
   "gamesUploaded": 11,
-  "simTeamsUploaded": 1209,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 310 graded",
- "propBot": "ok: 48089 legs graded in 21 days (0 this run), 2634 waiting; researched 147 players, moved 132, kept out 7; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 48089 legs graded in 21 days (0 this run), 2642 waiting; researched 147 players, moved 132, kept out 7; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 21:11Z after 52 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 21:11Z)",
  "fanduel": "ok: FanDuel lines on 18 cards, 760 player stats, FanDuel-only players on 0 cards; not in the feed (6): FLA@TOR, NJ@OTT, COL@DET, SJ@NYR, CBJ@CAR, KC@LAR",
- "fanduelDirect": "kept (21 FanDuel games in odds.json, pulled 2026-12-02T17:11:00Z; 0s)",
+ "fanduelDirect": "ok: 18 games, 1473 player markets (21 FanDuel games in odds.json, pulled 2026-12-02T17:31:06Z; 4s)",
  "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 8 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
  "errors": [],
- "requests": 478,
- "failedRequests": 2,
- "retries": 2,
- "seconds": 31.3
+ "requests": 479,
+ "failedRequests": 0,
+ "retries": 0,
+ "seconds": 32.7
 }
