@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4663,
+ "runNumber": 4664,
  "deadlineHit": false,
- "generatedAt": "2026-12-03T17:10:53Z",
- "generatedAtET": "Thu Dec 3, 12:10 PM ET",
+ "generatedAt": "2026-12-03T17:20:56Z",
+ "generatedAtET": "Thu Dec 3, 12:20 PM ET",
  "today": "2026-12-03",
- "lastRunAt": "2026-12-03T17:10:53Z",
+ "lastRunAt": "2026-12-03T17:20:56Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.7,
+  "seconds": 4.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,19 +149,20 @@
    "cbb": 827,
    "nhl": 32
   },
-  "gamesUploaded": 3,
+  "gamesUploaded": 11,
+  "simTeamsUploaded": 1211,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 321 graded",
- "propBot": "ok: 48893 legs graded in 21 days (0 this run), 1679 waiting; researched 165 players, moved 138, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 48893 legs graded in 21 days (0 this run), 1688 waiting; researched 166 players, moved 139, kept out 2; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 81 of ~76 events; month 81 of 2200)",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 16 cards, 571 player stats, FanDuel-only players on 0 cards; not in the feed (8): LT@GASO, PHI@ATL, TTU@UTAH, SDSU@BOIS, NDSU@UNM, SA@DAL...",
- "fanduelDirect": "kept (20 FanDuel games in odds.json, pulled 2026-12-03T17:00:49Z; 0s)",
- "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 1 cards {'nfl': 5}; 10 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
+ "fanduel": "ok: FanDuel lines on 16 cards, 572 player stats, FanDuel-only players on 0 cards; not in the feed (8): LT@GASO, PHI@ATL, TTU@UTAH, SDSU@BOIS, NDSU@UNM, SA@DAL...",
+ "fanduelDirect": "ok: 16 games, 1007 player markets (20 FanDuel games in odds.json, pulled 2026-12-03T17:20:56Z; 3s)",
+ "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 2 cards {'nfl': 5, 'cfb': 1}; 11 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
  "errors": [],
- "requests": 454,
+ "requests": 456,
  "failedRequests": 13,
  "retries": 13,
- "seconds": 29.1
+ "seconds": 38.1
 }
