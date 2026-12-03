@@ -67,6 +67,7 @@ def main():
           const bs=[...d.querySelectorAll('[data-tok]')], of=re=>bs.filter(b=>re.test(b.getAttribute('data-tok'))).map(b=>b.disabled);
           return {n:bs.length, over:of(/:over$/), under:of(/:under$/), rungs:of(/:m:/), note:d.textContent.indexOf('unders only')>=0}; }""", [gid, Cn["id"]])
         check("new-team rule: on his game card the Over and X+ buttons are off, Under stays on, and the card says why", ov["over"] and all(ov["over"]) and all(ov["rungs"]) and not any(ov["under"]) and ov["note"], ov)
+        if pg.locator('[data-act="htab"][data-k="bot"]').count(): pg.locator('[data-act="htab"][data-k="bot"]').first.click(); pg.wait_for_timeout(200)   # home tabs (2026-12-03): the Prop bot is on the Bot tab
         txt = pg.inner_text("#app")
         check("home: the Prop bot section is on the page", "Prop bot" in txt)
         pg.locator('details[data-fold="bot"] > summary').click(); pg.wait_for_timeout(300)

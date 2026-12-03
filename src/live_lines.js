@@ -70,7 +70,7 @@ function llLinesSec(g){
 }
 /* the SGP builder belongs to pregame lines; once the game is on, bets are made on the Live tab */
 function llDrawerPart(g,open){
-  if(llState(g)==='pre') return '<button class="drawerbtn" data-act="drawer" data-gid="'+g.id+'" aria-expanded="'+open+'"><span>SGP builder</span><span class="mono">'+countSelections(g)+' selections '+(open?'(hide)':'(open)')+'</span></button>'+(open?drawer(g):'');
+  if(llState(g)==='pre') return '<button class="drawerbtn" data-act="drawer" data-gid="'+g.id+'" aria-expanded="'+open+'"><span>Same game parlay builder</span><span class="mono">'+(open?'Close ✕':countSelections(g)+' bets ›')+'</span></button>'+(open?drawer(g):'');
   return '<button class="drawerbtn" data-act="view" data-k="live" data-gid="'+esc(g.id)+'"><span>Watch &amp; bet this game live</span><span class="mono">Open game ›</span></button>';
 }
 /* keep the score and live lines fresh in place (no full redraw): every few seconds, only the cards whose text changed */

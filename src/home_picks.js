@@ -141,8 +141,8 @@ function hpLeg(tok){ const p=String(tok).split(':'); const g=G[p[1]]; if(!g) ret
 /* games from the selected day through the next 3 days (a Friday home screen still shows Sunday's NFL slate) */
 function hpInWin(g){ if(!g.day) return true; const a=Date.parse(S.date+'T12:00:00Z'), d=Date.parse(g.day+'T12:00:00Z'); return d>=a&&d<=a+3*864e5; }
 /* ---------- same-game parlays ---------- */
-const HP_SIZES=[[2,0.64],[4,0.58],[8,0.54]];     // legs wanted, and the lowest chance a leg may have to be used
-const HP_MIN_ALL=0.28;                            // a same-game parlay is only built or shown when its all-hit chance is at least this; a leg that would pull it below is left out, so a big parlay may have fewer legs
+const HP_SIZES=[[2,0.66],[4,0.60],[8,0.56]];     // legs wanted, and the lowest chance a leg may have to be used (raised 2 points each on 2026-12-03: the 60-70% band landed ~6 points under what it said)
+const HP_MIN_ALL=0.30;                            // a same-game parlay is only built or shown when its all-hit chance is at least this; a leg that would pull it below is left out, so a big parlay may have fewer legs
 /* what kind of bet a leg is, for mixing: a team side (moneyline / spread), the game total, a player over/under, or a stat threshold ("60+ rush yds") */
 const hpCat=l=>(l.kind==='ml'||l.kind==='spr')?'side':l.kind==='tot'?'total':l.kind==='tt'?'tteam':l.floor?'floor':l.kind==='alt'?'alt':'ou';
 const hpIsUnder=l=>!!(l.spec&&(l.spec.dir==='under'||l.spec.dir==='lt'));

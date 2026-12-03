@@ -11,9 +11,9 @@
    graded leg by leg as each game finishes. The graded legs feed back into the chance of future legs. Practice only. */
 const PL={sport:null,size:4,cache:{},todo:{},view:{},learn:null,learnV:-1};
 const PL_SIZES=[
-  {n:4, min:4, max:4, floor:0.68,add:0.68,maxStat:2,maxGame:2,tab:'4 legs'},
-  {n:8, min:7, max:8, floor:0.64,add:0.64,maxStat:3,maxGame:3,tab:'8 legs'},
-  {n:12,min:12,max:15,floor:0.60,add:0.68,maxStat:4,maxGame:4,tab:'12–15 legs'},
+  {n:4, min:4, max:4, floor:0.70,add:0.70,maxStat:2,maxGame:2,tab:'4 legs'},          // floors +2 points on 2026-12-03 (less risk)
+  {n:8, min:7, max:8, floor:0.66,add:0.66,maxStat:3,maxGame:3,tab:'8 legs'},
+  {n:12,min:12,max:15,floor:0.62,add:0.70,maxStat:4,maxGame:4,tab:'12–15 legs'},
   {n:6, min:5, max:6, floor:0.86,add:0.86,maxStat:4,maxGame:2,tab:'Floor 6',onlyFloor:true}];
 const PL_ORDER=['nfl','cfb','nba','wnba','cbb','mlb','nhl','soccer'];
 const PL_MAXVER=3;                                       // most stacks written down per sport and size in one day
