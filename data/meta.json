@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4635,
+ "runNumber": 4636,
  "deadlineHit": false,
- "generatedAt": "2026-12-03T05:29:46Z",
- "generatedAtET": "Thu Dec 3, 12:29 AM ET",
+ "generatedAt": "2026-12-03T05:59:46Z",
+ "generatedAtET": "Thu Dec 3, 12:59 AM ET",
  "today": "2026-12-03",
- "lastRunAt": "2026-12-03T05:29:46Z",
+ "lastRunAt": "2026-12-03T05:59:46Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -46,8 +46,8 @@
    "status": "ok",
    "games": 7,
    "playerLevel": 0,
-   "teamLevel": 5,
-   "carried": 2,
+   "teamLevel": 3,
+   "carried": 4,
    "error": null,
    "newFinals": 0,
    "storeGames": 2952,
@@ -72,7 +72,7 @@
    "carried": 11,
    "error": null,
    "newFinals": 1,
-   "storeGames": 8080,
+   "storeGames": 8081,
    "lastFinal": "2026-12-03"
   },
   "nhl": {
@@ -82,7 +82,7 @@
    "teamLevel": 0,
    "carried": 9,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 449,
    "lastFinal": "2026-12-03"
   },
@@ -105,14 +105,14 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 14,
-  "teamCards": 24,
-  "window": 535,
+  "playerCards": 15,
+  "teamCards": 23,
+  "window": 536,
   "sched": 312,
   "pastp": 15,
   "predictions": 1315,
-  "graded": 1232,
-  "storeGames": 16617
+  "graded": 1233,
+  "storeGames": 16618
  },
  "calibration": {
   "slopes": {
@@ -120,24 +120,26 @@
    "nfl": 1.1254,
    "nhl": 1.0725,
    "nba": 1.0191,
-   "cbb": 0.9485
+   "cbb": 0.9484
   },
-  "graded": 1232,
+  "graded": 1233,
   "accML": 0.664,
   "accBook": 0.661
  },
  "social": {
   "enabled": true,
-  "errors": [],
+  "errors": [
+   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
+  ],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 3,
-  "failedCalls": 0,
-  "seconds": 1.5,
+  "calls": 10,
+  "failedCalls": 2,
+  "seconds": 7.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -147,18 +149,20 @@
    "cbb": 827,
    "nhl": 32
   },
+  "gamesUploaded": 8,
+  "simTeamsUploaded": 1211,
   "configured": true
  },
- "firstBasket": "2 new snapshots, 0 graded, wnba 6 graded, nba 320 graded",
- "propBot": "ok: 48893 legs graded in 21 days (33 this run), 878 waiting; researched 114 players, moved 95, kept out 1; calibration on: cfb, nba, nfl, nhl",
- "odds": "ok: 26 events; soccer {'UEFA_CHAMPIONS_LEAGUE': 0, 'MLS': 'skipped (time)', 'EPL': 'skipped (time)', 'LA_LIGA': 'skipped (time)', 'BUNDESLIGA': 'skipped (time)', 'IT_SERIE_A': 'skipped (time)', 'FR_LIGUE_1': 'skipped (time)', 'LIGA_MX': 'skipped (time)'}",
- "oddsLive": "ok: 2 in-play events (2 live, 2 with FanDuel lines)",
- "fanduel": "ok: FanDuel lines on 17 cards, 308 player stats, FanDuel-only players on 0 cards; not in the feed (7): JXST@LIB, LT@GASO, PHI@ATL, TTU@UTAH, SDSU@BOIS, NDSU@UNM...",
- "fanduelDirect": "ok: 17 games, 479 player markets (19 FanDuel games in odds.json, pulled 2026-12-03T05:29:46Z; 5s)",
- "espnXref": "ok: 15 FanDuel players added from ESPN rosters on 3 cards {'nba': 10, 'nfl': 5}; 81 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
+ "firstBasket": "1 new snapshots, 0 graded, wnba 6 graded, nba 320 graded",
+ "propBot": "ok: 48893 legs graded in 21 days (0 this run), 1237 waiting; researched 134 players, moved 113, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (30 min old, pulls every 240 min)",
+ "oddsLive": "ok: 1 in-play events (1 live, 1 with FanDuel lines)",
+ "fanduel": "ok: FanDuel lines on 17 cards, 452 player stats, FanDuel-only players on 0 cards; not in the feed (7): JXST@LIB, LT@GASO, PHI@ATL, TTU@UTAH, SDSU@BOIS, NDSU@UNM...",
+ "fanduelDirect": "ok: 17 games, 763 player markets (19 FanDuel games in odds.json, pulled 2026-12-03T05:59:46Z; 5s)",
+ "espnXref": "ok: 25 FanDuel players added from ESPN rosters on 4 cards {'nba': 20, 'nfl': 5}; 154 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "errors": [],
- "requests": 379,
+ "requests": 401,
  "failedRequests": 13,
  "retries": 13,
- "seconds": 156.5
+ "seconds": 50.5
 }
