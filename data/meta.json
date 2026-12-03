@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4632,
+ "runNumber": 4633,
  "deadlineHit": false,
- "generatedAt": "2026-12-03T04:43:43Z",
- "generatedAtET": "Wed Dec 2, 11:43 PM ET",
+ "generatedAt": "2026-12-03T04:49:38Z",
+ "generatedAtET": "Wed Dec 2, 11:49 PM ET",
  "today": "2026-12-02",
- "lastRunAt": "2026-12-03T04:43:43Z",
+ "lastRunAt": "2026-12-03T04:49:38Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,7 +71,7 @@
    "teamLevel": 5,
    "carried": 11,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 8076,
    "lastFinal": "2026-12-03"
   },
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.2,
+  "seconds": 4.0,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,7 +149,7 @@
    "cbb": 827,
    "nhl": 32
   },
-  "gamesUploaded": 6,
+  "gamesUploaded": 1,
   "simTeamsUploaded": 1211,
   "configured": true
  },
@@ -158,11 +158,11 @@
  "odds": "kept (odds feed backing off until 05:13Z after 54 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 05:13Z)",
  "fanduel": "ok: FanDuel lines on 17 cards, 237 player stats, FanDuel-only players on 0 cards; not in the feed (7): JXST@LIB, LT@GASO, PHI@ATL, TTU@UTAH, SDSU@BOIS, NDSU@UNM...",
- "fanduelDirect": "ok: 17 games, 339 player markets (19 FanDuel games in odds.json, pulled 2026-12-03T04:43:43Z; 2s)",
+ "fanduelDirect": "kept (19 FanDuel games in odds.json, pulled 2026-12-03T04:43:43Z; 0s)",
  "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 1 cards {'nfl': 5}; 10 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "errors": [],
  "requests": 360,
  "failedRequests": 13,
  "retries": 13,
- "seconds": 18.3
+ "seconds": 28.6
 }
