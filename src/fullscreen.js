@@ -8,7 +8,7 @@ function fsHeadHtml(g){
     '<div class="fst r"><b class="mono">'+st.home+'</b><span class="ab">'+esc(h.abbr)+(poss===h.abbr?' <i class="posb">●</i>':'')+'</span></div></div>';
 }
 function fsBetsHtml(g){
-  return '<h3>Live bets <span class="hint">tap to add to your slip</span></h3>'+bestHtml(g)+'<div class="fsmk">'+marketsHtml(g)+'</div>';
+  return (typeof lfHtml==='function'?'<div class="ousec" id="fs-ou">'+lfHtml(g)+'</div>':'')+'<h3>Live bets <span class="hint">tap to add to your slip</span></h3>'+bestHtml(g)+'<div class="fsmk">'+marketsHtml(g)+'</div>';
 }
 function sndBtnHtml(){ return '<button class="fsb" data-act="snd" aria-pressed="'+SND.on+'">'+(SND.on?'Sound on':'Sound off')+'</button>'; }
 function fsVoiceFill(){
@@ -26,7 +26,7 @@ function openFS(gid){
   FSV.gid=gid; document.body.classList.add('fsopen');
   const ov=document.createElement('div'); ov.className='fsov'; ov.id='fsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Full screen live game');
   ov.innerHTML='<div class="fsbar"><button class="fsb x" data-act="fsclose" aria-label="Close full screen">Close</button><div id="fs-head">'+fsHeadHtml(g)+'</div><div id="fs-snd">'+sndBtnHtml()+'</div></div>'+
-    '<div class="fsbody"><div class="fsstage" id="fs-stage"></div><div class="fsside"><div id="fs-voicebox">'+fsVoiceHtml()+'</div><div class="sec" id="fs-bets">'+fsBetsHtml(g)+'</div><div class="sec" id="fs-log">'+logHtml(g)+'</div></div></div>';
+    '<div class="fsbody"><div class="fsstage" id="fs-stage"></div><div class="fsside"><div class="sec" id="fs-bets">'+fsBetsHtml(g)+'</div><div id="fs-voicebox">'+fsVoiceHtml()+'</div><div class="sec" id="fs-log">'+logHtml(g)+'</div></div></div>';
   document.body.appendChild(ov);
   viz.removeAttribute('data-act'); viz.removeAttribute('role'); viz.removeAttribute('tabindex'); const hint=viz.querySelector('.fshint'); if(hint) hint.remove();
   E('fs-stage').appendChild(viz);

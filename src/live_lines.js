@@ -57,7 +57,8 @@ function llInner(g){
   const L=llLines(g); let body;
   if(L.kind==='ok'){
     const stale=L.ageMin!=null&&L.ageMin>LL.freshMin;
-    body=llGrid(g,L)+'<div class="small llmeta'+(stale?' llstale':'')+'">FanDuel live lines, pulled '+esc(llAgeText(L.ageMin))+(stale?'. Older than usual: the next update is on its way, so the line may have moved.':'. They refresh about every 5 minutes while the game is on.')+'</div>';
+    body=llGrid(g,L)+'<div class="small llmeta'+(stale?' llstale':'')+'">FanDuel live lines, pulled '+esc(llAgeText(L.ageMin))+(stale?'. Older than usual: the next update is on its way, so the line may have moved.':'. They refresh about every 10 minutes while the game is on.')+'</div>'+
+      (typeof lfHtml==='function'?'<div class="ousec llou">'+lfHtml(g,true)+'</div>':'');
   } else if(L.kind==='paused') body='<div class="small llnote">FanDuel has no live line posted for this game right now (the markets are paused). The lines come back by themselves.</div>';
   else if(L.kind==='notlive') body='<div class="small llnote">FanDuel\'s in-play lines are not in yet. They arrive within a few minutes of kickoff'+(L.ageMin!=null?' (last sportsbook pull '+esc(llAgeText(L.ageMin))+')':'')+'. The pregame lines are not shown once a game has started.</div>';
   else body='<div class="small llnote">This game is not in the sportsbook feed, so there are no live FanDuel lines for it.</div>';

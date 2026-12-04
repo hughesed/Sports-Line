@@ -157,3 +157,9 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 .orow .tn .n{font-size:15px}
 .ohead,.orow{grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(0,1fr))}
 .oumore{align-self:flex-start;font-weight:700;color:var(--accent);background:none;border:0;padding:2px 0;font:inherit;font-size:13px;cursor:pointer}
+/* ---- live overs & unders (liveou.js) ---- */
+.lfedge{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--over-soft);color:var(--over);vertical-align:1px}
+.lfmeta{color:var(--muted)}
+.llou{margin-top:10px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.llou>h3{margin:0}
+#fs-ou{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}

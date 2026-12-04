@@ -498,6 +498,7 @@ function liveCard(g){
   const hs='<div class="ghead"><div class="meta"><span class="lg">'+esc(g.league)+'</span>'+liveBadge(g.id)+'<span>'+esc(g.startDate)+' · '+esc(g.start)+'</span><span>'+esc(g.venue)+'</span></div>'+
     '<div class="matchup"><div class="team">'+chipOf(a)+'<div class="tn"><div class="n">'+esc(a.short)+'</div><div class="r">'+esc(a.record)+'</div></div></div><span class="at">at</span><div class="team" style="flex-direction:row-reverse;text-align:right">'+chipOf(h)+'<div class="tn"><div class="n">'+esc(h.short)+'</div><div class="r">'+esc(h.record)+'</div></div></div></div></div>';
   return '<article class="game'+(isLive(g.id)?' islive':'')+'" id="live-'+g.id+'">'+hs+'<div class="sec" id="lv-board-'+g.id+'">'+boardHtml(g)+'</div>'+
+    (typeof lfHtml==='function'?'<div class="sec ousec" id="lv-ou-'+g.id+'">'+lfHtml(g)+'</div>':'')+
     (started?'<div class="sec" id="lv-viz-'+g.id+'"><h3>Live field <span class="hint">replays each new play</span></h3>'+(FSV.gid===g.id?'<div class="small muted">Playing in full screen.</div>':vizHtml(g))+'</div><div class="sec" id="lv-wp-'+g.id+'">'+wpChartHtml(g)+'</div><div class="sec" id="lv-log-'+g.id+'">'+logHtml(g)+'</div>':'')+
     '<div class="sec" id="lv-best-'+g.id+'">'+bestHtml(g)+'</div><div class="sec" id="lv-mk-'+g.id+'">'+marketsHtml(g)+'</div></article>';
 }
@@ -511,7 +512,7 @@ function refreshLive(gid,full){
   if(S.view!=='live') return; if(S.pressing){ S.pendingLive[gid]=2; return; }
   const g=G[gid]; if(!E('live-'+gid)) return;
   RF('lv-board-'+gid,boardHtml(g)); RF('lv-wp-'+gid,wpChartHtml(g)); RF('lv-status',statusHtml());
-  RF('lv-best-'+gid,bestHtml(g)); RF('lv-mk-'+gid,marketsHtml(g));
+  RF('lv-best-'+gid,bestHtml(g)); RF('lv-mk-'+gid,marketsHtml(g)); if(typeof lfHtml==='function') RF('lv-ou-'+gid,lfHtml(g));
   const art=E('live-'+gid); if(art) art.classList.toggle('islive',isLive(gid));
   if(FEED[gid]&&FEED[gid].st.s!=='pre'&&!E('viz-'+gid)){ redrawCard(gid); }
   if(g.lg==='mlb'){ mlbApply(g,false); }
