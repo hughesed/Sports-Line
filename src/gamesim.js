@@ -135,7 +135,7 @@ function gsPlayersHtml(g,r,side){
   const head='<div class="gsrow gshd"'+gc+'><span>'+esc(t.abbr)+'</span>'+used.map(c=>'<span>'+GS_LAB[c]+'</span>').join('')+'</div>';
   const rows=ps.slice(0,9).map(x=>{ const lines=used.map(c=>x.st[c]&&x.st[c].line!=null?'<span class="gsln">'+GS_LAB[c]+' '+x.st[c].line+': <b class="'+(x.st[c].over>=0.5?'ov':'un')+'">'+(x.st[c].over>=0.5?'O ':'U ')+gsPc(Math.max(x.st[c].over,1-x.st[c].over))+'</b></span>':'').filter(Boolean).join('');
     const pl=x.p.pl, rt=pl&&typeof rkRet==='function'&&rkRet(pl), rp=pl&&typeof rkRep==='function'&&rkRep(pl);
-    return '<div class="gsrow"'+gc+'><span class="gsnm">'+esc(surname(x.p.name))+(x.p.avail<1?' <i class="gsq" title="questionable: plays in '+Math.round(x.p.avail*100)+'% of the games">Q</i>':'')+(rt?' <i class="gsq back" title="back from injury">BACK</i>':'')+(rp?' <i class="gsq fill" title="filled in for a returning teammate">FILL</i>':'')+'</span>'+
+    return '<div class="gsrow"'+gc+'><span class="gsnm"><span class="gsnmt">'+esc(surname(x.p.name))+'</span>'+(x.p.avail<1?' <i class="gsq" title="questionable: plays in '+Math.round(x.p.avail*100)+'% of the games">Q</i>':'')+(rt?' <i class="gsq back" title="back from injury">BACK</i>':'')+(rp?' <i class="gsq fill" title="filled in for a returning teammate">FILL</i>':'')+'</span>'+
       used.map(c=>'<span class="mono">'+(x.st[c]?n1(x.st[c].mean):'–')+'</span>').join('')+'</div>'+(lines?'<div class="gslines">'+lines+'</div>':''); }).join('');
   return '<div class="gstab">'+head+rows+'</div>';
 }
@@ -192,22 +192,29 @@ function gsSheetHtml(g){
   return hd+'<div class="gstabs" role="group" aria-label="Simulation view">'+tabs+'</div><div class="gsbody">'+body+
     '<div class="btnrow gsfoot"><button class="btn" data-act="gs-again" data-gid="'+esc(g.id)+'">Run again</button><span class="small muted">Same model numbers the card uses. For fun and practice only.</span></div></div>';
 }
-function gsPaint(){ const el=document.getElementById('gsheet'); const g=GS.gid&&G[GS.gid]; if(!el||!g) return; const box=el.querySelector('.gsin'); const y=box?box.scrollTop:0; el.innerHTML='<div class="gsback" data-act="gs-close"></div><div class="gsin" role="dialog" aria-modal="true" aria-label="Game simulation">'+gsSheetHtml(g)+'</div>'; const nb=el.querySelector('.gsin'); if(nb) nb.scrollTop=y; }
+/* keep the sheet inside what the phone actually shows (Safari's toolbars, the keyboard, pinch zoom) */
+function gsVV(){ const el=document.getElementById('gsheet'); if(!el||el.hidden) return; const v=window.visualViewport; if(!v) return;
+  el.style.setProperty('--gsvh',Math.round(v.height)+'px'); el.style.setProperty('--gsvt',Math.round(v.offsetTop)+'px'); }
+if(window.visualViewport){ window.visualViewport.addEventListener('resize',gsVV); window.visualViewport.addEventListener('scroll',gsVV); }
+window.addEventListener('resize',gsVV);
+/* top=true: a new tab or a new run starts at the top of the sheet; otherwise the scroll position is kept */
+function gsPaint(top){ const el=document.getElementById('gsheet'); const g=GS.gid&&G[GS.gid]; if(!el||!g) return; const box=el.querySelector('.gsbody'); const y=box&&!top?box.scrollTop:0;
+  el.innerHTML='<div class="gsback" data-act="gs-close"></div><div class="gsin" role="dialog" aria-modal="true" aria-label="Game simulation">'+gsSheetHtml(g)+'</div>'; const nb=el.querySelector('.gsbody'); if(nb) nb.scrollTop=y; gsVV(); }
 function gsOpen(gid){
   const g=G[gid]; if(!g||!gsAble(g)) return; GS.gid=g.id; GS.tab='sum';
   let el=document.getElementById('gsheet'); if(!el){ el=document.createElement('div'); el.id='gsheet'; el.className='gsheet'; document.body.appendChild(el); }
-  el.hidden=false; document.body.classList.add('gslock'); gsPaint();
+  el.hidden=false; GS.y=window.scrollY; document.body.style.top=(-GS.y)+'px'; document.body.classList.add('gslock'); gsPaint(true);
   const go=()=>{ setTimeout(()=>{ try{ GS.res[g.id]=gsRun(g); }catch(e){ try{ console.error('Line Scout: simulation failed',e); }catch(_){} GS.res[g.id]=null; } gsPaint(); },30); };
   if(gsNeedSim(g)) gsLoadSim(go); else go();
 }
-function gsClose(){ const el=document.getElementById('gsheet'); if(el){ el.hidden=true; el.innerHTML=''; } document.body.classList.remove('gslock'); GS.gid=null; }
+function gsClose(){ const el=document.getElementById('gsheet'); if(el){ el.hidden=true; el.innerHTML=''; } const locked=document.body.classList.contains('gslock'); document.body.classList.remove('gslock'); document.body.style.top=''; if(locked) window.scrollTo(0,GS.y||0); GS.gid=null; }
 document.addEventListener('click',function(e){
   const t=e.target.closest&&e.target.closest('[data-act^="gs-"]'); if(!t) return; const act=t.getAttribute('data-act'); e.preventDefault(); e.stopPropagation();
   if(act==='gs-open') return gsOpen(t.getAttribute('data-gid'));
   if(act==='gs-close') return gsClose();
-  if(act==='gs-tab'){ GS.tab=t.getAttribute('data-k'); return gsPaint(); }
+  if(act==='gs-tab'){ GS.tab=t.getAttribute('data-k'); return gsPaint(true); }
   if(act==='gs-again'){ const g=G[GS.gid]; if(g){ GS.res[g.id]=null; gsPaint(); setTimeout(()=>{ GS.res[g.id]=gsRun(g); delete GS.one[g.id]; gsPaint(); },30); } return; }
-  if(act==='gs-one'){ const g=G[t.getAttribute('data-gid')]; if(g){ GS.one[g.id]=gsOne(g); GS.tab='one'; gsPaint(); } return; }
+  if(act==='gs-one'){ const g=G[t.getAttribute('data-gid')]; if(g){ GS.one[g.id]=gsOne(g); GS.tab='one'; gsPaint(true); } return; }
 },true);
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&GS.gid) gsClose(); });
 try{ if(window.__LS) window.__LS.gs={run:gsRun,one:gsOne,open:gsOpen,able:gsAble,roster:gsRoster}; }catch(e){}

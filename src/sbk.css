@@ -83,21 +83,25 @@ details.ihow[open]>summary{margin-bottom:4px}
 .outb{display:flex;gap:6px}
 .ouinj{font-size:12px;line-height:1.45;background:var(--warn-soft);border-radius:10px;padding:8px 10px}
 /* ---- Simulate sheet ---- */
-body.gslock{overflow:hidden}
-.gsheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+/* the sheet fits the part of the screen you can see (iPhone Safari's 90vh is taller than that, which pushed the top of the sheet out of reach):
+   it is sized to the overlay (which is sized to the visible viewport by gsVV), the header and tabs stay put, and only the body below them scrolls */
+body.gslock{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+.gsheet{position:fixed;left:0;right:0;top:var(--gsvt,0px);height:var(--gsvh,100%);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+@supports not (height:1px){.gsheet{inset:0}}
 .gsheet[hidden]{display:none}
-.gsback{position:absolute;inset:0;background:rgba(5,12,28,.55)}
-.gsin{position:relative;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
-@media (min-width:700px){.gsheet{align-items:center}.gsin{border-radius:18px;max-height:86vh}}
-.gshead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 10px;background:var(--hdr);color:var(--hdr-ink)}
+.gsback{position:absolute;inset:0;background:rgba(5,12,28,.55);touch-action:none}
+.gsin{position:relative;width:100%;max-width:640px;max-height:calc(100% - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;overflow:hidden;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+@media (min-width:700px){.gsheet{align-items:center}.gsin{border-radius:18px;max-height:calc(100% - 64px)}}
+.gshead{flex:none;position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 10px;background:var(--hdr);color:var(--hdr-ink)}
 .gshead .muted{color:rgba(255,255,255,.75)}
 .gst{display:flex;align-items:center;gap:8px;font-size:17px}
 .gst .chip{width:26px;height:26px;font-size:11px}
 .gsx{border:0;background:rgba(255,255,255,.16);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
-.gstabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 12px 0}
+.gstabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
 .gstb{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:7px 4px;cursor:pointer}
 .gstb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.gsbody{padding:10px 12px;display:flex;flex-direction:column;gap:12px}
+.gsbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.gsbody>*{flex:none}
 .gswin{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .gswinb{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
 .gswinb i{display:block;height:100%}
@@ -120,7 +124,8 @@ body.gslock{overflow:hidden}
 .gsk.back{background:var(--safe-soft);color:var(--safe)}.gsk.fill{background:var(--hot-soft);color:var(--hot)}
 .gstab{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px;background:var(--surface)}
 .gsrow{display:grid;gap:4px;padding:6px 10px;border-top:1px solid var(--line);font-size:13px;align-items:center}
-.gsrow span{text-align:right}.gsrow .gsnm{text-align:left;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsrow span{text-align:right}.gsrow .gsnm{text-align:left;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px;min-width:0}
+.gsnm .gsnmt{overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:left}.gsnm .gsq{flex:none}
 .gsrow.gshd{border-top:0;background:var(--surface2);font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
 .gsrow.gshd span:first-child{text-align:left;color:var(--ink)}
 .gslines{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0 10px 6px;font-size:11px;color:var(--muted)}
