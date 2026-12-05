@@ -193,7 +193,13 @@ def main():
     log(f"  odds: {odds_status}")
     try:      # FanDuel straight from FanDuel's own site JSON: works while the odds feed is rate limited, and replaces its numbers for the same games
         import fdapi
-        fd_direct = fdapi.refresh(f"{DATA}/fdodds.json", f"{DATA}/odds.json", games, now)
+        def _soon(evs):        # a league with games in the next 30 h: its FanDuel league page is read too (closing prices for games without a card)
+            for e in evs or []:
+                try:
+                    if now < datetime.datetime.fromisoformat(e["date"].replace("Z", "+00:00")) <= now + datetime.timedelta(hours=30): return True
+                except Exception: pass
+            return False
+        fd_direct = fdapi.refresh(f"{DATA}/fdodds.json", f"{DATA}/odds.json", games, now, page_leagues=[lg for lg in leagues if _soon(boards.get(lg))])
     except Exception as ex:
         fd_direct = f"error: {type(ex).__name__}: {ex}"[:160]
     log(f"  fanduel direct: {fd_direct}")

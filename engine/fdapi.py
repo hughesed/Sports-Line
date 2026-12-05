@@ -283,8 +283,9 @@ def _due(cache, games, now):
         except Exception: pass
     return age >= (NEAR_GAP_MIN if soon else GAP_MIN)
 
-def refresh(cache_path, odds_path, games, now=None, log=print, budget_s=55):
-    """pull FanDuel for the slate's upcoming games (when due) and merge the result into data/odds.json. Returns a status string."""
+def refresh(cache_path, odds_path, games, now=None, log=print, budget_s=55, page_leagues=None):
+    """pull FanDuel for the slate's upcoming games (when due) and merge the result into data/odds.json. Returns a status string.
+    page_leagues: more leagues whose league page is read for page_lines (games in the next 30 h that have no card, e.g. most college basketball)."""
     if os.environ.get("FD_DIRECT", "1") == "0": return "off (FD_DIRECT=0)"
     now = now or datetime.datetime.now(datetime.timezone.utc)
     if now.tzinfo is None: now = now.replace(tzinfo=datetime.timezone.utc)
@@ -300,7 +301,7 @@ def refresh(cache_path, odds_path, games, now=None, log=print, budget_s=55):
     msg = "kept"; info = dict(cache.get("info") or {})
     if up and _due(cache, up, now):
         evs, info, errs = [], {}, []
-        lgs = sorted({(g.get("key") or g.get("lg")) for g in up})
+        lgs = sorted({(g.get("key") or g.get("lg")) for g in up} | {lg for lg in (page_leagues or ()) if lg in PAGE})
         pages = {}
         def page(lg):
             try: return lg, _page(lg), None
