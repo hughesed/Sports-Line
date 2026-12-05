@@ -144,6 +144,18 @@ document.addEventListener('click',function(e){
   else { S.slip=legs.map(l=>legFor(l.tok)).filter(Boolean); S.betMode='parlay'; S.slipOpen=true; S.slipMsg='Loaded '+S.slip.length+' gold legs. Each is rated '+Math.round(GPK.slip*100)+'%+ but they can still miss together.'; }
   renderSlip(); syncLegButtons(); render();
 },true);
+/* ---------- $10 on each gold pick and each gold slip, at the FanDuel prices written down with it (a void leg drops out of a slip, as at FanDuel) ---------- */
+const G10=10;
+function gold10(c){
+  if(c.status==='pending') return null; if(c.status==='void'||c.status==='hit'&&c.legs.every(l=>l.res==='V')) return 0;
+  if(c.status==='miss') return -G10;
+  const dec=c.legs.filter(l=>l.res!=='V').reduce((d,l)=>d*decOf(l.price),1); return Math.round((G10*dec-G10)*100)/100;
+}
+function gold10Sum(cs){ const t={net:0,n:0,w:0,l:0,wait:0}; cs.forEach(c=>{ const x=gold10(c); if(x==null){ t.wait++; return; } if(c.status==='void') return; t.n++; t.net+=x; if(x>0) t.w++; else if(x<0) t.l++; }); t.net=Math.round(t.net*100)/100; return t; }
+const usd10=x=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(2);
+function gold10Tag(c){ const x=gold10(c); if(x==null) return '<span class="g10 muted">$'+G10+' bet: waiting on finals</span>';
+  return '<span class="g10 '+(x>0?'okc':x<0?'badc':'')+'">$'+G10+' → '+(x>0?'won '+usd10(x)+' (paid $'+(G10+x).toFixed(2)+')':x<0?'lost $'+G10:'refunded')+'</span>'; }
+
 /* ---------- past-day report: that day's gold picks and gold slips, every leg graded ---------- */
 function goldDayHtml(date){
   const cs=P.calls.filter(c=>c.date===date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&c.status!=='void'&&(leagueOK(c.key)));
@@ -155,7 +167,12 @@ function goldDayHtml(date){
     return '<div class="plr'+res+'"><div class="plw"><div class="plwh">'+esc(l.label)+'</div><div class="plsub">'+esc(l.game||(g?g.teams.away.abbr+' @ '+g.teams.home.abbr:''))+'</div></div><div class="plpr mono"><span>'+fo(l.price)+'</span></div><div class="plch"><b>'+Math.round(l.p*100)+'%</b></div><span class="cxmk">'+mk+'</span></div>'; };
   const st=c=>c.status==='hit'?'<span class="cxst ok">✓ Hit</span>':c.status==='miss'?'<span class="cxst bad">✗ Missed</span>':'<span class="cxst">Waiting on finals</span>';
   const body=keys.map(k=>{ const mine=cs.filter(c=>c.key===k).sort((a,b)=>(a.kind==='potd'?0:+a.kind.slice(4))-(b.kind==='potd'?0:+b.kind.slice(4)));
-    return '<div class="gold"><div class="glh"><b>'+esc(LGN[k]||k)+'</b></div>'+mine.map(c=>'<div class="cxmini"><div class="cxmh"><b>'+(c.kind==='potd'?'Gold pick':KINDN[c.kind]+' · '+c.legs.length+' legs'+(c.dec?' · '+fo(amerOfDec(c.dec)):''))+'</b>'+st(c)+'</div><div class="plg">'+c.legs.map(l=>row(l,c)).join('')+'</div></div>').join('')+'</div>'; }).join('');
-  return '<section class="game"><div class="sec"><h3>Gold picks <span class="hint">picks '+pk.filter(c=>c.status==='hit').length+'/'+pk.filter(c=>c.status!=='pending').length+' · legs '+legs.filter(l=>l.res==='W').length+'/'+legs.length+'</span></h3>'+body+'</div></section>';
+    return '<div class="gold"><div class="glh"><b>'+esc(LGN[k]||k)+'</b></div>'+mine.map(c=>'<div class="cxmini"><div class="cxmh"><b>'+(c.kind==='potd'?'Gold pick':KINDN[c.kind]+' · '+c.legs.length+' legs'+(c.dec?' · '+fo(amerOfDec(c.dec)):''))+'</b>'+st(c)+'</div>'+gold10Tag(c)+'<div class="plg">'+c.legs.map(l=>row(l,c)).join('')+'</div></div>').join('')+'</div>'; }).join('');
+  const t=gold10Sum(cs);
+  const cut=new Date(Date.parse(date+'T12:00:00Z')-6*864e5).toISOString().slice(0,10);
+  const wk=gold10Sum(P.calls.filter(c=>c.date>=cut&&c.date<=date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&leagueOK(c.key)));
+  const sum='<div class="g10sum"><div><b>$'+G10+' on each gold pick and gold slip</b> that day: '+(t.n?'<b class="'+(t.net>0?'okc':t.net<0?'badc':'')+'">'+usd10(t.net)+'</b> on $'+(t.n*G10)+' staked ('+t.w+' won, '+t.l+' lost)':'nothing graded yet')+(t.wait?' · '+t.wait+' waiting on finals':'')+'</div>'+
+    (wk.n?'<div class="small muted">7 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(wk.net)+' on $'+(wk.n*G10)+' staked ('+wk.w+' won, '+wk.l+' lost). A slip is one $'+G10+' parlay at the price of its legs; a void leg drops out, as at FanDuel.</div>':'')+'</div>';
+  return '<section class="game"><div class="sec"><h3>Gold picks <span class="hint">picks '+pk.filter(c=>c.status==='hit').length+'/'+pk.filter(c=>c.status!=='pending').length+' · legs '+legs.filter(l=>l.res==='W').length+'/'+legs.length+(t.n?' · $'+G10+' each: '+usd10(t.net):'')+'</span></h3>'+sum+body+'</div></section>';
 }
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}

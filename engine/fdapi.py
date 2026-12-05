@@ -225,6 +225,27 @@ def _build_event(lg, e, tabs_wanted=True):
     _props(ev, mks, sport)
     return ev if ev["main"] else None
 
+def page_lines(lg, d):
+    """moneyline, spread and total of EVERY game on a league page, from the markets the page itself carries (no extra requests).
+    Kept apart from the slate events (fdodds.json "lines", never merged into odds.json): engine/fdclose.py records them as FanDuel's closing
+    prices, so the past-day report can score games that had no card on the slate (most college basketball)."""
+    att = (d or {}).get("attachments") or {}
+    by = {}
+    for m in (att.get("markets") or {}).values():
+        eid = m.get("eventId")
+        if eid is not None: by.setdefault(str(eid), []).append(m)
+    out = []
+    for e in (att.get("events") or {}).values():
+        nm = e.get("name") or ""
+        mks = by.get(str(e.get("eventId")))
+        if " @ " not in nm or not mks: continue
+        away, home = [re.sub(r"\s*\(.*?\)\s*$", "", x).strip() for x in nm.split(" @ ", 1)]
+        ev = {"id": "fd" + str(e["eventId"]), "fdId": e["eventId"], "src": "fanduel", "league": LEAGUE[lg], "start": (e.get("openDate") or "").replace(".000Z", "Z"),
+              "live": bool(e.get("inPlay")), "final": False, "home": None, "away": None, "homeName": home, "awayName": away, "main": {}}
+        _main(ev, mks)
+        if ev["main"]: out.append(ev)
+    return out
+
 # ---------------------------------------------------------------- which FanDuel events are slate games
 def _canon(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", " and ")
@@ -321,6 +342,18 @@ def refresh(cache_path, odds_path, games, now=None, log=print, budget_s=55):
             msg = f"ok: {len(evs)} games, {nprops} player markets" + (f"; errors: {'; '.join(errs[:3])}" if errs else "")
         else:
             msg = "pull failed, kept the last one: " + "; ".join(errs[:3])
+        try:      # every game's main lines from the league pages already read (closing prices for the past-day report; see page_lines)
+            lines = []
+            for lg in lgs:
+                if pages.get(lg): lines += page_lines(lg, pages[lg])
+            if lines:
+                stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                for e in lines: e["asOf"] = stamp
+                cache["lines"] = lines
+                tmp = cache_path + ".tmp"; json.dump(cache, open(tmp, "w"), separators=(",", ":")); os.replace(tmp, cache_path)
+                msg += f"; main lines of {len(lines)} games on the league pages"
+        except Exception as ex:
+            msg += f"; league-page lines failed: {type(ex).__name__}"
     n = merge(odds_path, cache, now)
     return f"{msg} ({n} FanDuel games in odds.json, pulled {cache.get('at') or 'never'}; {time.time() - t0:.0f}s)"
 

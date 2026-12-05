@@ -103,10 +103,21 @@ const LGT=[['all','All'],['nfl','NFL'],['cfb','CFB'],['nba','NBA'],['cbb','CBB']
 const keyOf=g=>g.key||g.lg;
 function fmtLine(x){ return x==null?'n/a':(x>0?'+'+x:String(x)); }
 function chipOk(label,ok,tip){ const cls=ok===true?'ok':ok===false?'bad':''; return '<span class="vc '+cls+'" title="'+esc(tip||'')+'">'+(ok===true?'✓ ':ok===false?'✗ ':'– ')+esc(label)+'</span>'; }
+/* $1 on every call at FanDuel's last price before the game (engine/fdclose.py puts v[kind].fd = {o: price, l: line, r: W/L/P, n: net on $1}) */
+const usd=x=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(2);
+function usdAdd(t,k,c,has){ const u=t.usd[k]; if(has) u.of++; if(c&&c.fd){ u.n++; u.net+=c.fd.n; if(c.fd.r==='W') u.w++; else if(c.fd.r==='L') u.l++; else u.p++; } }
+function usdLine(u,big){
+  if(!u||!u.of) return '';
+  if(!u.n) return '<div class="s usd">$1 each: no FanDuel price on file</div>';
+  const net=Math.round(u.net*100)/100;
+  return '<div class="s usd '+(net>0?'ok':net<0?'bad':'')+'">$1 × '+u.n+' at FanDuel: <b>'+usd(net)+'</b>'+(u.n<u.of?' <span class="muted">('+(u.of-u.n)+' unpriced)</span>':'')+'</div>';
+}
 function dayTally(games){
-  const t={ml:[0,0],spr:[0,0],tot:[0,0],mll:[0,0],close:[0,0],ups:[0,0],upf:[0,0]};
+  const t={ml:[0,0],spr:[0,0],tot:[0,0],mll:[0,0],close:[0,0],ups:[0,0],upf:[0,0],usd:{}};
+  ['ml','spr','tot','mll'].forEach(k=>t.usd[k]={n:0,of:0,net:0,w:0,l:0,p:0});
   games.forEach(g=>{
     const v=g.v; t.ml[1]++; if(v.ml.ok) t.ml[0]++;
+    usdAdd(t,'ml',v.ml,true); usdAdd(t,'spr',v.spr,!!(v.spr&&v.spr.ok!==null)); usdAdd(t,'tot',v.tot,!!(v.tot&&v.tot.ok!==null)); usdAdd(t,'mll',v.mlLean,!!v.mlLean);
     if(v.spr&&v.spr.ok!==null){ t.spr[1]++; if(v.spr.ok) t.spr[0]++; }
     if(v.tot&&v.tot.ok!==null){ t.tot[1]++; if(v.tot.ok) t.tot[0]++; }
     if(v.mlLean){ t.mll[1]++; if(v.mlLean.ok) t.mll[0]++; }
@@ -118,14 +129,15 @@ function dayTally(games){
   return t;
 }
 function tallyHtml(t,sel){
-  const row=(k,lab,a,sub)=>sel?'<button class="kv kvb'+(S.repCat===k?' on':'')+'" data-act="rep-cat" data-k="'+k+'" aria-pressed="'+(S.repCat===k)+'"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'<div class="s kvtap">'+(S.repCat===k?'Hide the list':'Tap to see each one')+'</div></button>'
-    :'<div class="kv"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'</div>';
+  const row=(k,lab,a,sub)=>sel?'<button class="kv kvb'+(S.repCat===k?' on':'')+'" data-act="rep-cat" data-k="'+k+'" aria-pressed="'+(S.repCat===k)+'"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+usdLine(t.usd&&t.usd[k])+'<div class="s kvtap">'+(S.repCat===k?'Hide the list':'Tap to see each one')+'</div></button>'
+    :'<div class="kv"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+usdLine(t.usd&&t.usd[k])+'</div>';
   const f=a=>a[0]+'/'+a[1];
   return '<div class="proj">'+row('ml','Winner picks',f(t.ml))+(t.spr[1]?row('spr','Spread leans',f(t.spr)):'')+(t.tot[1]?row('tot','Total leans',f(t.tot)):'')+(t.mll[1]?row('mll','ML leans',f(t.mll)):'')+(t.close[1]?row('close','Close-game calls',f(t.close)):'')+
     row('ups','Upsets',t.ups[0]+' of '+t.ups[1],'flagged ahead (35%+): '+t.upf[0])+'</div>';
 }
 /* the list behind a tapped tally box: every bet of that kind on that day, right or wrong */
 const REPCAT={ml:'Winner picks',spr:'Spread leans',tot:'Total leans',mll:'ML leans',close:'Close-game calls',ups:'Upsets'};
+const REPUSD={ml:'ml',spr:'spr',tot:'tot',mll:'mll'};
 function repCatRows(games,k){
   const rows=[];
   games.forEach(g=>{
@@ -139,12 +151,26 @@ function repCatRows(games,k){
     else if(k==='ups'){ const homeFav=g.pH>=0.5, uw=homeFav?(g.hs<g.as_):(g.hs>g.as_), pu=Math.min(g.pH,1-g.pH); if(!uw) return;
       lab='Underdog '+(homeFav?g.away:g.home)+' won · app gave '+Math.round(pu*100)+'%'; ok=pu>=0.35; }
     if(lab==null) return;
-    rows.push({ok:ok,h:'<div class="rcr '+(ok?'ok':'bad')+'"><span class="rcm">'+(ok?'✓':'✗')+'</span><span class="rcl"><b>'+esc(lab)+'</b><span class="small muted">'+sc+'</span></span>'+lg+'</div>'});
+    const c=k==='ml'?v.ml:k==='spr'?v.spr:k==='tot'?v.tot:k==='mll'?v.mlLean:null;
+    const fdl=!c?'':c.fd?'<span class="small rcfd '+(c.fd.n>0?'okc':c.fd.n<0?'badc':'')+'">FanDuel '+(c.fd.l!=null?(k==='spr'?fmtLine(c.fd.l):c.fd.l)+' ':'')+fo(c.fd.o)+' · $1 → '+usd(c.fd.n)+(c.fd.r==='P'?' (push)':'')+'</span>':'<span class="small muted rcfd">no FanDuel price on file</span>';
+    rows.push({ok:ok,h:'<div class="rcr '+(ok?'ok':'bad')+'"><span class="rcm">'+(ok?'✓':'✗')+'</span><span class="rcl"><b>'+esc(lab)+'</b><span class="small muted">'+sc+'</span>'+fdl+'</span>'+lg+'</div>'});
   });
   rows.sort((a,b)=>(b.ok?1:0)-(a.ok?1:0));
   const w=rows.filter(r=>r.ok).length;
+  const u=REPUSD[k]?dayTally(games).usd[REPUSD[k]]:null;
   return '<div class="rcl-box"><div class="rch"><b>'+REPCAT[k]+'</b><span class="small"><span class="okc">'+w+(k==='ups'?' flagged ahead':' right')+'</span> · <span class="badc">'+(rows.length-w)+(k==='ups'?' not flagged':' wrong')+'</span></span></div>'+
+    (u&&u.n?'<div class="small rcusd">$1 on each at FanDuel\'s last price before the game: staked $'+u.n+', back $'+(u.n+u.net).toFixed(2)+' → <b class="'+(u.net>0?'okc':u.net<0?'badc':'')+'">'+usd(u.net)+'</b> ('+u.w+'-'+u.l+(u.p?'-'+u.p:'')+(u.n<u.of?'; '+(u.of-u.n)+' had no FanDuel price on file and are left out':'')+')</div>':'')+
     (rows.length?rows.map(r=>r.h).join(''):'<div class="small muted">None that day.</div>')+'</div>';
+}
+function fdCloseLine(g){
+  const f=g.fd; if(!f) return '';
+  const p=[];
+  if(f.ml) p.push('ML '+esc(g.away)+' '+fo(f.ml[0])+' / '+esc(g.home)+' '+fo(f.ml[1]));
+  if(f.spr) p.push(esc(g.home)+' '+fmtLine(f.spr[2])+' ('+fo(f.spr[3])+')');
+  if(f.tot) p.push('O/U '+f.tot[0]+' ('+fo(f.tot[1])+' / '+fo(f.tot[2])+')');
+  const v=g.v, bets=[['Pick',v.ml],['Spread lean',v.spr],['Total lean',v.tot],['ML lean',v.mlLean]].filter(x=>x[1]&&x[1].fd);
+  const net=bets.reduce((s,x)=>s+x[1].fd.n,0);
+  return '<div class="small muted fdc">FanDuel close: '+p.join(' · ')+(bets.length?' · <span class="'+(net>0?'okc':net<0?'badc':'')+'">$1 on '+(bets.length===1?'the pick':'each of '+bets.length+' calls')+': '+usd(net)+'</span>':'')+'</div>';
 }
 function reportGame(g){
   const hn=g.home, an=g.away; const win=g.hs>g.as_?hn:an; const margin=Math.abs(g.hs-g.as_);
@@ -160,7 +186,7 @@ function reportGame(g){
   const why=(hr&&ar)?'As of that day: '+an+' offense #'+ar[0]+'/'+N+', defense #'+ar[1]+'. '+hn+' offense #'+hr[0]+', defense #'+hr[1]+'. '+(g.mt?'Model total '+g.ft+(g.book&&g.book.total?' (book '+g.book.total+')':'')+', actual '+(g.hs+g.as_)+'.':''):'';
   return '<div class="rg"><div class="rgh"><b>'+esc(an)+' @ '+esc(hn)+'</b><span class="mono">'+g.as_+'–'+g.hs+'</span><span class="badge">'+g.lg.toUpperCase()+'</span></div>'+
     '<div class="small muted">Model: '+esc(hn)+' '+sg(-g.fm)+' · '+Math.round(g.pH*100)+'% '+esc(hn)+(g.book?' · book '+(g.book.spr!=null?esc(hn)+' '+fmtLine(g.book.spr)+', ':'')+(g.book.total?'O/U '+g.book.total:''):'')+' · result: '+esc(win)+' by '+margin+'</div>'+
-    '<div class="vcs">'+chips.join('')+'</div>'+(why?'<div class="small muted">'+esc(why)+'</div>':'')+sgpRecapHtml(g)+'</div>';
+    '<div class="vcs">'+chips.join('')+'</div>'+fdCloseLine(g)+(why?'<div class="small muted">'+esc(why)+'</div>':'')+sgpRecapHtml(g)+'</div>';
 }
 function leagueOK(lg){ return S.league==='all'||S.league===lg; }
 function reportView(date){
@@ -168,7 +194,7 @@ function reportView(date){
   const all=[].concat.apply([],Object.keys(LEARN.window).map(k=>LEARN.window[k])).filter(g=>leagueOK(g.lg));
   const t=dayTally(games), tw=dayTally(all);
   return '<section class="game"><div class="sec"><h3>'+wd(date)+' '+mon(date)+' '+dnum(date)+' · what worked <span class="hint">'+games.length+' final'+(games.length===1?'':'s')+'</span></h3>'+
-    (games.length?tallyHtml(t,true)+(S.repCat&&REPCAT[S.repCat]?repCatRows(games,S.repCat):'')+'<div class="small muted">Predictions use only what was known before each game. Leans compare the model with the closing line. A ✓ means the lean beat that line. Player SGPs use standard cutoffs (like 250+ passing yards or 20+ points), not that day\'s book lines, which were not saved.</div>':'<div class="small muted">No games in this league on that day.</div>')+
+    (games.length?tallyHtml(t,true)+(S.repCat&&REPCAT[S.repCat]?repCatRows(games,S.repCat):'')+'<div class="small muted">Predictions use only what was known before each game. Leans compare the model with the closing line. A ✓ means the lean beat that line. Player SGPs use standard cutoffs (like 250+ passing yards or 20+ points), not that day\'s book lines, which were not saved. <b>$1 at FanDuel</b>: the net result of $1 on every call of that kind at FanDuel\'s last price before the game (a win at −150 is +$0.67, a loss −$1, a push $0). Leans are scored at FanDuel\'s own number for that side, which can differ from the closing line behind the ✓/✗. Games with no FanDuel price on file are left out of the dollars, never priced from another book.</div>':'<div class="small muted">No games in this league on that day.</div>')+
     '</div></section>'+
     (typeof goldDayHtml==='function'?goldDayHtml(date):'')+(typeof cxDayHtml==='function'?cxDayHtml(date):'')+callsDayHtml(date)+
     (games.length?'<section class="game"><div class="sec"><h3>Game by game</h3>'+games.map(reportGame).join('')+'</div></section>':'')+
@@ -333,6 +359,7 @@ function render(){
   document.body.classList.toggle('vchat',S.view==='chat');
   renderSlip(); renderBank(); if(S.view==='live') afterLiveRender();
   calRefresh(); logPre(); if(typeof plLog==='function'){ try{ plLog(); }catch(e){} } if(typeof goldLog==='function'){ try{ goldLog(); }catch(e){} }
+  if(typeof finalsSync==='function'){ try{ finalsSync(); }catch(e){} }
   if(typeof socAfterRender==='function') socAfterRender();
   if(typeof sbkTidy==='function'){ try{ sbkTidy(); }catch(e){} }
 }

@@ -206,6 +206,47 @@ function settleCalls(gid,F){
   if(n||g2){ calRefresh(); persist(); }
 }
 
+/* ---------- results for picks whose game ended while the app was closed ----------
+   data/finals.json (engine/finals.py): the final score of every card of the last 8 days, and the ESPN box score of cards with player props.
+   Every pending leg of a tracked pick (gold picks and slips, safe slips, stacks, combos, picks of the day) whose game is in the file is graded
+   the same way as at the final whistle; a player missing from the box score is a void, as at FanDuel. Checked at most every 10 minutes. */
+const FIN={at:0,busy:false};
+function finGrade(l,d,key){
+  const sp=l.spec; if(!sp) return null;
+  if(sp.k==='prop'){
+    if(!d.s) return null;                                              // box score not read yet: wait for the next file
+    const pid=String(sp.pid), id=d.s[pid]?pid:((d.al&&d.al[pid])||pid);
+    if((d.x||[]).indexOf(id)>=0) return 'V';
+    const row=d.s[id]; if(!row||row[sp.stat]==null) return 'V';
+    const x=+row[sp.stat]; return (sp.dir==='ge'?x>=sp.T:x<sp.T)?'W':'L';
+  }
+  const F={home:+d.h,away:+d.a,stat:{},played:{}}; const tmp=!G[l.gid]&&key==='soccer';
+  if(tmp) G[l.gid]={id:l.gid,key:'soccer',lg:'soccer',teams:{home:{},away:{}}};
+  try{ return gradeLeg(l,F); }catch(e){ return null; } finally{ if(tmp) delete G[l.gid]; }
+}
+function settleFromFinals(games){
+  let n=0;
+  P.calls.forEach(c=>{
+    if(c.status!=='pending') return;
+    let ch=0;
+    c.legs.forEach(l=>{ if(l.res) return; const d=games[l.gid]; if(!d) return; const r=finGrade(l,d,c.key); if(r){ l.res=r; ch++; } });
+    if(!ch) return; n+=ch;
+    if(c.legs.some(l=>l.res==='L')) c.status='miss';
+    else if(c.legs.every(l=>l.res)) c.status=c.legs.every(l=>l.res==='V')?'void':'hit';
+  });
+  if(n){ calRefresh(); persist(); }
+  return n;
+}
+function finalsSync(){
+  if(FIN.busy||Date.now()-FIN.at<10*60e3||!P.calls.some(c=>c.status==='pending')) return;
+  FIN.busy=true;
+  const v=(window.__LSDATA&&window.__LSDATA.meta&&window.__LSDATA.meta.generatedAt)||Date.now();
+  fetch('data/finals.json?v='+encodeURIComponent(v),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    FIN.busy=false; FIN.at=Date.now();
+    if(d&&d.games&&settleFromFinals(d.games)) render();
+  }).catch(()=>{ FIN.busy=false; FIN.at=Date.now(); });
+}
+
 /* ---------- display of tracked calls ---------- */
 function callChip(c){
   const cls=c.status==='hit'?'ok':c.status==='miss'?'bad':'';

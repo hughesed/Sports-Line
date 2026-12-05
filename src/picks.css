@@ -49,3 +49,13 @@ button.potd{cursor:pointer}
 .socm .socbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .socm .odd .o2{font-size:11px}
 .orow.socdraw .team .chip{color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+/* $1 at FanDuel on the past-day report, $10 on gold picks */
+.kv .s.usd{font-weight:600;margin-top:2px}
+.kv .s.usd.ok{color:var(--over)}.kv .s.usd.bad{color:var(--under)}
+.rcl .rcfd{display:block;margin-top:1px}
+.rcusd{margin:4px 0 8px;line-height:1.4}
+.fdc{margin-top:4px}
+.g10{display:block;font-size:12.5px;font-weight:600;margin:2px 0 4px}
+.g10sum{margin:4px 0 10px;padding:8px 10px;border-radius:10px;background:var(--surface2);font-size:13px;line-height:1.45}
+.kv .s.usd b,.rcfd,.rcusd b,.g10sum b{white-space:nowrap}

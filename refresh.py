@@ -243,6 +243,14 @@ def main():
     learn_out["history"] = hist[-6:]
     validate_learn(learn_out)
 
+    # FanDuel closing prices: the last FanDuel line before each game starts is kept (store/fdclose.json), and every past-day call is scored as $1 at that price
+    try:
+        import fdclose
+        fdclose_status = fdclose.run(os.path.join(ROOT, "store", "fdclose.json"), learn_out, games, read_json(f"{DATA}/odds.json", {}), now, today, log,
+                                    extra=(read_json(f"{DATA}/fdodds.json", {}) or {}).get("lines"))
+    except Exception as ex:
+        traceback.print_exc(); fdclose_status = f"error: {type(ex).__name__}: {ex}"[:160]
+
     # ---------------------------------------------------------------- 5. recaps
     log("5/7 past-day recaps")
     try:
@@ -250,6 +258,15 @@ def main():
     except Exception as ex:
         traceback.print_exc(); errors.append(f"recaps: {ex}")
         pastp = read_json(f"{DATA}/pastp.json", {})
+
+    # finals for the page's own pick record: scores and box scores of the cards it showed in the last 8 days (data/finals.json), so picks written
+    # down on the phone (gold picks and slips, safe slips, stacks, combos) are graded even if the app was closed when the game ended
+    try:
+        import finals as FINALS
+        finals_status = FINALS.update(os.path.join(ROOT, "store", "finals.json"), f"{DATA}/finals.json", games, st, now, log)
+    except Exception as ex:
+        traceback.print_exc(); finals_status = f"error: {type(ex).__name__}: {ex}"[:160]
+    log(f"  finals: {finals_status}")
 
     # ---------------------------------------------------------------- 6. log this run's pre-game predictions
     log("6/7 prediction log")
@@ -353,7 +370,7 @@ def main():
                 counts=dict(slate=len(games), playerCards=sum(1 for g in games if g["players"]), teamCards=sum(1 for g in games if not g["players"]), window=sum(len(v) for v in learn_out["window"].values()),
                             sched=sum(len(v) for v in learn_out.get("sched", {}).values()), pastp=len(pastp), predictions=len(pred.recs), graded=live["_all"]["n"], storeGames=sum(len(st.games[lg]) for lg in LEAGUES)),
                 calibration=dict(slopes=slopes, graded=live["_all"]["n"], accML=live["_all"].get("accML"), accBook=live["_all"].get("accBook")),
-                social=social_info, firstBasket=fb_note, propBot=pbot_note, odds=odds_status, oddsLive=live_status, fanduel=fd_status, fanduelDirect=fd_direct, espnXref=xref_status, errors=errors[:20], requests=espn.STATS["requests"], failedRequests=espn.STATS["fails"], retries=espn.STATS["retries"], seconds=round(time.time() - T0, 1))
+                social=social_info, firstBasket=fb_note, propBot=pbot_note, odds=odds_status, oddsLive=live_status, fanduel=fd_status, fanduelDirect=fd_direct, espnXref=xref_status, fanduelClosing=fdclose_status, finals=finals_status, errors=errors[:20], requests=espn.STATS["requests"], failedRequests=espn.STATS["fails"], retries=espn.STATS["retries"], seconds=round(time.time() - T0, 1))
     write_json(f"{DATA}/slate.json", slate)
     write_json(f"{DATA}/learn.json", learn_out)
     write_json(f"{DATA}/pastp.json", pastp)

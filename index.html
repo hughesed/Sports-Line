@@ -623,6 +623,16 @@ button.potd{cursor:pointer}
 .socm .odd .o2{font-size:11px}
 .orow.socdraw .team .chip{color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 
+/* $1 at FanDuel on the past-day report, $10 on gold picks */
+.kv .s.usd{font-weight:600;margin-top:2px}
+.kv .s.usd.ok{color:var(--over)}.kv .s.usd.bad{color:var(--under)}
+.rcl .rcfd{display:block;margin-top:1px}
+.rcusd{margin:4px 0 8px;line-height:1.4}
+.fdc{margin-top:4px}
+.g10{display:block;font-size:12.5px;font-weight:600;margin:2px 0 4px}
+.g10sum{margin:4px 0 10px;padding:8px 10px;border-radius:10px;background:var(--surface2);font-size:13px;line-height:1.45}
+.kv .s.usd b,.rcfd,.rcusd b,.g10sum b{white-space:nowrap}
+
 /* data bar (src/loader.js): "Data updated ...", stale warning, error state */
 .lsbar{font:11.5px/1.35 var(--f-body,system-ui,sans-serif);padding:7px 14px;padding-top:calc(7px + env(safe-area-inset-top,0px));background:var(--surface2,#f3f6fb);color:var(--muted,#566880);border-bottom:1px solid var(--line,#dbe3ee);display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
 .lsbar b{color:var(--ink,#0e1a2b);font-weight:600}
@@ -1405,7 +1415,7 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="5a0b7e9c3f">
+<body data-build="06d04baf57">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -3667,10 +3677,21 @@ const LGT=[['all','All'],['nfl','NFL'],['cfb','CFB'],['nba','NBA'],['cbb','CBB']
 const keyOf=g=>g.key||g.lg;
 function fmtLine(x){ return x==null?'n/a':(x>0?'+'+x:String(x)); }
 function chipOk(label,ok,tip){ const cls=ok===true?'ok':ok===false?'bad':''; return '<span class="vc '+cls+'" title="'+esc(tip||'')+'">'+(ok===true?'✓ ':ok===false?'✗ ':'– ')+esc(label)+'</span>'; }
+/* $1 on every call at FanDuel's last price before the game (engine/fdclose.py puts v[kind].fd = {o: price, l: line, r: W/L/P, n: net on $1}) */
+const usd=x=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(2);
+function usdAdd(t,k,c,has){ const u=t.usd[k]; if(has) u.of++; if(c&&c.fd){ u.n++; u.net+=c.fd.n; if(c.fd.r==='W') u.w++; else if(c.fd.r==='L') u.l++; else u.p++; } }
+function usdLine(u,big){
+  if(!u||!u.of) return '';
+  if(!u.n) return '<div class="s usd">$1 each: no FanDuel price on file</div>';
+  const net=Math.round(u.net*100)/100;
+  return '<div class="s usd '+(net>0?'ok':net<0?'bad':'')+'">$1 × '+u.n+' at FanDuel: <b>'+usd(net)+'</b>'+(u.n<u.of?' <span class="muted">('+(u.of-u.n)+' unpriced)</span>':'')+'</div>';
+}
 function dayTally(games){
-  const t={ml:[0,0],spr:[0,0],tot:[0,0],mll:[0,0],close:[0,0],ups:[0,0],upf:[0,0]};
+  const t={ml:[0,0],spr:[0,0],tot:[0,0],mll:[0,0],close:[0,0],ups:[0,0],upf:[0,0],usd:{}};
+  ['ml','spr','tot','mll'].forEach(k=>t.usd[k]={n:0,of:0,net:0,w:0,l:0,p:0});
   games.forEach(g=>{
     const v=g.v; t.ml[1]++; if(v.ml.ok) t.ml[0]++;
+    usdAdd(t,'ml',v.ml,true); usdAdd(t,'spr',v.spr,!!(v.spr&&v.spr.ok!==null)); usdAdd(t,'tot',v.tot,!!(v.tot&&v.tot.ok!==null)); usdAdd(t,'mll',v.mlLean,!!v.mlLean);
     if(v.spr&&v.spr.ok!==null){ t.spr[1]++; if(v.spr.ok) t.spr[0]++; }
     if(v.tot&&v.tot.ok!==null){ t.tot[1]++; if(v.tot.ok) t.tot[0]++; }
     if(v.mlLean){ t.mll[1]++; if(v.mlLean.ok) t.mll[0]++; }
@@ -3682,14 +3703,15 @@ function dayTally(games){
   return t;
 }
 function tallyHtml(t,sel){
-  const row=(k,lab,a,sub)=>sel?'<button class="kv kvb'+(S.repCat===k?' on':'')+'" data-act="rep-cat" data-k="'+k+'" aria-pressed="'+(S.repCat===k)+'"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'<div class="s kvtap">'+(S.repCat===k?'Hide the list':'Tap to see each one')+'</div></button>'
-    :'<div class="kv"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'</div>';
+  const row=(k,lab,a,sub)=>sel?'<button class="kv kvb'+(S.repCat===k?' on':'')+'" data-act="rep-cat" data-k="'+k+'" aria-pressed="'+(S.repCat===k)+'"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+usdLine(t.usd&&t.usd[k])+'<div class="s kvtap">'+(S.repCat===k?'Hide the list':'Tap to see each one')+'</div></button>'
+    :'<div class="kv"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+usdLine(t.usd&&t.usd[k])+'</div>';
   const f=a=>a[0]+'/'+a[1];
   return '<div class="proj">'+row('ml','Winner picks',f(t.ml))+(t.spr[1]?row('spr','Spread leans',f(t.spr)):'')+(t.tot[1]?row('tot','Total leans',f(t.tot)):'')+(t.mll[1]?row('mll','ML leans',f(t.mll)):'')+(t.close[1]?row('close','Close-game calls',f(t.close)):'')+
     row('ups','Upsets',t.ups[0]+' of '+t.ups[1],'flagged ahead (35%+): '+t.upf[0])+'</div>';
 }
 /* the list behind a tapped tally box: every bet of that kind on that day, right or wrong */
 const REPCAT={ml:'Winner picks',spr:'Spread leans',tot:'Total leans',mll:'ML leans',close:'Close-game calls',ups:'Upsets'};
+const REPUSD={ml:'ml',spr:'spr',tot:'tot',mll:'mll'};
 function repCatRows(games,k){
   const rows=[];
   games.forEach(g=>{
@@ -3703,12 +3725,26 @@ function repCatRows(games,k){
     else if(k==='ups'){ const homeFav=g.pH>=0.5, uw=homeFav?(g.hs<g.as_):(g.hs>g.as_), pu=Math.min(g.pH,1-g.pH); if(!uw) return;
       lab='Underdog '+(homeFav?g.away:g.home)+' won · app gave '+Math.round(pu*100)+'%'; ok=pu>=0.35; }
     if(lab==null) return;
-    rows.push({ok:ok,h:'<div class="rcr '+(ok?'ok':'bad')+'"><span class="rcm">'+(ok?'✓':'✗')+'</span><span class="rcl"><b>'+esc(lab)+'</b><span class="small muted">'+sc+'</span></span>'+lg+'</div>'});
+    const c=k==='ml'?v.ml:k==='spr'?v.spr:k==='tot'?v.tot:k==='mll'?v.mlLean:null;
+    const fdl=!c?'':c.fd?'<span class="small rcfd '+(c.fd.n>0?'okc':c.fd.n<0?'badc':'')+'">FanDuel '+(c.fd.l!=null?(k==='spr'?fmtLine(c.fd.l):c.fd.l)+' ':'')+fo(c.fd.o)+' · $1 → '+usd(c.fd.n)+(c.fd.r==='P'?' (push)':'')+'</span>':'<span class="small muted rcfd">no FanDuel price on file</span>';
+    rows.push({ok:ok,h:'<div class="rcr '+(ok?'ok':'bad')+'"><span class="rcm">'+(ok?'✓':'✗')+'</span><span class="rcl"><b>'+esc(lab)+'</b><span class="small muted">'+sc+'</span>'+fdl+'</span>'+lg+'</div>'});
   });
   rows.sort((a,b)=>(b.ok?1:0)-(a.ok?1:0));
   const w=rows.filter(r=>r.ok).length;
+  const u=REPUSD[k]?dayTally(games).usd[REPUSD[k]]:null;
   return '<div class="rcl-box"><div class="rch"><b>'+REPCAT[k]+'</b><span class="small"><span class="okc">'+w+(k==='ups'?' flagged ahead':' right')+'</span> · <span class="badc">'+(rows.length-w)+(k==='ups'?' not flagged':' wrong')+'</span></span></div>'+
+    (u&&u.n?'<div class="small rcusd">$1 on each at FanDuel\'s last price before the game: staked $'+u.n+', back $'+(u.n+u.net).toFixed(2)+' → <b class="'+(u.net>0?'okc':u.net<0?'badc':'')+'">'+usd(u.net)+'</b> ('+u.w+'-'+u.l+(u.p?'-'+u.p:'')+(u.n<u.of?'; '+(u.of-u.n)+' had no FanDuel price on file and are left out':'')+')</div>':'')+
     (rows.length?rows.map(r=>r.h).join(''):'<div class="small muted">None that day.</div>')+'</div>';
+}
+function fdCloseLine(g){
+  const f=g.fd; if(!f) return '';
+  const p=[];
+  if(f.ml) p.push('ML '+esc(g.away)+' '+fo(f.ml[0])+' / '+esc(g.home)+' '+fo(f.ml[1]));
+  if(f.spr) p.push(esc(g.home)+' '+fmtLine(f.spr[2])+' ('+fo(f.spr[3])+')');
+  if(f.tot) p.push('O/U '+f.tot[0]+' ('+fo(f.tot[1])+' / '+fo(f.tot[2])+')');
+  const v=g.v, bets=[['Pick',v.ml],['Spread lean',v.spr],['Total lean',v.tot],['ML lean',v.mlLean]].filter(x=>x[1]&&x[1].fd);
+  const net=bets.reduce((s,x)=>s+x[1].fd.n,0);
+  return '<div class="small muted fdc">FanDuel close: '+p.join(' · ')+(bets.length?' · <span class="'+(net>0?'okc':net<0?'badc':'')+'">$1 on '+(bets.length===1?'the pick':'each of '+bets.length+' calls')+': '+usd(net)+'</span>':'')+'</div>';
 }
 function reportGame(g){
   const hn=g.home, an=g.away; const win=g.hs>g.as_?hn:an; const margin=Math.abs(g.hs-g.as_);
@@ -3724,7 +3760,7 @@ function reportGame(g){
   const why=(hr&&ar)?'As of that day: '+an+' offense #'+ar[0]+'/'+N+', defense #'+ar[1]+'. '+hn+' offense #'+hr[0]+', defense #'+hr[1]+'. '+(g.mt?'Model total '+g.ft+(g.book&&g.book.total?' (book '+g.book.total+')':'')+', actual '+(g.hs+g.as_)+'.':''):'';
   return '<div class="rg"><div class="rgh"><b>'+esc(an)+' @ '+esc(hn)+'</b><span class="mono">'+g.as_+'–'+g.hs+'</span><span class="badge">'+g.lg.toUpperCase()+'</span></div>'+
     '<div class="small muted">Model: '+esc(hn)+' '+sg(-g.fm)+' · '+Math.round(g.pH*100)+'% '+esc(hn)+(g.book?' · book '+(g.book.spr!=null?esc(hn)+' '+fmtLine(g.book.spr)+', ':'')+(g.book.total?'O/U '+g.book.total:''):'')+' · result: '+esc(win)+' by '+margin+'</div>'+
-    '<div class="vcs">'+chips.join('')+'</div>'+(why?'<div class="small muted">'+esc(why)+'</div>':'')+sgpRecapHtml(g)+'</div>';
+    '<div class="vcs">'+chips.join('')+'</div>'+fdCloseLine(g)+(why?'<div class="small muted">'+esc(why)+'</div>':'')+sgpRecapHtml(g)+'</div>';
 }
 function leagueOK(lg){ return S.league==='all'||S.league===lg; }
 function reportView(date){
@@ -3732,7 +3768,7 @@ function reportView(date){
   const all=[].concat.apply([],Object.keys(LEARN.window).map(k=>LEARN.window[k])).filter(g=>leagueOK(g.lg));
   const t=dayTally(games), tw=dayTally(all);
   return '<section class="game"><div class="sec"><h3>'+wd(date)+' '+mon(date)+' '+dnum(date)+' · what worked <span class="hint">'+games.length+' final'+(games.length===1?'':'s')+'</span></h3>'+
-    (games.length?tallyHtml(t,true)+(S.repCat&&REPCAT[S.repCat]?repCatRows(games,S.repCat):'')+'<div class="small muted">Predictions use only what was known before each game. Leans compare the model with the closing line. A ✓ means the lean beat that line. Player SGPs use standard cutoffs (like 250+ passing yards or 20+ points), not that day\'s book lines, which were not saved.</div>':'<div class="small muted">No games in this league on that day.</div>')+
+    (games.length?tallyHtml(t,true)+(S.repCat&&REPCAT[S.repCat]?repCatRows(games,S.repCat):'')+'<div class="small muted">Predictions use only what was known before each game. Leans compare the model with the closing line. A ✓ means the lean beat that line. Player SGPs use standard cutoffs (like 250+ passing yards or 20+ points), not that day\'s book lines, which were not saved. <b>$1 at FanDuel</b>: the net result of $1 on every call of that kind at FanDuel\'s last price before the game (a win at −150 is +$0.67, a loss −$1, a push $0). Leans are scored at FanDuel\'s own number for that side, which can differ from the closing line behind the ✓/✗. Games with no FanDuel price on file are left out of the dollars, never priced from another book.</div>':'<div class="small muted">No games in this league on that day.</div>')+
     '</div></section>'+
     (typeof goldDayHtml==='function'?goldDayHtml(date):'')+(typeof cxDayHtml==='function'?cxDayHtml(date):'')+callsDayHtml(date)+
     (games.length?'<section class="game"><div class="sec"><h3>Game by game</h3>'+games.map(reportGame).join('')+'</div></section>':'')+
@@ -3897,6 +3933,7 @@ function render(){
   document.body.classList.toggle('vchat',S.view==='chat');
   renderSlip(); renderBank(); if(S.view==='live') afterLiveRender();
   calRefresh(); logPre(); if(typeof plLog==='function'){ try{ plLog(); }catch(e){} } if(typeof goldLog==='function'){ try{ goldLog(); }catch(e){} }
+  if(typeof finalsSync==='function'){ try{ finalsSync(); }catch(e){} }
   if(typeof socAfterRender==='function') socAfterRender();
   if(typeof sbkTidy==='function'){ try{ sbkTidy(); }catch(e){} }
 }
@@ -4187,6 +4224,47 @@ function settleCalls(gid,F){
     if(c.status!=='pending') n++;
   });
   if(n||g2){ calRefresh(); persist(); }
+}
+
+/* ---------- results for picks whose game ended while the app was closed ----------
+   data/finals.json (engine/finals.py): the final score of every card of the last 8 days, and the ESPN box score of cards with player props.
+   Every pending leg of a tracked pick (gold picks and slips, safe slips, stacks, combos, picks of the day) whose game is in the file is graded
+   the same way as at the final whistle; a player missing from the box score is a void, as at FanDuel. Checked at most every 10 minutes. */
+const FIN={at:0,busy:false};
+function finGrade(l,d,key){
+  const sp=l.spec; if(!sp) return null;
+  if(sp.k==='prop'){
+    if(!d.s) return null;                                              // box score not read yet: wait for the next file
+    const pid=String(sp.pid), id=d.s[pid]?pid:((d.al&&d.al[pid])||pid);
+    if((d.x||[]).indexOf(id)>=0) return 'V';
+    const row=d.s[id]; if(!row||row[sp.stat]==null) return 'V';
+    const x=+row[sp.stat]; return (sp.dir==='ge'?x>=sp.T:x<sp.T)?'W':'L';
+  }
+  const F={home:+d.h,away:+d.a,stat:{},played:{}}; const tmp=!G[l.gid]&&key==='soccer';
+  if(tmp) G[l.gid]={id:l.gid,key:'soccer',lg:'soccer',teams:{home:{},away:{}}};
+  try{ return gradeLeg(l,F); }catch(e){ return null; } finally{ if(tmp) delete G[l.gid]; }
+}
+function settleFromFinals(games){
+  let n=0;
+  P.calls.forEach(c=>{
+    if(c.status!=='pending') return;
+    let ch=0;
+    c.legs.forEach(l=>{ if(l.res) return; const d=games[l.gid]; if(!d) return; const r=finGrade(l,d,c.key); if(r){ l.res=r; ch++; } });
+    if(!ch) return; n+=ch;
+    if(c.legs.some(l=>l.res==='L')) c.status='miss';
+    else if(c.legs.every(l=>l.res)) c.status=c.legs.every(l=>l.res==='V')?'void':'hit';
+  });
+  if(n){ calRefresh(); persist(); }
+  return n;
+}
+function finalsSync(){
+  if(FIN.busy||Date.now()-FIN.at<10*60e3||!P.calls.some(c=>c.status==='pending')) return;
+  FIN.busy=true;
+  const v=(window.__LSDATA&&window.__LSDATA.meta&&window.__LSDATA.meta.generatedAt)||Date.now();
+  fetch('data/finals.json?v='+encodeURIComponent(v),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    FIN.busy=false; FIN.at=Date.now();
+    if(d&&d.games&&settleFromFinals(d.games)) render();
+  }).catch(()=>{ FIN.busy=false; FIN.at=Date.now(); });
 }
 
 /* ---------- display of tracked calls ---------- */
@@ -7955,6 +8033,18 @@ document.addEventListener('click',function(e){
   else { S.slip=legs.map(l=>legFor(l.tok)).filter(Boolean); S.betMode='parlay'; S.slipOpen=true; S.slipMsg='Loaded '+S.slip.length+' gold legs. Each is rated '+Math.round(GPK.slip*100)+'%+ but they can still miss together.'; }
   renderSlip(); syncLegButtons(); render();
 },true);
+/* ---------- $10 on each gold pick and each gold slip, at the FanDuel prices written down with it (a void leg drops out of a slip, as at FanDuel) ---------- */
+const G10=10;
+function gold10(c){
+  if(c.status==='pending') return null; if(c.status==='void'||c.status==='hit'&&c.legs.every(l=>l.res==='V')) return 0;
+  if(c.status==='miss') return -G10;
+  const dec=c.legs.filter(l=>l.res!=='V').reduce((d,l)=>d*decOf(l.price),1); return Math.round((G10*dec-G10)*100)/100;
+}
+function gold10Sum(cs){ const t={net:0,n:0,w:0,l:0,wait:0}; cs.forEach(c=>{ const x=gold10(c); if(x==null){ t.wait++; return; } if(c.status==='void') return; t.n++; t.net+=x; if(x>0) t.w++; else if(x<0) t.l++; }); t.net=Math.round(t.net*100)/100; return t; }
+const usd10=x=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(2);
+function gold10Tag(c){ const x=gold10(c); if(x==null) return '<span class="g10 muted">$'+G10+' bet: waiting on finals</span>';
+  return '<span class="g10 '+(x>0?'okc':x<0?'badc':'')+'">$'+G10+' → '+(x>0?'won '+usd10(x)+' (paid $'+(G10+x).toFixed(2)+')':x<0?'lost $'+G10:'refunded')+'</span>'; }
+
 /* ---------- past-day report: that day's gold picks and gold slips, every leg graded ---------- */
 function goldDayHtml(date){
   const cs=P.calls.filter(c=>c.date===date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&c.status!=='void'&&(leagueOK(c.key)));
@@ -7966,8 +8056,13 @@ function goldDayHtml(date){
     return '<div class="plr'+res+'"><div class="plw"><div class="plwh">'+esc(l.label)+'</div><div class="plsub">'+esc(l.game||(g?g.teams.away.abbr+' @ '+g.teams.home.abbr:''))+'</div></div><div class="plpr mono"><span>'+fo(l.price)+'</span></div><div class="plch"><b>'+Math.round(l.p*100)+'%</b></div><span class="cxmk">'+mk+'</span></div>'; };
   const st=c=>c.status==='hit'?'<span class="cxst ok">✓ Hit</span>':c.status==='miss'?'<span class="cxst bad">✗ Missed</span>':'<span class="cxst">Waiting on finals</span>';
   const body=keys.map(k=>{ const mine=cs.filter(c=>c.key===k).sort((a,b)=>(a.kind==='potd'?0:+a.kind.slice(4))-(b.kind==='potd'?0:+b.kind.slice(4)));
-    return '<div class="gold"><div class="glh"><b>'+esc(LGN[k]||k)+'</b></div>'+mine.map(c=>'<div class="cxmini"><div class="cxmh"><b>'+(c.kind==='potd'?'Gold pick':KINDN[c.kind]+' · '+c.legs.length+' legs'+(c.dec?' · '+fo(amerOfDec(c.dec)):''))+'</b>'+st(c)+'</div><div class="plg">'+c.legs.map(l=>row(l,c)).join('')+'</div></div>').join('')+'</div>'; }).join('');
-  return '<section class="game"><div class="sec"><h3>Gold picks <span class="hint">picks '+pk.filter(c=>c.status==='hit').length+'/'+pk.filter(c=>c.status!=='pending').length+' · legs '+legs.filter(l=>l.res==='W').length+'/'+legs.length+'</span></h3>'+body+'</div></section>';
+    return '<div class="gold"><div class="glh"><b>'+esc(LGN[k]||k)+'</b></div>'+mine.map(c=>'<div class="cxmini"><div class="cxmh"><b>'+(c.kind==='potd'?'Gold pick':KINDN[c.kind]+' · '+c.legs.length+' legs'+(c.dec?' · '+fo(amerOfDec(c.dec)):''))+'</b>'+st(c)+'</div>'+gold10Tag(c)+'<div class="plg">'+c.legs.map(l=>row(l,c)).join('')+'</div></div>').join('')+'</div>'; }).join('');
+  const t=gold10Sum(cs);
+  const cut=new Date(Date.parse(date+'T12:00:00Z')-6*864e5).toISOString().slice(0,10);
+  const wk=gold10Sum(P.calls.filter(c=>c.date>=cut&&c.date<=date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&leagueOK(c.key)));
+  const sum='<div class="g10sum"><div><b>$'+G10+' on each gold pick and gold slip</b> that day: '+(t.n?'<b class="'+(t.net>0?'okc':t.net<0?'badc':'')+'">'+usd10(t.net)+'</b> on $'+(t.n*G10)+' staked ('+t.w+' won, '+t.l+' lost)':'nothing graded yet')+(t.wait?' · '+t.wait+' waiting on finals':'')+'</div>'+
+    (wk.n?'<div class="small muted">7 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(wk.net)+' on $'+(wk.n*G10)+' staked ('+wk.w+' won, '+wk.l+' lost). A slip is one $'+G10+' parlay at the price of its legs; a void leg drops out, as at FanDuel.</div>':'')+'</div>';
+  return '<section class="game"><div class="sec"><h3>Gold picks <span class="hint">picks '+pk.filter(c=>c.status==='hit').length+'/'+pk.filter(c=>c.status!=='pending').length+' · legs '+legs.filter(l=>l.res==='W').length+'/'+legs.length+(t.n?' · $'+G10+' each: '+usd10(t.net):'')+'</span></h3>'+sum+body+'</div></section>';
 }
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}
 
