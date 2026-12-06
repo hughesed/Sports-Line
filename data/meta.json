@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5002,
+ "runNumber": 5003,
  "deadlineHit": false,
- "generatedAt": "2026-12-06T21:59:52Z",
- "generatedAtET": "Sun Dec 6, 4:59 PM ET",
+ "generatedAt": "2026-12-06T22:01:41Z",
+ "generatedAtET": "Sun Dec 6, 5:01 PM ET",
  "today": "2026-12-06",
- "lastRunAt": "2026-12-06T21:59:52Z",
+ "lastRunAt": "2026-12-06T22:01:41Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -105,8 +105,8 @@
  },
  "counts": {
   "slate": 36,
-  "playerCards": 18,
-  "teamCards": 18,
+  "playerCards": 19,
+  "teamCards": 17,
   "window": 485,
   "sched": 264,
   "pastp": 12,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 2.1,
+  "seconds": 1.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,21 @@
    "cbb": 832,
    "nhl": 32
   },
-  "gamesUploaded": 10,
-  "simTeamsUploaded": 1216,
+  "gamesUploaded": 5,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 328 graded",
- "propBot": "ok: 49711 legs graded in 21 days (0 this run), 3276 waiting; researched 177 players, moved 152, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 49711 legs graded in 21 days (0 this run), 3276 waiting; researched 161 players, moved 138, kept out 2; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 147 of ~70 events; month 533 of 2200)",
  "oddsLive": "kept (today's odds budget used: 147 events)",
- "fanduel": "ok: FanDuel lines on 19 cards, 752 player stats, FanDuel-only players on 0 cards",
- "fanduelDirect": "ok: 18 games, 1310 player markets; main lines of 28 games on the league pages (20 FanDuel games in odds.json, pulled 2026-12-06T21:59:52Z; 4s)",
- "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 3 cards {'nba': 1, 'nfl': 4}; 10 stats from game logs, 0 from FanDuel's price only; 16 not on either ESPN roster",
- "fanduelClosing": "ok: 21 closing prices updated (44 upcoming games checked); past days: FanDuel prices on 285 of 485 games",
- "finals": "ok: 400 finals for the page (158 with box scores), 0 new this run, 3 ended games waiting",
+ "fanduel": "ok: FanDuel lines on 18 cards, 648 player stats, FanDuel-only players on 0 cards; not in the feed (1): W&M@MISS",
+ "fanduelDirect": "kept (19 FanDuel games in odds.json, pulled 2026-12-06T21:59:52Z; 0s)",
+ "espnXref": "ok: 15 FanDuel players added from ESPN rosters on 4 cards {'nba': 1, 'nfl': 4, 'nhl': 10}; 40 stats from game logs, 0 from FanDuel's price only; 10 not on either ESPN roster",
+ "fanduelClosing": "ok: 2 closing prices updated (41 upcoming games checked); past days: FanDuel prices on 285 of 485 games",
+ "finals": "ok: 400 finals for the page (158 with box scores), 0 new this run, 5 ended games waiting",
  "errors": [],
- "requests": 584,
- "failedRequests": 5,
- "retries": 5,
- "seconds": 35.2
+ "requests": 561,
+ "failedRequests": 7,
+ "retries": 7,
+ "seconds": 30.0
 }
