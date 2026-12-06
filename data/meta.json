@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5009,
+ "runNumber": 5010,
  "deadlineHit": false,
- "generatedAt": "2026-12-06T22:51:05Z",
- "generatedAtET": "Sun Dec 6, 5:51 PM ET",
+ "generatedAt": "2026-12-06T23:01:07Z",
+ "generatedAtET": "Sun Dec 6, 6:01 PM ET",
  "today": "2026-12-06",
- "lastRunAt": "2026-12-06T22:51:05Z",
+ "lastRunAt": "2026-12-06T23:01:07Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -44,13 +44,13 @@
   },
   "nba": {
    "status": "ok",
-   "games": 7,
-   "playerLevel": 6,
+   "games": 6,
+   "playerLevel": 5,
    "teamLevel": 0,
    "carried": 1,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 2960,
+   "newFinals": 1,
+   "storeGames": 2961,
    "lastFinal": "2026-12-06"
   },
   "cfb": {
@@ -66,13 +66,13 @@
   },
   "cbb": {
    "status": "ok",
-   "games": 14,
+   "games": 13,
    "playerLevel": 0,
-   "teamLevel": 6,
+   "teamLevel": 5,
    "carried": 8,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 8279,
+   "newFinals": 2,
+   "storeGames": 8281,
    "lastFinal": "2026-12-06"
   },
   "nhl": {
@@ -104,25 +104,25 @@
   }
  },
  "counts": {
-  "slate": 36,
-  "playerCards": 20,
-  "teamCards": 16,
+  "slate": 34,
+  "playerCards": 19,
+  "teamCards": 15,
   "window": 485,
   "sched": 264,
   "pastp": 12,
   "predictions": 1371,
-  "graded": 1287,
-  "storeGames": 16871
+  "graded": 1288,
+  "storeGames": 16874
  },
  "calibration": {
   "slopes": {
    "cfb": 0.8901,
    "nfl": 1.1145,
    "nhl": 1.15,
-   "nba": 1.0383,
+   "nba": 1.0576,
    "cbb": 0.9653
   },
-  "graded": 1287,
+  "graded": 1288,
   "accML": 0.67,
   "accBook": 0.665
  },
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.7,
+  "seconds": 4.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,22 @@
    "cbb": 832,
    "nhl": 32
   },
-  "gamesUploaded": 8,
+  "gamesUploaded": 5,
   "simTeamsUploaded": 1216,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 328 graded",
- "propBot": "ok: 49747 legs graded in 21 days (0 this run), 3291 waiting; researched 171 players, moved 147, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "0 new snapshots, 1 graded, wnba 6 graded, nba 329 graded",
+ "propBot": "ok: 50049 legs graded in 21 days (302 this run), 2991 waiting; researched 143 players, moved 119, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 147 of ~70 events; month 533 of 2200)",
  "oddsLive": "kept (today's odds budget used: 147 events)",
- "fanduel": "ok: FanDuel lines on 19 cards, 662 player stats, FanDuel-only players on 0 cards; not in the feed (1): W&M@MISS",
- "fanduelDirect": "ok: 18 games, 1133 player markets; main lines of 36 games on the league pages (18 FanDuel games in odds.json, pulled 2026-12-06T22:51:05Z; 4s)",
- "espnXref": "ok: 7 FanDuel players added from ESPN rosters on 5 cards {'nba': 3, 'nfl': 4}; 20 stats from game logs, 0 from FanDuel's price only; 10 not on either ESPN roster",
- "fanduelClosing": "ok: 18 closing prices updated (41 upcoming games checked); past days: FanDuel prices on 285 of 485 games",
- "finals": "ok: 404 finals for the page (159 with box scores), 0 new this run, 11 ended games waiting",
+ "fanduel": "ok: FanDuel lines on 17 cards, 475 player stats, FanDuel-only players on 0 cards; not in the feed (1): W&M@MISS",
+ "fanduelDirect": "ok: 16 games, 769 player markets; main lines of 38 games on the league pages (18 FanDuel games in odds.json, pulled 2026-12-06T23:01:07Z; 4s)",
+ "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 4 cards {'nba': 2, 'nfl': 4}; 18 stats from game logs, 0 from FanDuel's price only; 10 not on either ESPN roster",
+ "fanduelClosing": "ok: 16 closing prices updated (38 upcoming games checked); past days: FanDuel prices on 285 of 485 games",
+ "finals": "ok: 407 finals for the page (160 with box scores), 3 new this run, 10 ended games waiting",
  "errors": [],
- "requests": 572,
+ "requests": 568,
  "failedRequests": 7,
  "retries": 7,
- "seconds": 49.1
+ "seconds": 42.7
 }
