@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 4913,
- "deadlineHit": true,
- "generatedAt": "2026-12-06T00:08:35Z",
- "generatedAtET": "Sat Dec 5, 7:08 PM ET",
+ "runNumber": 4914,
+ "deadlineHit": false,
+ "generatedAt": "2026-12-06T00:18:41Z",
+ "generatedAtET": "Sat Dec 5, 7:18 PM ET",
  "today": "2026-12-05",
- "lastRunAt": "2026-12-06T00:08:35Z",
+ "lastRunAt": "2026-12-06T00:18:41Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -55,10 +55,10 @@
   },
   "cfb": {
    "status": "ok",
-   "games": 7,
+   "games": 6,
    "playerLevel": 0,
    "teamLevel": 0,
-   "carried": 7,
+   "carried": 6,
    "error": null,
    "newFinals": 0,
    "storeGames": 1856,
@@ -71,15 +71,15 @@
    "teamLevel": 0,
    "carried": 0,
    "error": null,
-   "newFinals": 2,
-   "storeGames": 8212,
+   "newFinals": 1,
+   "storeGames": 8213,
    "lastFinal": "2026-12-05"
   },
   "nhl": {
    "status": "ok",
-   "games": 10,
+   "games": 11,
    "playerLevel": 0,
-   "teamLevel": 1,
+   "teamLevel": 2,
    "carried": 9,
    "error": null,
    "newFinals": 0,
@@ -105,14 +105,14 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 35,
-  "teamCards": 3,
+  "playerCards": 34,
+  "teamCards": 4,
   "window": 492,
   "sched": 360,
   "pastp": 12,
-  "predictions": 1349,
+  "predictions": 1350,
   "graded": 1269,
-  "storeGames": 16784
+  "storeGames": 16785
  },
  "calibration": {
   "slopes": {
@@ -128,16 +128,18 @@
  },
  "social": {
   "enabled": true,
-  "errors": [],
+  "errors": [
+   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
+  ],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 3,
-  "failedCalls": 0,
-  "seconds": 0.9,
+  "calls": 10,
+  "failedCalls": 2,
+  "seconds": 3.8,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -147,22 +149,22 @@
    "cbb": 831,
    "nhl": 32
   },
+  "gamesUploaded": 20,
+  "simTeamsUploaded": 1215,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 326 graded",
- "propBot": "ok: 49299 legs graded in 21 days (0 this run), 4040 waiting; researched 291 players, moved 187, kept out 8; calibration on: cfb, nba, nfl, nhl",
- "odds": "ok: 71 events (+6 kept: in play, or leagues not pulled this time); soccer {'UEFA_CHAMPIONS_LEAGUE': 0, 'MLS': 4, 'EPL': 'skipped (time)', 'LA_LIGA': 'skipped (time)', 'BUNDESLIGA': 'skipped (time)', 'IT_SERIE_A': 'skipped (time)', 'FR_LIGUE_1': 'skipped (time)', 'LIGA_MX': 'skipped (time)'}",
- "oddsLive": "ok: 3 in-play events (3 live, 3 with FanDuel lines)",
- "fanduel": "ok: FanDuel lines on 22 cards, 1067 player stats, FanDuel-only players on 0 cards",
- "fanduelDirect": "ok: 21 games, 1977 player markets; main lines of 97 games on the league pages (22 FanDuel games in odds.json, pulled 2026-12-06T00:08:35Z; 4s)",
- "espnXref": "ok: 22 FanDuel players added from ESPN rosters on 11 cards {'nba': 6, 'nfl': 16}; 30 stats from game logs, 29 from FanDuel's price only; 4 not on either ESPN roster",
- "fanduelClosing": "ok: 72 closing prices updated (89 upcoming games checked); past days: FanDuel prices on 187 of 492 games",
+ "propBot": "ok: 49299 legs graded in 21 days (0 this run), 4094 waiting; researched 304 players, moved 227, kept out 8; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (today's odds budget used: 74 of ~70 events; month 460 of 2200)",
+ "oddsLive": "ok: 5 in-play events (5 live, 5 with FanDuel lines)",
+ "fanduel": "ok: FanDuel lines on 23 cards, 1101 player stats, FanDuel-only players on 0 cards",
+ "fanduelDirect": "ok: 22 games, 2025 player markets; main lines of 94 games on the league pages (22 FanDuel games in odds.json, pulled 2026-12-06T00:18:41Z; 6s)",
+ "espnXref": "ok: 34 FanDuel players added from ESPN rosters on 13 cards {'nba': 8, 'nhl': 11, 'nfl': 15}; 92 stats from game logs, 0 from FanDuel's price only; 4 not on either ESPN roster",
+ "fanduelClosing": "ok: 71 closing prices updated (89 upcoming games checked); past days: FanDuel prices on 187 of 492 games",
  "finals": "ok: 375 finals for the page (145 with box scores), 0 new this run, 1 ended games waiting",
- "errors": [
-  "time limit reached: 130 ESPN requests were skipped to stay inside the run budget; the next run catches up"
- ],
- "requests": 1054,
- "failedRequests": 2,
- "retries": 2,
- "seconds": 165.0
+ "errors": [],
+ "requests": 1173,
+ "failedRequests": 3,
+ "retries": 3,
+ "seconds": 64.7
 }
