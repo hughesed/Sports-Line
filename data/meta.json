@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5162,
+ "runNumber": 5163,
  "deadlineHit": false,
- "generatedAt": "2026-12-08T23:55:01Z",
- "generatedAtET": "Tue Dec 8, 6:55 PM ET",
+ "generatedAt": "2026-12-09T00:05:04Z",
+ "generatedAtET": "Tue Dec 8, 7:05 PM ET",
  "today": "2026-12-08",
- "lastRunAt": "2026-12-08T23:55:01Z",
+ "lastRunAt": "2026-12-09T00:05:04Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -44,10 +44,10 @@
   },
   "nba": {
    "status": "ok",
-   "games": 6,
+   "games": 5,
    "playerLevel": 2,
    "teamLevel": 0,
-   "carried": 4,
+   "carried": 3,
    "error": null,
    "newFinals": 0,
    "storeGames": 2971,
@@ -66,10 +66,10 @@
   },
   "cbb": {
    "status": "ok",
-   "games": 16,
+   "games": 15,
    "playerLevel": 0,
-   "teamLevel": 8,
-   "carried": 8,
+   "teamLevel": 6,
+   "carried": 9,
    "error": null,
    "newFinals": 0,
    "storeGames": 8313,
@@ -104,9 +104,9 @@
   }
  },
  "counts": {
-  "slate": 33,
-  "playerCards": 17,
-  "teamCards": 16,
+  "slate": 31,
+  "playerCards": 16,
+  "teamCards": 15,
   "window": 479,
   "sched": 315,
   "pastp": 14,
@@ -128,18 +128,16 @@
  },
  "social": {
   "enabled": true,
-  "errors": [
-   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
-  ],
+  "errors": [],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
-  "failedCalls": 2,
-  "seconds": 3.3,
+  "calls": 3,
+  "failedCalls": 0,
+  "seconds": 0.9,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,21 +147,20 @@
    "cbb": 835,
    "nhl": 32
   },
-  "gamesUploaded": 7,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 339 graded",
- "propBot": "ok: 48227 legs graded in 21 days (0 this run), 1066 waiting; researched 132 players, moved 120, kept out 1; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (today's odds budget used: 89 of ~64 events; month 756 of 2200)",
- "oddsLive": "ok: 4 in-play events (4 live, 3 with FanDuel lines)",
- "fanduel": "ok: FanDuel lines on 17 cards, 445 player stats, FanDuel-only players on 0 cards; not in the feed (2): OMA@TTU, MIN@NE",
- "fanduelDirect": "ok: 17 games, 794 player markets; main lines of 85 games on the league pages (17 FanDuel games in odds.json, pulled 2026-12-08T23:55:01Z; 4s)",
- "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 4 stats from game logs, 0 from FanDuel's price only; 25 not on either ESPN roster",
- "fanduelClosing": "ok: 74 closing prices updated (113 upcoming games checked); past days: FanDuel prices on 312 of 479 games",
+ "propBot": "ok: 48227 legs graded in 21 days (0 this run), 1066 waiting; researched 58 players, moved 53, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "odds": "ok: 48 events (+14 kept: in play, or leagues not pulled this time); soccer {'UEFA_CHAMPIONS_LEAGUE': 8, 'MLS': 0, 'EPL': 'not on the plan (400), retried after 24 h', 'LA_LIGA': 'HTTPError: HTTP Error 400: Bad Request', 'BUNDESLIGA': 'skipped (time)', 'IT_SERIE_A': 'skipped (time)', 'FR_LIGUE_1': 'skipped (time)', 'LIGA_MX': 'skipped (time)'}",
+ "oddsLive": "ok: 24 in-play events (24 live, 23 with FanDuel lines)",
+ "fanduel": "ok: FanDuel lines on 4 cards, 206 player stats, FanDuel-only players on 0 cards; not in the feed (1): MIN@NE",
+ "fanduelDirect": "ok: 4 games, 310 player markets; main lines of 69 games on the league pages (13 FanDuel games in odds.json, pulled 2026-12-09T00:05:04Z; 2s)",
+ "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only",
+ "fanduelClosing": "ok: 55 closing prices updated (85 upcoming games checked); past days: FanDuel prices on 312 of 479 games",
  "finals": "ok: 348 finals for the page (139 with box scores), 0 new this run, 0 ended games waiting",
  "errors": [],
- "requests": 394,
- "failedRequests": 8,
- "retries": 8,
- "seconds": 32.1
+ "requests": 313,
+ "failedRequests": 5,
+ "retries": 5,
+ "seconds": 162.2
 }
