@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5263,
- "deadlineHit": false,
- "generatedAt": "2026-12-09T23:50:33Z",
- "generatedAtET": "Wed Dec 9, 6:50 PM ET",
+ "runNumber": 5264,
+ "deadlineHit": true,
+ "generatedAt": "2026-12-10T00:00:36Z",
+ "generatedAtET": "Wed Dec 9, 7:00 PM ET",
  "today": "2026-12-09",
- "lastRunAt": "2026-12-09T23:50:33Z",
+ "lastRunAt": "2026-12-10T00:00:36Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,8 +71,8 @@
    "teamLevel": 7,
    "carried": 12,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 8372,
+   "newFinals": 1,
+   "storeGames": 8373,
    "lastFinal": "2026-12-09"
   },
   "nhl": {
@@ -112,7 +112,7 @@
   "pastp": 14,
   "predictions": 1437,
   "graded": 1354,
-  "storeGames": 17002
+  "storeGames": 17003
  },
  "calibration": {
   "slopes": {
@@ -128,18 +128,16 @@
  },
  "social": {
   "enabled": true,
-  "errors": [
-   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
-  ],
+  "errors": [],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
-  "failedCalls": 2,
-  "seconds": 1.6,
+  "calls": 3,
+  "failedCalls": 0,
+  "seconds": 0.8,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,21 +147,22 @@
    "cbb": 835,
    "nhl": 32
   },
-  "gamesUploaded": 8,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 341 graded",
- "propBot": "ok: 47712 legs graded in 21 days (0 this run), 2023 waiting; researched 193 players, moved 165, kept out 0; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (today's odds budget used: 127 of ~63 events; month 887 of 2200)",
- "oddsLive": "kept (today's odds budget used: 127 events)",
- "fanduel": "ok: FanDuel lines on 24 cards, 709 player stats, FanDuel-only players on 0 cards",
- "fanduelDirect": "ok: 24 games, 1330 player markets; main lines of 100 games on the league pages (25 FanDuel games in odds.json, pulled 2026-12-09T23:50:33Z; 4s)",
- "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 2 cards {'nba': 5, 'nfl': 1}; 31 stats from game logs, 0 from FanDuel's price only; 14 not on either ESPN roster",
- "fanduelClosing": "ok: 59 closing prices updated (84 upcoming games checked); past days: FanDuel prices on 338 of 465 games",
+ "propBot": "ok: 47712 legs graded in 21 days (0 this run), 2034 waiting; researched 175 players, moved 127, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "odds": "ok: 31 events (+11 kept: in play, or leagues not pulled this time); soccer {'UEFA_CHAMPIONS_LEAGUE': 0, 'MLS': 'skipped (time)', 'EPL': 'skipped (time)', 'LA_LIGA': 'not on the plan (400), retried after 24 h', 'BUNDESLIGA': 'skipped (time)', 'IT_SERIE_A': 'skipped (time)', 'FR_LIGUE_1': 'skipped (time)', 'LIGA_MX': 'skipped (time)'}",
+ "oddsLive": "ok: 17 in-play events (17 live, 16 with FanDuel lines)",
+ "fanduel": "ok: FanDuel lines on 19 cards, 664 player stats, FanDuel-only players on 0 cards",
+ "fanduelDirect": "ok: 19 games, 1275 player markets; main lines of 89 games on the league pages (21 FanDuel games in odds.json, pulled 2026-12-10T00:00:36Z; 4s)",
+ "espnXref": "ok: 4 FanDuel players added from ESPN rosters on 2 cards {'nba': 3, 'nfl': 1}; 2 stats from game logs, 18 from FanDuel's price only; 14 not on either ESPN roster",
+ "fanduelClosing": "ok: 47 closing prices updated (67 upcoming games checked); past days: FanDuel prices on 338 of 465 games",
  "finals": "ok: 341 finals for the page (130 with box scores), 0 new this run, 0 ended games waiting",
- "errors": [],
- "requests": 529,
- "failedRequests": 9,
- "retries": 9,
- "seconds": 36.7
+ "errors": [
+  "time limit reached: 159 ESPN requests were skipped to stay inside the run budget; the next run catches up"
+ ],
+ "requests": 357,
+ "failedRequests": 4,
+ "retries": 6,
+ "seconds": 164.0
 }
