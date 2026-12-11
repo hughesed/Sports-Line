@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5426,
+ "runNumber": 5427,
  "deadlineHit": false,
- "generatedAt": "2026-12-11T17:29:09Z",
- "generatedAtET": "Fri Dec 11, 12:29 PM ET",
+ "generatedAt": "2026-12-11T17:39:03Z",
+ "generatedAtET": "Fri Dec 11, 12:39 PM ET",
  "today": "2026-12-11",
- "lastRunAt": "2026-12-11T17:29:09Z",
+ "lastRunAt": "2026-12-11T17:39:03Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.0,
+  "seconds": 5.9,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,7 +149,8 @@
    "cbb": 842,
    "nhl": 32
   },
-  "gamesUploaded": 12,
+  "gamesUploaded": 8,
+  "simTeamsUploaded": 1226,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 354 graded",
@@ -157,13 +158,13 @@
  "odds": "kept (today's odds budget used: 121 of ~56 events; month 1139 of 2200)",
  "oddsLive": "kept (today's odds budget used: 121 events)",
  "fanduel": "ok: FanDuel lines on 8 cards, 175 player stats, FanDuel-only players on 0 cards; not in the feed (16): NJ@BOS, MTL@CBJ, PIT@TB, WPG@MIN, ATL@CLE, CHI@MIA...",
- "fanduelDirect": "ok: 8 games, 388 player markets; main lines of 81 games on the league pages (12 FanDuel games in odds.json, pulled 2026-12-11T17:29:09Z; 3s)",
+ "fanduelDirect": "kept (12 FanDuel games in odds.json, pulled 2026-12-11T17:29:09Z; 0s)",
  "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 4 stats from game logs, 0 from FanDuel's price only; 14 not on either ESPN roster",
- "fanduelClosing": "ok: 25 closing prices updated (144 upcoming games checked); past days: FanDuel prices on 350 of 436 games",
+ "fanduelClosing": "ok: 0 closing prices updated (144 upcoming games checked); past days: FanDuel prices on 350 of 436 games",
  "finals": "ok: 323 finals for the page (128 with box scores), 0 new this run, 0 ended games waiting",
  "errors": [],
- "requests": 982,
- "failedRequests": 6,
- "retries": 6,
- "seconds": 30.8
+ "requests": 995,
+ "failedRequests": 4,
+ "retries": 4,
+ "seconds": 48.5
 }
