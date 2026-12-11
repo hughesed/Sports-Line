@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5415,
+ "runNumber": 5416,
  "deadlineHit": false,
- "generatedAt": "2026-12-11T13:58:34Z",
- "generatedAtET": "Fri Dec 11, 8:58 AM ET",
+ "generatedAt": "2026-12-11T14:28:45Z",
+ "generatedAtET": "Fri Dec 11, 9:28 AM ET",
  "today": "2026-12-11",
- "lastRunAt": "2026-12-11T13:58:34Z",
+ "lastRunAt": "2026-12-11T14:28:45Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -65,12 +65,12 @@
    "lastFinal": "2026-12-06"
   },
   "cbb": {
-   "status": "ok",
-   "games": 9,
+   "status": "partial",
+   "games": 8,
    "playerLevel": 0,
-   "teamLevel": 6,
+   "teamLevel": 5,
    "carried": 3,
-   "error": null,
+   "error": "ARMY @ COLU: TypeError: unsupported format string passed to NoneType.__format__",
    "newFinals": 0,
    "storeGames": 8442,
    "lastFinal": "2026-12-11"
@@ -104,9 +104,9 @@
   }
  },
  "counts": {
-  "slate": 38,
-  "playerCards": 25,
-  "teamCards": 13,
+  "slate": 37,
+  "playerCards": 26,
+  "teamCards": 11,
   "window": 436,
   "sched": 298,
   "pastp": 14,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 4.0,
+  "seconds": 3.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,21 +149,24 @@
    "cbb": 842,
    "nhl": 32
   },
-  "gamesUploaded": 13,
+  "gamesUploaded": 15,
+  "simTeamsUploaded": 1226,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 354 graded",
- "propBot": "ok: 48468 legs graded in 21 days (0 this run), 520 waiting; researched 56 players, moved 43, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 48468 legs graded in 21 days (0 this run), 573 waiting; researched 63 players, moved 46, kept out 2; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 121 of ~56 events; month 1139 of 2200)",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 11 cards, 164 player stats, FanDuel-only players on 0 cards; not in the feed (13): NAVY@ARMY, ATL@CLE, CHI@MIA, DEN@NYJ, HOU@WSH, IND@PHI...",
- "fanduelDirect": "ok: 11 games, 348 player markets; main lines of 25 games on the league pages (11 FanDuel games in odds.json, pulled 2026-12-11T13:58:34Z; 2s)",
- "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 4 stats from game logs, 0 from FanDuel's price only; 8 not on either ESPN roster",
- "fanduelClosing": "ok: 22 closing prices updated (131 upcoming games checked); past days: FanDuel prices on 350 of 436 games",
+ "fanduel": "ok: FanDuel lines on 11 cards, 175 player stats, FanDuel-only players on 0 cards; not in the feed (12): ATL@CLE, CHI@MIA, DEN@NYJ, HOU@WSH, IND@PHI, NO@CAR...",
+ "fanduelDirect": "ok: 11 games, 380 player markets; main lines of 79 games on the league pages (12 FanDuel games in odds.json, pulled 2026-12-11T14:28:45Z; 2s)",
+ "espnXref": "ok: 8 FanDuel players added from ESPN rosters on 2 cards {'nba': 1, 'cfb': 7}; 15 stats from game logs, 0 from FanDuel's price only; 13 not on either ESPN roster",
+ "fanduelClosing": "ok: 23 closing prices updated (136 upcoming games checked); past days: FanDuel prices on 350 of 436 games",
  "finals": "ok: 323 finals for the page (128 with box scores), 0 new this run, 0 ended games waiting",
- "errors": [],
- "requests": 986,
- "failedRequests": 7,
+ "errors": [
+  "cbb: ARMY @ COLU: TypeError: unsupported format string passed to NoneType.__format__"
+ ],
+ "requests": 930,
+ "failedRequests": 6,
  "retries": 7,
- "seconds": 45.2
+ "seconds": 36.4
 }
