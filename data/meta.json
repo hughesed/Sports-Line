@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "runNumber": 5466,
- "deadlineHit": true,
- "generatedAt": "2026-12-12T00:02:37Z",
- "generatedAtET": "Fri Dec 11, 7:02 PM ET",
+ "runNumber": 5467,
+ "deadlineHit": false,
+ "generatedAt": "2026-12-12T00:12:39Z",
+ "generatedAtET": "Fri Dec 11, 7:12 PM ET",
  "today": "2026-12-11",
- "lastRunAt": "2026-12-12T00:02:37Z",
+ "lastRunAt": "2026-12-12T00:12:39Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
   "nfl": {
    "status": "ok",
-   "games": 13,
+   "games": 12,
    "playerLevel": 10,
    "teamLevel": 2,
-   "carried": 1,
+   "carried": 0,
    "error": null,
    "newFinals": 0,
    "storeGames": 479,
@@ -44,10 +44,10 @@
   },
   "nba": {
    "status": "ok",
-   "games": 15,
+   "games": 13,
    "playerLevel": 4,
-   "teamLevel": 4,
-   "carried": 7,
+   "teamLevel": 3,
+   "carried": 6,
    "error": null,
    "newFinals": 0,
    "storeGames": 2986,
@@ -77,9 +77,9 @@
   },
   "nhl": {
    "status": "ok",
-   "games": 6,
+   "games": 9,
    "playerLevel": 0,
-   "teamLevel": 0,
+   "teamLevel": 3,
    "carried": 6,
    "error": null,
    "newFinals": 0,
@@ -128,16 +128,18 @@
  },
  "social": {
   "enabled": true,
-  "errors": [],
+  "errors": [
+   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
+  ],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 3,
-  "failedCalls": 0,
-  "seconds": 1.1,
+  "calls": 10,
+  "failedCalls": 2,
+  "seconds": 4.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -147,22 +149,22 @@
    "cbb": 842,
    "nhl": 32
   },
+  "gamesUploaded": 10,
+  "simTeamsUploaded": 1226,
   "configured": true
  },
- "firstBasket": "1 new snapshots, 0 graded, wnba 6 graded, nba 354 graded",
- "propBot": "ok: 48468 legs graded in 21 days (0 this run), 964 waiting; researched 63 players, moved 44, kept out 1; calibration on: cfb, nba, nfl, nhl",
- "odds": "ok: 64 events (+1 kept: in play, or leagues not pulled this time); soccer {'UEFA_CHAMPIONS_LEAGUE': 0, 'MLS': 2, 'EPL': 'HTTPError: HTTP Error 400: Bad Request', 'LA_LIGA': 'HTTPError: HTTP Error 400: Bad Request', 'BUNDESLIGA': 'skipped (time)', 'IT_SERIE_A': 'skipped (time)', 'FR_LIGUE_1': 'skipped (time)', 'LIGA_MX': 'skipped (time)'}",
- "oddsLive": "ok: 0 in-play events (0 live, 0 with FanDuel lines)",
- "fanduel": "ok: FanDuel lines on 9 cards, 200 player stats, FanDuel-only players on 0 cards; not in the feed (12): ATL@CLE, CHI@MIA, DEN@NYJ, HOU@WSH, IND@PHI, NO@CAR...",
- "fanduelDirect": "ok: 9 games, 414 player markets; main lines of 159 games on the league pages (21 FanDuel games in odds.json, pulled 2026-12-12T00:02:37Z; 2s)",
- "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 2 cards {'nba': 6}; 0 stats from game logs, 28 from FanDuel's price only; 5 not on either ESPN roster",
- "fanduelClosing": "ok: 96 closing prices updated (135 upcoming games checked); past days: FanDuel prices on 350 of 436 games",
+ "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 354 graded",
+ "propBot": "ok: 48468 legs graded in 21 days (0 this run), 1051 waiting; researched 99 players, moved 81, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (today's odds budget used: 64 of ~53 events; month 1203 of 2200)",
+ "oddsLive": "ok: 3 in-play events (3 live, 2 with FanDuel lines)",
+ "fanduel": "ok: FanDuel lines on 12 cards, 321 player stats, FanDuel-only players on 0 cards; not in the feed (12): ATL@CLE, CHI@MIA, DEN@NYJ, HOU@WSH, IND@PHI, NO@CAR...",
+ "fanduelDirect": "ok: 12 games, 585 player markets; main lines of 156 games on the league pages (18 FanDuel games in odds.json, pulled 2026-12-12T00:12:39Z; 3s)",
+ "espnXref": "ok: 40 FanDuel players added from ESPN rosters on 6 cards {'nba': 7, 'nhl': 33}; 129 stats from game logs, 0 from FanDuel's price only; 5 not on either ESPN roster",
+ "fanduelClosing": "ok: 95 closing prices updated (135 upcoming games checked); past days: FanDuel prices on 350 of 436 games",
  "finals": "ok: 324 finals for the page (128 with box scores), 0 new this run, 0 ended games waiting",
- "errors": [
-  "time limit reached: 50 ESPN requests were skipped to stay inside the run budget; the next run catches up"
- ],
- "requests": 1000,
- "failedRequests": 6,
- "retries": 6,
- "seconds": 158.4
+ "errors": [],
+ "requests": 1082,
+ "failedRequests": 10,
+ "retries": 10,
+ "seconds": 65.0
 }
