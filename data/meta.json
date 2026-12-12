@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5529,
+ "runNumber": 5530,
  "deadlineHit": false,
- "generatedAt": "2026-12-12T17:45:32Z",
- "generatedAtET": "Sat Dec 12, 12:45 PM ET",
+ "generatedAt": "2026-12-12T17:55:33Z",
+ "generatedAtET": "Sat Dec 12, 12:55 PM ET",
  "today": "2026-12-12",
- "lastRunAt": "2026-12-12T17:45:32Z",
+ "lastRunAt": "2026-12-12T17:55:33Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.1,
+  "seconds": 6.8,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,21 +149,22 @@
    "cbb": 842,
    "nhl": 32
   },
-  "gamesUploaded": 15,
+  "gamesUploaded": 14,
+  "simTeamsUploaded": 1226,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 355 graded",
- "propBot": "ok: 47166 legs graded in 21 days (0 this run), 3885 waiting; researched 326 players, moved 253, kept out 4; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 47166 legs graded in 21 days (0 this run), 3889 waiting; researched 327 players, moved 255, kept out 5; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 109 of ~53 events; month 1248 of 2200)",
  "oddsLive": "no games in play",
- "fanduel": "ok: FanDuel lines on 24 cards, 1217 player stats, FanDuel-only players on 0 cards",
- "fanduelDirect": "ok: 24 games, 2384 player markets; main lines of 196 games on the league pages (24 FanDuel games in odds.json, pulled 2026-12-12T17:45:32Z; 6s)",
- "espnXref": "ok: 23 FanDuel players added from ESPN rosters on 10 cards {'nba': 1, 'nfl': 22}; 45 stats from game logs, 0 from FanDuel's price only; 5 not on either ESPN roster",
+ "fanduel": "ok: FanDuel lines on 24 cards, 1218 player stats, FanDuel-only players on 0 cards",
+ "fanduelDirect": "ok: 24 games, 2386 player markets; main lines of 196 games on the league pages (24 FanDuel games in odds.json, pulled 2026-12-12T17:55:33Z; 9s)",
+ "espnXref": "ok: 22 FanDuel players added from ESPN rosters on 9 cards {'nfl': 22}; 42 stats from game logs, 0 from FanDuel's price only; 5 not on either ESPN roster",
  "fanduelClosing": "ok: 114 closing prices updated (174 upcoming games checked); past days: FanDuel prices on 346 of 426 games",
  "finals": "ok: 272 finals for the page (119 with box scores), 0 new this run, 0 ended games waiting",
  "errors": [],
- "requests": 1208,
+ "requests": 1209,
  "failedRequests": 3,
  "retries": 3,
- "seconds": 54.1
+ "seconds": 59.2
 }
