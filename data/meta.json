@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5665,
+ "runNumber": 5666,
  "deadlineHit": false,
- "generatedAt": "2026-12-13T23:21:41Z",
- "generatedAtET": "Sun Dec 13, 6:21 PM ET",
+ "generatedAt": "2026-12-13T23:31:43Z",
+ "generatedAtET": "Sun Dec 13, 6:31 PM ET",
  "today": "2026-12-13",
- "lastRunAt": "2026-12-13T23:21:41Z",
+ "lastRunAt": "2026-12-13T23:31:43Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -44,9 +44,9 @@
   },
   "nba": {
    "status": "ok",
-   "games": 4,
+   "games": 5,
    "playerLevel": 2,
-   "teamLevel": 0,
+   "teamLevel": 1,
    "carried": 2,
    "error": null,
    "newFinals": 0,
@@ -104,13 +104,13 @@
   }
  },
  "counts": {
-  "slate": 32,
-  "playerCards": 17,
+  "slate": 33,
+  "playerCards": 18,
   "teamCards": 15,
   "window": 410,
   "sched": 253,
   "pastp": 14,
-  "predictions": 1541,
+  "predictions": 1542,
   "graded": 1457,
   "storeGames": 17283
  },
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 1.6,
+  "seconds": 2.9,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,21 +149,22 @@
    "cbb": 845,
    "nhl": 32
   },
-  "gamesUploaded": 6,
+  "gamesUploaded": 4,
+  "simTeamsUploaded": 1229,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 365 graded",
- "propBot": "ok: 50074 legs graded in 21 days (0 this run), 1831 waiting; researched 137 players, moved 123, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "1 new snapshots, 0 graded, wnba 6 graded, nba 365 graded",
+ "propBot": "ok: 50074 legs graded in 21 days (0 this run), 1901 waiting; researched 140 players, moved 124, kept out 1; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 108 of ~50 events; month 1356 of 2200)",
  "oddsLive": "kept (today's odds budget used: 108 events)",
- "fanduel": "ok: FanDuel lines on 11 cards, 248 player stats, FanDuel-only players on 0 cards; not in the feed (6): LAC@SA, LMU@MCN, COFC@BEL, SCU@MCN, ASU@ORST, KENN@TLSA",
- "fanduelDirect": "ok: 11 games, 519 player markets; main lines of 25 games on the league pages (11 FanDuel games in odds.json, pulled 2026-12-13T23:21:41Z; 2s)",
- "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 2 cards {'nfl': 5}; 9 stats from game logs, 0 from FanDuel's price only; 8 not on either ESPN roster",
+ "fanduel": "ok: FanDuel lines on 12 cards, 272 player stats, FanDuel-only players on 0 cards; not in the feed (7): LAC@SA, LMU@MCN, COFC@BEL, WIN@WYO, SCU@MCN, ASU@ORST...",
+ "fanduelDirect": "ok: 12 games, 567 player markets; main lines of 30 games on the league pages (12 FanDuel games in odds.json, pulled 2026-12-13T23:31:43Z; 3s)",
+ "espnXref": "ok: 8 FanDuel players added from ESPN rosters on 3 cards {'nfl': 5, 'nba': 3}; 33 stats from game logs, 0 from FanDuel's price only; 8 not on either ESPN roster",
  "fanduelClosing": "ok: 13 closing prices updated (38 upcoming games checked); past days: FanDuel prices on 332 of 410 games",
- "finals": "ok: 314 finals for the page (141 with box scores), 0 new this run, 5 ended games waiting",
+ "finals": "ok: 314 finals for the page (141 with box scores), 0 new this run, 11 ended games waiting",
  "errors": [],
- "requests": 456,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 23.3
+ "requests": 476,
+ "failedRequests": 6,
+ "retries": 6,
+ "seconds": 32.2
 }
