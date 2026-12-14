@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5684,
+ "runNumber": 5685,
  "deadlineHit": false,
- "generatedAt": "2026-12-14T02:32:16Z",
- "generatedAtET": "Sun Dec 13, 9:32 PM ET",
+ "generatedAt": "2026-12-14T02:42:19Z",
+ "generatedAtET": "Sun Dec 13, 9:42 PM ET",
  "today": "2026-12-13",
- "lastRunAt": "2026-12-14T02:32:16Z",
+ "lastRunAt": "2026-12-14T02:42:19Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -82,9 +82,9 @@
    "teamLevel": 0,
    "carried": 8,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 530,
-   "lastFinal": "2026-12-13"
+   "newFinals": 1,
+   "storeGames": 531,
+   "lastFinal": "2026-12-14"
   },
   "tennis": {
    "status": "ok",
@@ -111,8 +111,8 @@
   "sched": 253,
   "pastp": 14,
   "predictions": 1546,
-  "graded": 1469,
-  "storeGames": 17299
+  "graded": 1470,
+  "storeGames": 17300
  },
  "calibration": {
   "slopes": {
@@ -122,8 +122,8 @@
    "nba": 1.0,
    "cbb": 1.0
   },
-  "graded": 1469,
-  "accML": 0.671,
+  "graded": 1470,
+  "accML": 0.67,
   "accBook": 0.666
  },
  "social": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 1.5,
+  "seconds": 5.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -150,20 +150,21 @@
    "nhl": 32
   },
   "gamesUploaded": 1,
+  "simTeamsUploaded": 1229,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 367 graded",
- "propBot": "ok: 51182 legs graded in 21 days (0 this run), 934 waiting; researched 86 players, moved 76, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 51206 legs graded in 21 days (24 this run), 910 waiting; researched 86 players, moved 76, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 99 of ~47 events; month 1455 of 2200)",
  "oddsLive": "kept (today's odds budget used: 99 events)",
  "fanduel": "ok: FanDuel lines on 13 cards, 202 player stats, FanDuel-only players on 0 cards; not in the feed (3): SCU@MCN, KENN@TLSA, BUFF@UNT",
- "fanduelDirect": "ok: 13 games, 368 player markets; main lines of 34 games on the league pages (13 FanDuel games in odds.json, pulled 2026-12-14T02:32:16Z; 2s)",
+ "fanduelDirect": "kept (13 FanDuel games in odds.json, pulled 2026-12-14T02:32:16Z; 0s)",
  "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only",
- "fanduelClosing": "ok: 19 closing prices updated (31 upcoming games checked); past days: FanDuel prices on 332 of 410 games",
- "finals": "ok: 330 finals for the page (147 with box scores), 0 new this run, 4 ended games waiting",
+ "fanduelClosing": "ok: 0 closing prices updated (31 upcoming games checked); past days: FanDuel prices on 332 of 410 games",
+ "finals": "ok: 331 finals for the page (148 with box scores), 1 new this run, 3 ended games waiting",
  "errors": [],
- "requests": 333,
- "failedRequests": 6,
- "retries": 6,
+ "requests": 335,
+ "failedRequests": 8,
+ "retries": 8,
  "seconds": 31.4
 }
