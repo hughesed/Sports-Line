@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 5834,
+ "runNumber": 5835,
  "deadlineHit": false,
- "generatedAt": "2026-12-15T18:01:01Z",
- "generatedAtET": "Tue Dec 15, 1:01 PM ET",
+ "generatedAt": "2026-12-15T18:11:02Z",
+ "generatedAtET": "Tue Dec 15, 1:11 PM ET",
  "today": "2026-12-15",
- "lastRunAt": "2026-12-15T18:01:01Z",
+ "lastRunAt": "2026-12-15T18:11:02Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,7 +71,7 @@
    "teamLevel": 7,
    "carried": 6,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 8614,
    "lastFinal": "2026-12-15"
   },
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 5.5,
+  "seconds": 2.5,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,8 +149,7 @@
    "cbb": 847,
    "nhl": 32
   },
-  "gamesUploaded": 10,
-  "simTeamsUploaded": 1231,
+  "gamesUploaded": 3,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 380 graded",
@@ -158,13 +157,13 @@
  "odds": "kept (today's odds budget used: 97 of ~44 events; month 1552 of 2200)",
  "oddsLive": "no games in play",
  "fanduel": "ok: FanDuel lines on 19 cards, 400 player stats, FanDuel-only players on 0 cards; not in the feed (2): USA@FRES, SF@LAC",
- "fanduelDirect": "ok: 19 games, 731 player markets; main lines of 107 games on the league pages (21 FanDuel games in odds.json, pulled 2026-12-15T18:01:01Z; 5s)",
+ "fanduelDirect": "kept (21 FanDuel games in odds.json, pulled 2026-12-15T18:01:01Z; 0s)",
  "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 15 not on either ESPN roster",
- "fanduelClosing": "ok: 52 closing prices updated (123 upcoming games checked); past days: FanDuel prices on 331 of 407 games",
+ "fanduelClosing": "ok: 0 closing prices updated (123 upcoming games checked); past days: FanDuel prices on 331 of 407 games",
  "finals": "ok: 334 finals for the page (143 with box scores), 0 new this run, 0 ended games waiting",
  "errors": [],
- "requests": 455,
- "failedRequests": 5,
- "retries": 5,
- "seconds": 36.9
+ "requests": 431,
+ "failedRequests": 6,
+ "retries": 6,
+ "seconds": 31.6
 }
