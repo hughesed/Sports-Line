@@ -304,6 +304,13 @@ svg.chart text.dnpt{font-size:6.5px}
 .cal{background:var(--surface);color:var(--ink);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .calhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
 .dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dgrid7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dwk{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:700}
+.dscroll{max-height:min(60vh,400px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:-4px;padding:2px 0}
+.dgrid7 .dcell{padding:5px 1px}
+.dgrid7 .dcell .n{font-size:16px}
+.dgrid7 .dcell .c{font-size:9px}
+.dcell .mo1{color:var(--accent);font-weight:800}
 .dcell{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .dcell .w{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .dcell .n{font-size:18px;font-weight:800;line-height:1.1}
@@ -1412,10 +1419,14 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 .llou>h3{margin:0}
 #fs-ou{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 
+/* past days: Overs & Unders list (src/oupast.js) */
+.rcl .rcfd.oufd{white-space:normal;font-weight:600}
+.rcr.ourc:not(.ok):not(.bad){background:var(--surface2)}
+
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="06d04baf57">
+<body data-build="a6348c8738">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -3632,13 +3643,17 @@ function boostHtml(compact){
 
 /* ---------- calendar ---------- */
 function calHtml(){
-  const cells=LEARN.days.map(d=>{
-    const sel=d.date===S.date; const tag=d.kind==='today'?'Today':'';
-    return '<button class="dcell'+(sel?' sel':'')+(d.kind==='today'?' tod':'')+'" data-act="date" data-d="'+d.date+'"'+(d.ok?'':' disabled')+' aria-pressed="'+sel+'" aria-label="'+esc(wd(d.date)+' '+mon(d.date)+' '+dnum(d.date)+(d.ok?', '+d.n+(d.n===1?' game':' games'):', no data'))+'">'+(d.kind==='today'&&anyLive()?'<i class="livedot"></i>':'')+(callCount(d.date)?'<i class="cdot" title="Tracked picks"></i>':'')+'<span class="w">'+wd(d.date)+'</span><span class="n">'+dnum(d.date)+'</span><span class="c">'+(d.ok?(d.kind==='past'?d.n+' final':d.n+(d.n===1?' game':' games')):'none')+'</span></button>';
+  const ds=LEARN.days; if(!ds.length) return '';
+  const lead=new Date(ds[0].date+'T12:00:00').getDay();          // the first day sits under its weekday
+  const back=ds.filter(d=>d.kind==='past').length, ahead=ds.filter(d=>d.kind==='future').length;
+  const cells=ds.map((d,i)=>{
+    const sel=d.date===S.date; const first=i===0||d.date.slice(8)==='01';
+    return '<button class="dcell'+(sel?' sel':'')+(d.kind==='today'?' tod':'')+'" data-act="date" data-d="'+d.date+'"'+(d.ok?'':' disabled')+' aria-pressed="'+sel+'" aria-label="'+esc(wd(d.date)+' '+mon(d.date)+' '+dnum(d.date)+(d.ok?', '+d.n+(d.n===1?' game':' games'):', no data'))+'">'+(d.kind==='today'&&anyLive()?'<i class="livedot"></i>':'')+(callCount(d.date)?'<i class="cdot" title="Tracked picks"></i>':'')+'<span class="w'+(first?' mo1':'')+'">'+(first?mon(d.date):'&nbsp;')+'</span>'+'<span class="n">'+dnum(d.date)+'</span><span class="c">'+(d.ok?(d.kind==='past'?d.n+' final':d.kind==='today'?'today':d.n+(d.n===1?' game':' games')):'none')+'</span></button>';
   }).join('');
-  return '<div class="cal"><div class="calhead"><b>Pick a day</b><span class="muted small">7 days back, 4 ahead. Greyed days have no data.</span></div><div class="dgrid">'+cells+'</div></div>';
+  const head=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>'<span class="dwk">'+w+'</span>').join('');
+  return '<div class="cal"><div class="calhead"><b>Pick a day</b><span class="muted small">'+back+' days back, '+ahead+' ahead. Greyed days have no data.</span></div><div class="dgrid dgrid7">'+head+'</div><div class="dscroll"><div class="dgrid dgrid7">'+'<span></span>'.repeat(lead)+cells+'</div></div></div>';
 }
-
+function calScroll(){ try{ const b=document.querySelector('.dscroll'), c=b&&b.querySelector('.dcell.sel')||b&&b.querySelector('.dcell.tod'); if(b&&c) b.scrollTop=Math.max(0,c.offsetTop-b.offsetTop-b.clientHeight+c.offsetHeight+8); }catch(e){} }
 
 /* ---------- player SGP recap (past days) ---------- */
 const SGPT={
@@ -3702,15 +3717,15 @@ function dayTally(games){
   });
   return t;
 }
-function tallyHtml(t,sel){
+function tallyHtml(t,sel,extra){
   const row=(k,lab,a,sub)=>sel?'<button class="kv kvb'+(S.repCat===k?' on':'')+'" data-act="rep-cat" data-k="'+k+'" aria-pressed="'+(S.repCat===k)+'"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+usdLine(t.usd&&t.usd[k])+'<div class="s kvtap">'+(S.repCat===k?'Hide the list':'Tap to see each one')+'</div></button>'
     :'<div class="kv"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+usdLine(t.usd&&t.usd[k])+'</div>';
   const f=a=>a[0]+'/'+a[1];
   return '<div class="proj">'+row('ml','Winner picks',f(t.ml))+(t.spr[1]?row('spr','Spread leans',f(t.spr)):'')+(t.tot[1]?row('tot','Total leans',f(t.tot)):'')+(t.mll[1]?row('mll','ML leans',f(t.mll)):'')+(t.close[1]?row('close','Close-game calls',f(t.close)):'')+
-    row('ups','Upsets',t.ups[0]+' of '+t.ups[1],'flagged ahead (35%+): '+t.upf[0])+'</div>';
+    row('ups','Upsets',t.ups[0]+' of '+t.ups[1],'flagged ahead (35%+): '+t.upf[0])+(extra||'')+'</div>';
 }
 /* the list behind a tapped tally box: every bet of that kind on that day, right or wrong */
-const REPCAT={ml:'Winner picks',spr:'Spread leans',tot:'Total leans',mll:'ML leans',close:'Close-game calls',ups:'Upsets'};
+const REPCAT={ml:'Winner picks',spr:'Spread leans',tot:'Total leans',mll:'ML leans',close:'Close-game calls',ups:'Upsets',ou:'Overs & Unders',out:'O/U game-total leans'};
 const REPUSD={ml:'ml',spr:'spr',tot:'tot',mll:'mll'};
 function repCatRows(games,k){
   const rows=[];
@@ -3763,16 +3778,24 @@ function reportGame(g){
     '<div class="vcs">'+chips.join('')+'</div>'+fdCloseLine(g)+(why?'<div class="small muted">'+esc(why)+'</div>':'')+sgpRecapHtml(g)+'</div>';
 }
 function leagueOK(lg){ return S.league==='all'||S.league===lg; }
+function dayShift(d,k){ return new Date(Date.parse(d+'T12:00:00Z')+k*864e5).toISOString().slice(0,10); }
+function rangeHtml(days,title){
+  /* the last N days before today together: every call, $1 at FanDuel, and the Overs & Unders record */
+  const from=dayShift(TODAY,-days), to=dayShift(TODAY,-1);
+  const all=[].concat.apply([],Object.keys(LEARN.window).filter(k=>k>=from&&k<=to).map(k=>LEARN.window[k])).filter(g=>leagueOK(g.lg));
+  const ou=typeof oulRangeBoxes==='function'?oulRangeBoxes(from,to):'';
+  return '<section class="game"><div class="sec"><h3>'+title+' <span class="hint">'+all.length+' games · '+mon(from)+' '+dnum(from)+' – '+mon(to)+' '+dnum(to)+'</span></h3>'+tallyHtml(dayTally(all),false,ou)+'</div></section>';
+}
 function reportView(date){
   const games=(LEARN.window[date]||[]).filter(g=>leagueOK(g.lg)).sort((a,b)=>a.lg.localeCompare(b.lg));
-  const all=[].concat.apply([],Object.keys(LEARN.window).map(k=>LEARN.window[k])).filter(g=>leagueOK(g.lg));
-  const t=dayTally(games), tw=dayTally(all);
+  const t=dayTally(games), oub=typeof oulDayBoxes==='function'?oulDayBoxes(date,true):'';
+  const cat=S.repCat&&REPCAT[S.repCat]?((S.repCat==='ou'||S.repCat==='out')?(typeof oulRows==='function'?oulRows(date,S.repCat):''):repCatRows(games,S.repCat)):'';
   return '<section class="game"><div class="sec"><h3>'+wd(date)+' '+mon(date)+' '+dnum(date)+' · what worked <span class="hint">'+games.length+' final'+(games.length===1?'':'s')+'</span></h3>'+
-    (games.length?tallyHtml(t,true)+(S.repCat&&REPCAT[S.repCat]?repCatRows(games,S.repCat):'')+'<div class="small muted">Predictions use only what was known before each game. Leans compare the model with the closing line. A ✓ means the lean beat that line. Player SGPs use standard cutoffs (like 250+ passing yards or 20+ points), not that day\'s book lines, which were not saved. <b>$1 at FanDuel</b>: the net result of $1 on every call of that kind at FanDuel\'s last price before the game (a win at −150 is +$0.67, a loss −$1, a push $0). Leans are scored at FanDuel\'s own number for that side, which can differ from the closing line behind the ✓/✗. Games with no FanDuel price on file are left out of the dollars, never priced from another book.</div>':'<div class="small muted">No games in this league on that day.</div>')+
+    (games.length||oub?tallyHtml(t,true,oub)+cat+'<div class="small muted">Predictions use only what was known before each game. Leans compare the model with the closing line. A ✓ means the lean beat that line. Player SGPs use standard cutoffs (like 250+ passing yards or 20+ points), not that day\'s book lines, which were not saved. <b>$1 at FanDuel</b>: the net result of $1 on every call of that kind at FanDuel\'s last price before the game (a win at −150 is +$0.67, a loss −$1, a push $0). Leans are scored at FanDuel\'s own number for that side, which can differ from the closing line behind the ✓/✗. Games with no FanDuel price on file are left out of the dollars, never priced from another book. <b>Overs &amp; Unders</b>: the picks each game card showed last before its start, graded from the box score, $1 each at the FanDuel price on the card.</div>':'<div class="small muted">No games in this league on that day.</div>')+
     '</div></section>'+
     (typeof goldDayHtml==='function'?goldDayHtml(date):'')+(typeof cxDayHtml==='function'?cxDayHtml(date):'')+callsDayHtml(date)+
     (games.length?'<section class="game"><div class="sec"><h3>Game by game</h3>'+games.map(reportGame).join('')+'</div></section>':'')+
-    '<section class="game"><div class="sec"><h3>Last 7 days together <span class="hint">'+all.length+' games</span></h3>'+tallyHtml(tw)+'</div></section>'+callsSummaryHtml()+selfCheckHtml()+learnPanel();
+    rangeHtml(7,'Last 7 days together')+rangeHtml(30,'Last 30 days together')+callsSummaryHtml()+selfCheckHtml()+learnPanel();
 }
 function liveRecordHtml(){
   /* the bot's own graded record: every pre-game prediction it logs is graded when the final arrives, and the win-chance scale is nudged (never more than 15%) by how those did */
@@ -3943,7 +3966,7 @@ document.addEventListener('click',function(e){
   const t=e.target.closest('[data-act]'); if(!t) return;
   const act=t.getAttribute('data-act');
   if(act==='theme'){ themeCycle(); return; }
-  if(act==='cal'){ S.calOpen=!S.calOpen; render(); return; }
+  if(act==='cal'){ S.calOpen=!S.calOpen; render(); if(S.calOpen) calScroll(); return; }
   if(act==='date'){ S.date=t.getAttribute('data-d'); S.calOpen=false; S.view='pre'; render(); window.scrollTo(0,0); return; }
   if(act==='learn'){ S.learnOpen=!S.learnOpen; render(); return; }
   if(act==='rep-cat'){ const k=t.getAttribute('data-k'); S.repCat=S.repCat===k?null:k; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
@@ -4019,7 +4042,7 @@ function linesSrcHtml(g){
 }
 
 /* ================= safe slips, pick of the day, tracked calls, self-check ================= */
-const POTD_P=0.90, POTD_PRICE=-140, MIN_SAFE=0.68, KEEP_DAYS=24, MAX_CALLS=700, MAX_LIVE_PER_GAME=8;
+const POTD_P=0.90, POTD_PRICE=-140, MIN_SAFE=0.68, KEEP_DAYS=31, MAX_CALLS=700, MAX_LIVE_PER_GAME=8;
 const KINDN={safe2:'Safe 2',safe4:'Safe 4',safe8:'Safe 8',potd:'Gold pick',live:'Live calls',pl4:'Stack 4',pl8:'Stack 8',pl12:'Stack 12-15',pl6:'Floor 6',gold3:'Gold 3',gold5:'Gold 5',cx1:'Combo double',cx2:'Combo 2x',cx3:'Combo 3x',cx4:'Combo 4x',cx5:'Combo 5x'};
 const CALL_KINDS=['potd','gold3','gold5','safe2','safe4','safe8','live','pl4','pl8','pl12','pl6','cx1','cx2','cx3','cx4','cx5'];
 const isStack=c=>!!c&&c.multi===true;
@@ -8060,8 +8083,11 @@ function goldDayHtml(date){
   const t=gold10Sum(cs);
   const cut=new Date(Date.parse(date+'T12:00:00Z')-6*864e5).toISOString().slice(0,10);
   const wk=gold10Sum(P.calls.filter(c=>c.date>=cut&&c.date<=date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&leagueOK(c.key)));
+  const cut30=new Date(Date.parse(date+'T12:00:00Z')-29*864e5).toISOString().slice(0,10);
+  const mo=gold10Sum(P.calls.filter(c=>c.date>=cut30&&c.date<=date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&leagueOK(c.key)));
   const sum='<div class="g10sum"><div><b>$'+G10+' on each gold pick and gold slip</b> that day: '+(t.n?'<b class="'+(t.net>0?'okc':t.net<0?'badc':'')+'">'+usd10(t.net)+'</b> on $'+(t.n*G10)+' staked ('+t.w+' won, '+t.l+' lost)':'nothing graded yet')+(t.wait?' · '+t.wait+' waiting on finals':'')+'</div>'+
-    (wk.n?'<div class="small muted">7 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(wk.net)+' on $'+(wk.n*G10)+' staked ('+wk.w+' won, '+wk.l+' lost). A slip is one $'+G10+' parlay at the price of its legs; a void leg drops out, as at FanDuel.</div>':'')+'</div>';
+    (wk.n?'<div class="small muted">7 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(wk.net)+' on $'+(wk.n*G10)+' staked ('+wk.w+' won, '+wk.l+' lost). A slip is one $'+G10+' parlay at the price of its legs; a void leg drops out, as at FanDuel.</div>':'')+
+    (mo.n>wk.n?'<div class="small muted">30 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(mo.net)+' on $'+(mo.n*G10)+' staked ('+mo.w+' won, '+mo.l+' lost).</div>':'')+'</div>';
   return '<section class="game"><div class="sec"><h3>Gold picks <span class="hint">picks '+pk.filter(c=>c.status==='hit').length+'/'+pk.filter(c=>c.status!=='pending').length+' · legs '+legs.filter(l=>l.res==='W').length+'/'+legs.length+(t.n?' · $'+G10+' each: '+usd10(t.net):'')+'</span></h3>'+sum+body+'</div></section>';
 }
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}
@@ -9029,6 +9055,84 @@ try{ LFP.at=(window.__LSDATA&&window.__LSDATA.meta&&window.__LSDATA.meta.generat
 setInterval(lfPoll,60e3);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(lfPoll,1500); });
 try{ if(window.__LS) window.__LS.lf={cfg:LF,ev:function(gid){ return G[gid]?lfEvent(G[gid]):null; },anyEv:function(gid){ try{ return bkEvent(G[gid]); }catch(e){ return null; } },game:function(gid){ return G[gid]; },key:function(gid){ return keyOf(G[gid]); },odKey:odKey,newTeam:function(pl){ return typeof botUnder==='function'&&!!botUnder(pl); },rows:lfRows,leg:lfLeg,html:lfHtml,poll:lfPoll,feedIn:function(gid,doc){ feedIn(gid,doc); },state:function(gid){ return stateOf(G[gid]); }}; }catch(e){}
+
+/* ================= Overs & Unders on past days: how the picks each game card showed did =================
+   tools/ou_snap.py writes down each card's Overs & Unders (top 2 overs, top 2 unders, the game-total lean) on every bot run until the game
+   starts, so the record holds the last picks the card showed. engine/oulog.py grades them from the finals (a player who did not play is a void,
+   as at FanDuel) and writes data/oulog.json, which this file loads the first time a past day is opened. $1 on each pick at the FanDuel price
+   the card showed. */
+const OUL={d:null,busy:false,at:0,err:false};
+function oulLoad(){
+  if(OUL.busy||(OUL.d&&Date.now()-OUL.at<10*60e3)||(OUL.err&&Date.now()-OUL.at<60e3)) return;
+  OUL.busy=true;
+  const v=(window.__LSDATA&&window.__LSDATA.meta&&window.__LSDATA.meta.generatedAt)||Date.now();
+  fetch('data/oulog.json?v='+encodeURIComponent(v),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    OUL.busy=false; OUL.at=Date.now(); OUL.err=!(d&&d.days);
+    if(d&&d.days){ const was=OUL.d; OUL.d=d; if(S.view==='pre'&&S.date<TODAY&&(!was||was.at!==d.at)){ const y=window.scrollY; render(); window.scrollTo(0,y); } }
+  }).catch(()=>{ OUL.busy=false; OUL.at=Date.now(); OUL.err=true; });
+}
+const oulFirst=()=>{ const k=Object.keys((OUL.d&&OUL.d.days)||{}).sort(); return k[0]||null; };
+/* the card entries of days from..to (inclusive), this league only */
+function oulGames(from,to){
+  const D=(OUL.d&&OUL.d.days)||{}, out=[];
+  Object.keys(D).sort().forEach(d=>{ if(d<from||d>to) return; D[d].forEach(g=>{ if(leagueOK(g.key||g.lg)) out.push(g); }); });
+  return out;
+}
+function oulTally(games){
+  const z=()=>({w:0,l:0,v:0,wait:0,ow:0,ol:0,uw:0,ul:0,net:0,n:0});
+  const t={ou:z(),tl:z(),games:games.length};
+  const add=(u,l)=>{ if(!l.r){ u.wait++; return; } if(l.r==='V'){ u.v++; return; } const w=l.r==='W';
+    if(w) u.w++; else u.l++; if(l.d==='o'){ if(w) u.ow++; else u.ol++; } else { if(w) u.uw++; else u.ul++; }
+    if(l.n!=null){ u.n++; u.net+=l.n; } };
+  games.forEach(g=>{ (g.legs||[]).forEach(l=>add(t.ou,l)); if(g.tl) add(t.tl,g.tl); });
+  t.ou.net=Math.round(t.ou.net*100)/100; t.tl.net=Math.round(t.tl.net*100)/100;
+  return t;
+}
+/* the two tally boxes (inside the day's .proj grid): the card's over/under rows, and its game-total lean */
+function oulBoxes(t,sel,note){
+  const box=(k,lab,u,sub)=>{
+    const a=(u.w+u.l)?u.w+'/'+(u.w+u.l):'–';
+    const s=[sub,u.v?u.v+' void':'',u.wait?u.wait+' waiting on finals':''].filter(Boolean).join(' · ');
+    const usdL=u.n?'<div class="s usd '+(u.net>0?'ok':u.net<0?'bad':'')+'">$1 × '+u.n+' at FanDuel: <b>'+usd(u.net)+'</b></div>':'';
+    return sel?'<button class="kv kvb'+(S.repCat===k?' on':'')+'" data-act="rep-cat" data-k="'+k+'" aria-pressed="'+(S.repCat===k)+'"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(s?'<div class="s">'+s+'</div>':'')+usdL+'<div class="s kvtap">'+(S.repCat===k?'Hide the list':'Tap to see each one')+'</div></button>'
+      :'<div class="kv"><div class="k">'+lab+'</div><div class="v">'+a+'</div>'+(s?'<div class="s">'+s+'</div>':'')+usdL+'</div>';
+  };
+  if(!OUL.d) return '<div class="kv"><div class="k">Overs &amp; Unders</div><div class="v">…</div><div class="s">'+(OUL.err?'could not load the record; it tries again in a minute':'loading the record')+'</div></div>';
+  if(!t.games) return note?'<div class="kv"><div class="k">Overs &amp; Unders</div><div class="v">–</div><div class="s">'+note+'</div></div>':'';
+  return box('ou','Overs &amp; Unders',t.ou,'▲ overs '+t.ou.ow+'-'+t.ou.ol+' · ▼ unders '+t.ou.uw+'-'+t.ou.ul)+
+    ((t.tl.w+t.tl.l+t.tl.v+t.tl.wait)?box('out','O/U game-total leans',t.tl,'the card\'s "leans over / under"'):'');
+}
+function oulDayBoxes(date,sel){
+  oulLoad();
+  const f=oulFirst(), gs=oulGames(date,date);
+  return oulBoxes(oulTally(gs),sel,f&&date<f?'not recorded yet (the record starts '+mon(f)+' '+dnum(f)+')':'no Overs & Unders picks that day');
+}
+function oulRangeBoxes(from,to){ oulLoad(); return oulBoxes(oulTally(oulGames(from,to)),false,''); }
+/* the list behind a tapped box: every pick of that day, game by game, right or wrong */
+function oulWhat(l){
+  if(l.r==='V') return typeof l.x==='string'?'void: '+l.x:'push';
+  if(l.x==null) return '';
+  return (l.k==='prop'?'had ':l.k==='tt'?'team scored ':'scored ')+l.x;
+}
+function oulRows(date,k){
+  const gs=oulGames(date,date); const rows=[]; let w=0,lo=0;
+  gs.forEach(g=>{
+    const legs=k==='out'?(g.tl?[g.tl]:[]):(g.legs||[]);
+    legs.forEach(l=>{
+      const st=l.r==='W'?'ok':l.r==='L'?'bad':'', mk=l.r==='W'?'✓':l.r==='L'?'✗':l.r==='V'?'–':'…'; if(l.r==='W') w++; else if(l.r==='L') lo++;
+      const sc=g.score&&g.score[0]!=null?' · final '+esc(String(g.score[0]))+'–'+esc(String(g.score[1])):'';
+      const what=oulWhat(l);
+      const fd='<span class="small rcfd oufd '+(l.n>0?'okc':l.n<0?'badc':'')+'">FanDuel '+fo(l.o)+' · app '+Math.round((l.p||0)*100)+'%'+(l.proj!=null?' · model '+n1(l.proj):'')+(what?' · '+esc(what):'')+(l.r&&l.n!=null?' · $1 → '+usd(l.n):l.r?'':' · waiting on the final')+'</span>';
+      rows.push('<div class="rcr ourc '+st+'"><span class="rcm">'+mk+'</span><span class="rcl"><b>'+(l.d==='o'?'▲ ':'▼ ')+esc(l.lab)+'</b><span class="small muted">'+esc(g.game||'')+sc+'</span>'+fd+(l.why?'<span class="small muted">'+esc(l.why)+'</span>':'')+'</span><span class="badge">'+esc(String(g.key||g.lg||'').toUpperCase())+'</span></div>');
+    });
+  });
+  const u=oulTally(gs)[k==='out'?'tl':'ou'];
+  return '<div class="rcl-box"><div class="rch"><b>'+(k==='out'?'O/U game-total leans':'Overs &amp; Unders')+'</b><span class="small"><span class="okc">'+w+' right</span> · <span class="badc">'+lo+' wrong</span>'+(u.v?' · '+u.v+' void':'')+'</span></div>'+
+    (u.n?'<div class="small rcusd">$1 on each at the FanDuel price the card showed: staked $'+u.n+', back $'+(u.n+u.net).toFixed(2)+' → <b class="'+(u.net>0?'okc':u.net<0?'badc':'')+'">'+usd(u.net)+'</b> ('+u.w+'-'+u.l+(u.v?'; '+u.v+' void, refunded':'')+')</div>':'')+
+    (rows.length?rows.join(''):'<div class="small muted">None that day.</div>')+
+    '<div class="small muted">The picks the game card showed last before the game started: the top 2 overs and top 2 unders, and the game-total lean when the card leaned one way. A player who did not play is a void, as at FanDuel.</div></div>';
+}
+try{ if(window.__LS) window.__LS.oul={load:oulLoad,tally:oulTally,games:oulGames,get d(){ return OUL.d; }}; }catch(e){}
 
 const $app=document.getElementById('app');
 document.addEventListener('click',function(e){

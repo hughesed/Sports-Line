@@ -14,6 +14,13 @@
 .cal{background:var(--surface);color:var(--ink);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .calhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
 .dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dgrid7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dwk{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:700}
+.dscroll{max-height:min(60vh,400px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:-4px;padding:2px 0}
+.dgrid7 .dcell{padding:5px 1px}
+.dgrid7 .dcell .n{font-size:16px}
+.dgrid7 .dcell .c{font-size:9px}
+.dcell .mo1{color:var(--accent);font-weight:800}
 .dcell{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .dcell .w{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .dcell .n{font-size:18px;font-weight:800;line-height:1.1}

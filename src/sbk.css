@@ -163,3 +163,7 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 .llou{margin-top:10px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
 .llou>h3{margin:0}
 #fs-ou{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+
+/* past days: Overs & Unders list (src/oupast.js) */
+.rcl .rcfd.oufd{white-space:normal;font-weight:600}
+.rcr.ourc:not(.ok):not(.bad){background:var(--surface2)}

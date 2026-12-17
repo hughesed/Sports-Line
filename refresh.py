@@ -260,7 +260,8 @@ def main():
     # ---------------------------------------------------------------- 5. recaps
     log("5/7 past-day recaps")
     try:
-        pastp, nfetch, nfail = build_pastp(learn_out["window"], ROOT, log)
+        cut7 = str(today - datetime.timedelta(days=7))        # player SGP recaps (ESPN box scores) for the last 7 days only; older days show the rest of the report
+        pastp, nfetch, nfail = build_pastp({k: v for k, v in learn_out["window"].items() if k >= cut7}, ROOT, log)
     except Exception as ex:
         traceback.print_exc(); errors.append(f"recaps: {ex}")
         pastp = read_json(f"{DATA}/pastp.json", {})
@@ -273,6 +274,13 @@ def main():
     except Exception as ex:
         traceback.print_exc(); finals_status = f"error: {type(ex).__name__}: {ex}"[:160]
     log(f"  finals: {finals_status}")
+
+    # Overs & Unders record: the picks each card showed before its game (written down by tools/ou_snap.py after every run), graded from the finals
+    try:
+        import oulog as OULOG
+        oulog_status = OULOG.run(os.path.join(ROOT, "store", "oulog.json"), f"{DATA}/oulog.json", os.path.join(ROOT, "store", "finals.json"), now, log)
+    except Exception as ex:
+        traceback.print_exc(); oulog_status = f"error: {type(ex).__name__}: {ex}"[:160]
 
     # ---------------------------------------------------------------- 6. log this run's pre-game predictions
     log("6/7 prediction log")
@@ -376,7 +384,7 @@ def main():
                 counts=dict(slate=len(games), playerCards=sum(1 for g in games if g["players"]), teamCards=sum(1 for g in games if not g["players"]), window=sum(len(v) for v in learn_out["window"].values()),
                             sched=sum(len(v) for v in learn_out.get("sched", {}).values()), pastp=len(pastp), predictions=len(pred.recs), graded=live["_all"]["n"], storeGames=sum(len(st.games[lg]) for lg in LEAGUES)),
                 calibration=dict(slopes=slopes, graded=live["_all"]["n"], accML=live["_all"].get("accML"), accBook=live["_all"].get("accBook")),
-                social=social_info, firstBasket=fb_note, propBot=pbot_note, odds=odds_status, oddsLive=live_status, fanduel=fd_status, fanduelDirect=fd_direct, espnXref=xref_status, fanduelClosing=fdclose_status, finals=finals_status, errors=errors[:20], requests=espn.STATS["requests"], failedRequests=espn.STATS["fails"], retries=espn.STATS["retries"], seconds=round(time.time() - T0, 1))
+                social=social_info, firstBasket=fb_note, propBot=pbot_note, odds=odds_status, oddsLive=live_status, fanduel=fd_status, fanduelDirect=fd_direct, espnXref=xref_status, fanduelClosing=fdclose_status, finals=finals_status, oversUnders=oulog_status, errors=errors[:20], requests=espn.STATS["requests"], failedRequests=espn.STATS["fails"], retries=espn.STATS["retries"], seconds=round(time.time() - T0, 1))
     write_json(f"{DATA}/slate.json", slate)
     write_json(f"{DATA}/learn.json", learn_out)
     write_json(f"{DATA}/pastp.json", pastp)

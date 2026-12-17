@@ -15,7 +15,7 @@ Spread and total leans are scored at FanDuel's own number for that side, which c
 import json, os, datetime
 from timeutil import parse_iso, et_date_of
 
-KEEP_DAYS = 10
+KEEP_DAYS = 31        # the calendar shows 30 past days
 MATCH_HOURS = 4                     # the feeds' start times drift from ESPN's by minutes (tip-off vs listed time); a doubleheader is never this close
 KEYLG = {"nfl": "NFL", "cfb": "NCAAF", "nba": "NBA", "cbb": "NCAAB", "mlb": "MLB", "wnba": "WNBA", "nhl": "NHL"}
 

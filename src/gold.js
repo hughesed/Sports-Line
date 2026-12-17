@@ -171,8 +171,11 @@ function goldDayHtml(date){
   const t=gold10Sum(cs);
   const cut=new Date(Date.parse(date+'T12:00:00Z')-6*864e5).toISOString().slice(0,10);
   const wk=gold10Sum(P.calls.filter(c=>c.date>=cut&&c.date<=date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&leagueOK(c.key)));
+  const cut30=new Date(Date.parse(date+'T12:00:00Z')-29*864e5).toISOString().slice(0,10);
+  const mo=gold10Sum(P.calls.filter(c=>c.date>=cut30&&c.date<=date&&(c.kind==='potd'||/^gold\d/.test(c.kind))&&leagueOK(c.key)));
   const sum='<div class="g10sum"><div><b>$'+G10+' on each gold pick and gold slip</b> that day: '+(t.n?'<b class="'+(t.net>0?'okc':t.net<0?'badc':'')+'">'+usd10(t.net)+'</b> on $'+(t.n*G10)+' staked ('+t.w+' won, '+t.l+' lost)':'nothing graded yet')+(t.wait?' · '+t.wait+' waiting on finals':'')+'</div>'+
-    (wk.n?'<div class="small muted">7 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(wk.net)+' on $'+(wk.n*G10)+' staked ('+wk.w+' won, '+wk.l+' lost). A slip is one $'+G10+' parlay at the price of its legs; a void leg drops out, as at FanDuel.</div>':'')+'</div>';
+    (wk.n?'<div class="small muted">7 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(wk.net)+' on $'+(wk.n*G10)+' staked ('+wk.w+' won, '+wk.l+' lost). A slip is one $'+G10+' parlay at the price of its legs; a void leg drops out, as at FanDuel.</div>':'')+
+    (mo.n>wk.n?'<div class="small muted">30 days to '+esc(mon(date)+' '+dnum(date))+': '+usd10(mo.net)+' on $'+(mo.n*G10)+' staked ('+mo.w+' won, '+mo.l+' lost).</div>':'')+'</div>';
   return '<section class="game"><div class="sec"><h3>Gold picks <span class="hint">picks '+pk.filter(c=>c.status==='hit').length+'/'+pk.filter(c=>c.status!=='pending').length+' · legs '+legs.filter(l=>l.res==='W').length+'/'+legs.length+(t.n?' · $'+G10+' each: '+usd10(t.net):'')+'</span></h3>'+sum+body+'</div></section>';
 }
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}

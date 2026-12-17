@@ -16,6 +16,7 @@ def brief(cx):
 
 LEAGUES = ("nfl", "wnba", "mlb", "nba", "cfb", "cbb", "nhl")
 SPREAD_T = {"nfl": 3.0, "wnba": 2.5, "nba": 2.5, "cfb": 3.5, "cbb": 3.0, "nhl": 99.0}; TOTAL_T = {"nhl": 0.5, "nfl": 4.0, "wnba": 4.0, "mlb": 0.6, "nba": 5.0, "cfb": 4.5, "cbb": 5.0}; ML_T = {"nfl": 0.06, "wnba": 0.05, "mlb": 0.04, "nba": 0.05, "cfb": 0.06, "cbb": 0.05, "nhl": 0.04}
+PAST_DAYS = 30                                    # past days on the calendar (each with its report); the 7-day and 30-day totals come from these
 CLOSE_T = {"nfl": 8, "wnba": 8, "mlb": 2, "nba": 8, "cfb": 8, "cbb": 8, "nhl": 1}       # "one-score game" margin
 FLOOR_W = 0.15                                    # keep a minimum share of the model so it can still disagree with the book
 CALIB = {}                                        # per-league win-chance slope learned from the bot's own graded predictions (set by refresh.py)
@@ -127,7 +128,7 @@ def build_learn(today, slate_count, sched_events, prev=None, live=None, log=prin
     """today: datetime.date (ET). sched_events: {lg: [scoreboard events for today..today+4]}. prev: previous learn.json (used per league if a league fails).
     live: calibration summary from the bot's own graded predictions (added under leagues[lg]['live'])."""
     learn.set_today(today)
-    TODAY = today; WIN0 = today - datetime.timedelta(days=7)
+    TODAY = today; WIN0 = today - datetime.timedelta(days=PAST_DAYS)
     out = dict(leagues={}, days=[], gen=1)
     window = {}; errors = {}
     for lg in LEAGUES:
@@ -151,7 +152,7 @@ def build_learn(today, slate_count, sched_events, prev=None, live=None, log=prin
         for dd, gs in part_s.items(): out.setdefault("sched", {}).setdefault(dd, []).extend(gs)
         if live and lg in live: out["leagues"][lg]["live"] = live[lg]
     days = []
-    for k in range(-7, 5):
+    for k in range(-PAST_DAYS, 5):
         d = TODAY + datetime.timedelta(days=k); ds = str(d)
         if k < 0: n = len(window.get(ds, [])); kind = "past"
         elif k == 0: n = slate_count; kind = "today"
@@ -214,7 +215,7 @@ def league_block(lg, today, WIN0, events):
             window.setdefault(r["day"], []).append(dict(
                 id=r["id"], lg=lg, home=r["home"], away=r["away"], hs=r["hs"], as_=r["as_"], mm=round(r["mm"], 1), mt=round(r["mt"], 1), fm=round(r["fm"], 1), ft=round(r["ft"], 1),
                 pH=round(r["fp"], 3), book=(dict(spr=r["b"].get("spr"), total=r["b"].get("total"), pml=(round(r["b"]["pml"], 3) if r["b"].get("pml") is not None else None), mlH=r["b"].get("mlH"), mlA=r["b"].get("mlA")) if r["b"] else None),
-                v=v, rk=dict(home=rk.get(r["home"]), away=rk.get(r["away"])), rt=dict(home=vals.get(r["home"]), away=vals.get(r["away"]))))
+                v=v, rk=dict(home=rk.get(r["home"]), away=rk.get(r["away"])), **({"rt": dict(home=vals.get(r["home"]), away=vals.get(r["away"]))} if (TODAY - d).days <= 7 else {})))
     L_out["ratings"] = {t: dict(o=round(m.o[t], 2), d=round(m.d[t], 2), gp=m.gp[t]) for t in m.o}
     L_out["L"] = round(m.L, 2)
     L_out["nTeams"] = len(m.big) if getattr(m, "big", None) else len(m.o)
