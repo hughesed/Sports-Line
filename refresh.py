@@ -68,7 +68,7 @@ def validate_slate(s):
 def validate_learn(l):
     for k in ("leagues", "days", "window", "gen"):
         assert k in l, f"learn lacks {k}"
-    assert len(l["days"]) == 12 and l["leagues"], "learn days/leagues"
+    assert len(l["days"]) == LEX.PAST_DAYS + 5 and l["leagues"], "learn days/leagues"
     return True
 
 def main():

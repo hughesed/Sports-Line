@@ -60,7 +60,7 @@ def main():
         if any(g["players"] for g in slate["games"]):
             check("Safe 2 / 4 / 8 buttons present", pg.locator("button.safeb").count() >= 3, pg.locator("button.safeb").count())
         pg.locator("button.calbtn").first.click(); pg.wait_for_timeout(400)
-        check("calendar opens with 12 days (7 back, today, 4 ahead)", pg.locator(".cal .dcell").count() == 12, pg.locator(".cal .dcell").count())
+        check("calendar opens with every day of learn.json (30 back, today, 4 ahead)", pg.locator(".cal .dcell").count() == len(json.load(open(os.path.join(SITE, "data", "learn.json")))["days"]), pg.locator(".cal .dcell").count())
         pg.locator("button.calbtn").first.click(); pg.wait_for_timeout(200)
         check("no horizontal scroll at 400px", pg.evaluate("document.documentElement.scrollWidth") <= 400, pg.evaluate("document.documentElement.scrollWidth"))
         pg.screenshot(path=os.path.join(SHOTS, "ui_today.png"))
