@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6105,
+ "runNumber": 6106,
  "deadlineHit": false,
- "generatedAt": "2026-12-18T04:36:19Z",
- "generatedAtET": "Thu Dec 17, 11:36 PM ET",
+ "generatedAt": "2026-12-18T04:46:07Z",
+ "generatedAtET": "Thu Dec 17, 11:46 PM ET",
  "today": "2026-12-17",
- "lastRunAt": "2026-12-18T04:36:19Z",
+ "lastRunAt": "2026-12-18T04:46:07Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -82,8 +82,8 @@
    "teamLevel": 0,
    "carried": 3,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 559,
+   "newFinals": 1,
+   "storeGames": 560,
    "lastFinal": "2026-12-18"
   },
   "tennis": {
@@ -111,8 +111,8 @@
   "sched": 352,
   "pastp": 15,
   "predictions": 1655,
-  "graded": 1572,
-  "storeGames": 17498
+  "graded": 1573,
+  "storeGames": 17499
  },
  "calibration": {
   "slopes": {
@@ -122,9 +122,9 @@
    "nba": 1.02,
    "cbb": 1.0
   },
-  "graded": 1572,
+  "graded": 1573,
   "accML": 0.672,
-  "accBook": 0.67
+  "accBook": 0.669
  },
  "social": {
   "enabled": true,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 4.0,
+  "seconds": 6.5,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 853,
    "nhl": 32
   },
-  "gamesUploaded": 2,
+  "gamesUploaded": 7,
+  "simTeamsUploaded": 1237,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 398 graded",
- "propBot": "ok: 51601 legs graded in 21 days (0 this run), 1689 waiting; researched 109 players, moved 75, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 51630 legs graded in 21 days (29 this run), 1660 waiting; researched 109 players, moved 75, kept out 2; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 71 of ~35 events; month 1783 of 2200)",
  "oddsLive": "kept (today's odds budget used: 71 events)",
  "fanduel": "ok: FanDuel lines on 9 cards, 543 player stats, FanDuel-only players on 0 cards; not in the feed (15): IOWA@TENN, BOIS@TEX, SEA@PHI, TTU@MIA, CHI@BUF, ATL@WSH...",
  "fanduelDirect": "kept (10 FanDuel games in odds.json, pulled 2026-12-18T04:34:13Z; 0s)",
  "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
  "fanduelClosing": "ok: 0 closing prices updated (62 upcoming games checked); past days: FanDuel prices on 887 of 2138 games",
- "finals": "ok: 377 finals for the page (158 with box scores), 0 new this run, 1 ended games waiting",
+ "finals": "ok: 378 finals for the page (159 with box scores), 1 new this run, 0 ended games waiting",
  "oversUnders": "ok: 125 games on file, 0 legs graded this run, record 291-131, 3 pending",
  "errors": [],
- "requests": 978,
- "failedRequests": 3,
- "retries": 3,
- "seconds": 33.9
+ "requests": 980,
+ "failedRequests": 5,
+ "retries": 5,
+ "seconds": 42.6
 }
