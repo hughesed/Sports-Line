@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6103,
+ "runNumber": 6104,
  "deadlineHit": false,
- "generatedAt": "2026-12-18T04:24:12Z",
- "generatedAtET": "Thu Dec 17, 11:24 PM ET",
+ "generatedAt": "2026-12-18T04:34:13Z",
+ "generatedAtET": "Thu Dec 17, 11:34 PM ET",
  "today": "2026-12-17",
- "lastRunAt": "2026-12-18T04:24:12Z",
+ "lastRunAt": "2026-12-18T04:34:13Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -16,9 +16,9 @@
    "teamLevel": 3,
    "carried": 1,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 493,
-   "lastFinal": "2026-12-15"
+   "newFinals": 1,
+   "storeGames": 494,
+   "lastFinal": "2026-12-18"
   },
   "wnba": {
    "status": "empty",
@@ -49,8 +49,8 @@
    "teamLevel": 0,
    "carried": 6,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 3029,
+   "newFinals": 1,
+   "storeGames": 3030,
    "lastFinal": "2026-12-18"
   },
   "cfb": {
@@ -71,8 +71,8 @@
    "teamLevel": 0,
    "carried": 6,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 8728,
+   "newFinals": 1,
+   "storeGames": 8729,
    "lastFinal": "2026-12-18"
   },
   "nhl": {
@@ -111,18 +111,18 @@
   "sched": 352,
   "pastp": 15,
   "predictions": 1655,
-  "graded": 1569,
-  "storeGames": 17495
+  "graded": 1572,
+  "storeGames": 17498
  },
  "calibration": {
   "slopes": {
    "cfb": 0.9081,
-   "nfl": 1.1216,
+   "nfl": 1.1219,
    "nhl": 1.15,
-   "nba": 1.04,
+   "nba": 1.02,
    "cbb": 1.0
   },
-  "graded": 1569,
+  "graded": 1572,
   "accML": 0.672,
   "accBook": 0.67
  },
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.4,
+  "seconds": 2.5,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +149,23 @@
    "cbb": 853,
    "nhl": 32
   },
-  "gamesUploaded": 6,
+  "gamesUploaded": 3,
   "simTeamsUploaded": 1237,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 397 graded",
- "propBot": "ok: 51134 legs graded in 21 days (0 this run), 2151 waiting; researched 108 players, moved 74, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "0 new snapshots, 1 graded, wnba 6 graded, nba 398 graded",
+ "propBot": "ok: 51601 legs graded in 21 days (467 this run), 1689 waiting; researched 109 players, moved 75, kept out 2; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 71 of ~35 events; month 1783 of 2200)",
  "oddsLive": "kept (today's odds budget used: 71 events)",
- "fanduel": "ok: FanDuel lines on 9 cards, 539 player stats, FanDuel-only players on 0 cards; not in the feed (15): IOWA@TENN, BOIS@TEX, SEA@PHI, TTU@MIA, CHI@BUF, ATL@WSH...",
- "fanduelDirect": "kept (10 FanDuel games in odds.json, pulled 2026-12-18T04:14:10Z; 0s)",
- "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
- "fanduelClosing": "ok: 0 closing prices updated (62 upcoming games checked); past days: FanDuel prices on 887 of 2138 games",
- "finals": "ok: 374 finals for the page (156 with box scores), 0 new this run, 4 ended games waiting",
- "oversUnders": "ok: 125 games on file, 0 legs graded this run, record 288-126, 11 pending",
+ "fanduel": "ok: FanDuel lines on 9 cards, 543 player stats, FanDuel-only players on 0 cards; not in the feed (15): IOWA@TENN, BOIS@TEX, SEA@PHI, TTU@MIA, CHI@BUF, ATL@WSH...",
+ "fanduelDirect": "ok: 8 games, 1069 player markets; main lines of 98 games on the league pages (10 FanDuel games in odds.json, pulled 2026-12-18T04:34:13Z; 3s)",
+ "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 4 stats from game logs, 0 from FanDuel's price only; 1 not on either ESPN roster",
+ "fanduelClosing": "ok: 53 closing prices updated (62 upcoming games checked); past days: FanDuel prices on 887 of 2138 games",
+ "finals": "ok: 377 finals for the page (158 with box scores), 3 new this run, 1 ended games waiting",
+ "oversUnders": "ok: 125 games on file, 9 legs graded this run, record 291-131, 3 pending",
  "errors": [],
- "requests": 980,
- "failedRequests": 5,
- "retries": 5,
- "seconds": 45.2
+ "requests": 985,
+ "failedRequests": 3,
+ "retries": 3,
+ "seconds": 38.4
 }
