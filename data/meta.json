@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6315,
+ "runNumber": 6316,
  "deadlineHit": false,
- "generatedAt": "2026-12-20T05:06:00Z",
- "generatedAtET": "Sun Dec 20, 12:06 AM ET",
+ "generatedAt": "2026-12-20T05:36:04Z",
+ "generatedAtET": "Sun Dec 20, 12:36 AM ET",
  "today": "2026-12-20",
- "lastRunAt": "2026-12-20T05:06:00Z",
+ "lastRunAt": "2026-12-20T05:36:04Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 12,
-   "playerLevel": 4,
+   "playerLevel": 5,
    "teamLevel": 2,
-   "carried": 6,
+   "carried": 5,
    "error": null,
    "newFinals": 0,
    "storeGames": 3046,
@@ -60,9 +60,9 @@
    "teamLevel": 2,
    "carried": 2,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 1868,
-   "lastFinal": "2026-12-19"
+   "newFinals": 1,
+   "storeGames": 1869,
+   "lastFinal": "2026-12-20"
   },
   "cbb": {
    "status": "empty",
@@ -71,8 +71,8 @@
    "teamLevel": 0,
    "carried": 0,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 8857,
+   "newFinals": 2,
+   "storeGames": 8859,
    "lastFinal": "2026-12-20"
   },
   "nhl": {
@@ -105,14 +105,14 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 33,
-  "teamCards": 5,
-  "window": 2106,
+  "playerCards": 35,
+  "teamCards": 3,
+  "window": 2109,
   "sched": 287,
   "pastp": 17,
   "predictions": 1693,
-  "graded": 1606,
-  "storeGames": 17666
+  "graded": 1607,
+  "storeGames": 17669
  },
  "calibration": {
   "slopes": {
@@ -122,7 +122,7 @@
    "nba": 1.0,
    "cbb": 1.0
   },
-  "graded": 1606,
+  "graded": 1607,
   "accML": 0.672,
   "accBook": 0.669
  },
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 4.7,
+  "seconds": 5.7,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 856,
    "nhl": 32
   },
-  "gamesUploaded": 4,
+  "gamesUploaded": 11,
+  "simTeamsUploaded": 1240,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 414 graded",
- "propBot": "ok: 50125 legs graded in 21 days (0 this run), 3366 waiting; researched 279 players, moved 193, kept out 9; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "2 new snapshots, 0 graded, wnba 6 graded, nba 414 graded",
+ "propBot": "ok: 50261 legs graded in 21 days (136 this run), 3477 waiting; researched 294 players, moved 205, kept out 9; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 64 of ~29 events; month 1912 of 2200)",
  "oddsLive": "kept (today's odds budget used: 64 events)",
- "fanduel": "ok: FanDuel lines on 21 cards, 969 player stats, FanDuel-only players on 0 cards; not in the feed (3): CHI@OTT, APP@MTSU, WMU@TXST",
- "fanduelDirect": "kept (26 FanDuel games in odds.json, pulled 2026-12-20T04:56:17Z; 0s)",
- "espnXref": "ok: 24 FanDuel players added from ESPN rosters on 10 cards {'nfl': 22, 'nba': 2}; 59 stats from game logs, 0 from FanDuel's price only",
- "fanduelClosing": "ok: 0 closing prices updated (73 upcoming games checked); past days: FanDuel prices on 1054 of 2106 games",
- "finals": "ok: 285 finals for the page (151 with box scores), 0 new this run, 2 ended games waiting",
- "oversUnders": "ok: 176 games on file, 0 legs graded this run, record 368-165, 47 pending",
+ "fanduel": "ok: FanDuel lines on 21 cards, 1082 player stats, FanDuel-only players on 0 cards; not in the feed (3): CHI@OTT, APP@MTSU, WMU@TXST",
+ "fanduelDirect": "ok: 21 games, 2166 player markets; main lines of 79 games on the league pages (26 FanDuel games in odds.json, pulled 2026-12-20T05:36:04Z; 7s)",
+ "espnXref": "ok: 39 FanDuel players added from ESPN rosters on 12 cards {'nfl': 22, 'nba': 17}; 149 stats from game logs, 0 from FanDuel's price only",
+ "fanduelClosing": "ok: 60 closing prices updated (73 upcoming games checked); past days: FanDuel prices on 1057 of 2109 games",
+ "finals": "ok: 286 finals for the page (152 with box scores), 1 new this run, 1 ended games waiting",
+ "oversUnders": "ok: 176 games on file, 4 legs graded this run, record 371-166, 43 pending",
  "errors": [],
- "requests": 1117,
- "failedRequests": 7,
- "retries": 9,
- "seconds": 56.8
+ "requests": 1165,
+ "failedRequests": 4,
+ "retries": 6,
+ "seconds": 81.2
 }
