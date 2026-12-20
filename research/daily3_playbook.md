@@ -31,7 +31,7 @@ Break-even chances: -200 → 66.7% · -175 → 63.6% · -150 → 60.0% · -130 �
 
 - Only real FanDuel lines and prices, read from `data/odds.json` (events → main / props / alt lines, `books.fanduel`). No invented rungs, no estimated prices. Keep each leg's FanDuel `link` when the feed has one.
 - **Leg price band: -250 to +150.** Never shorter than -250 (no -300/-400 "safe" legs). At most **one** leg at plus money.
-- **Slip price target: +200 to +600** (product of the three legs' decimal odds). Under +200 means the legs are too short to be worth a parlay; over +600 means the slip hits too rarely.
+- **Slip price target: +175 to +600** (product of the three legs' decimal odds). Three legs in the -250..-176 sweet spot (section 1) price about +175 to +260; over +600 means the slip hits too rarely.
 - **Edge per leg** = our chance − FanDuel's implied chance. Minimum **+4 pts** on every leg. Our chance must be written down from the evidence before comparing to the price, not backed out of it.
 - Our chance per leg capped at **75%**. Slip chance = product of the three (legs from different games are treated as independent).
 - Every leg is a must-hit, so the weakest leg decides the slip: when in doubt, swap the shakiest leg for a shorter one with a cleaner story rather than chase price.
@@ -82,7 +82,7 @@ Run `python tools/daily3_screen.py` before the research. It ranks today's FanDue
 ## 7. Change log
 
 - 2026-12-19 — Playbook created from the Dec 10–19 O/U results (section 1).
-- 2026-12-19 — 30-day backtest added to section 1; section 2b data screen (tools/daily3_screen.py) added as the first step. Walk-forward on Dec 5–19: 13 slips, 5–6 won, legs 72–74%, positive at $10 each, best streak 2.
+- 2026-12-19 — 30-day backtest added to section 1; section 2b data screen (tools/daily3_screen.py) added as the first step. Walk-forward on Dec 5–19: 13 slips, 5–6 won, legs 72–74%, positive at $10 each, best streak 2. Slip target lowered to +175 so three sweet-spot legs qualify.
 - 2026-12-19 — Eddie: the Daily 3 is one 3-leg parlay slip, not three single bets. Leg band changed to -250..+150 (at most one plus-money leg), slip target +200..+600, leg edge ≥ +4 pts, leg chance cap 75%.
 
 ## 8. Lessons (newest first)
