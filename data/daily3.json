@@ -1,6 +1,136 @@
 {
  "version": 1,
- "updatedAt": "2026-12-20T04:30:00Z",
+ "updatedAt": "2026-12-20T13:00:47Z",
  "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +200 and +600. No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, NHL points, rushing yards overs). At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
- "days": []
+ "days": [
+  {
+   "date": "2026-12-20",
+   "postedAt": "2026-12-20T13:00:47Z",
+   "note": "Two NFL legs (league cap) + one NBA leg. Struck: Rudolph/Sanders pass yds (snow and 15-25 mph wind in PIT/NJ, Rudolph benching talk), Bowers/RJ Harvey (back from absences), Drake London (QB carousel). FanDuel prices from 12:43 UTC.",
+   "parlay": {
+    "units": 1
+   },
+   "picks": [
+    {
+     "rank": 1,
+     "league": "nfl",
+     "game": "CIN @ CAR",
+     "gid": "401873129",
+     "start": "2026-12-20T18:00:00Z",
+     "bet": "Ja'Marr Chase 7+ receptions",
+     "market": "prop",
+     "line": 6.5,
+     "odds": -180,
+     "prob": 0.71,
+     "conf": "high",
+     "why": [
+      "Screen #6: bot 81% (segment-adjusted) vs FanDuel 64%; NFL receptions overs ran 60% vs 59% implied over 30 days, so we shade our chance down to 71%",
+      "19 catches in his last two games (12 vs CLE, 7 on 8 targets vs KC); led CIN in targets both weeks; 9+ catches in every other logged full game",
+      "Burrow (ribs) cleared with no designation; Carolina top CB Jaycee Horn (quad) OUT, CAR pass D rated 31/100 in the app",
+      "Highest total on the slate (55.5) with CIN -3.5: shootout script; mid-50s, wind 5-9 mph in Charlotte"
+     ],
+     "risk": "Early CIN blowout lead with a run-heavy second half, or a game-time Tee Higgins target split; one deep catch-light game.",
+     "sources": [
+      {
+       "t": "Rotowire CIN @ CAR game page",
+       "u": "https://www.rotowire.com/betting/nfl/game.php?id=2978701"
+      },
+      {
+       "t": "Fantasy Footballers: Chase 7-80 vs KC",
+       "u": "https://www.thefantasyfootballers.com/news/653029/jamarr-chase-solid-showing-in-big-home-win/"
+      },
+      {
+       "t": "ESPN NFL injuries",
+       "u": "https://www.espn.com/nfl/injuries"
+      },
+      {
+       "t": "Sunday weather reports",
+       "u": "https://www.sportsbettingdime.com/news/nfl/weather-reports-sunday-forecasts-before-betting-dec-20/"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.202975812&selectionId=40890769",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 2,
+     "league": "nfl",
+     "game": "NYJ @ ARI",
+     "gid": "401873135",
+     "start": "2026-12-20T21:05:00Z",
+     "bet": "Trey McBride 50+ receiving yds",
+     "market": "alt",
+     "line": 49.5,
+     "odds": -230,
+     "prob": 0.74,
+     "conf": "medium",
+     "why": [
+      "Screen #12: NFL receiving-yard overs beat FanDuel over 30 days (62% vs 56% implied, +11% ROI, 486 player-games)",
+      "50+ yds in 8 of 10 logged games (avg 65), 6+ catches in all 10; No. 2 in the NFL in receptions",
+      "ARI is a 4.5-pt home underdog (total 43.5): trailing script means more throws; indoor game, no weather",
+      "Thin ARI receiver room (Michael Wilson out for season); Jets D rated 33/100 vs ARI's passing game in the app"
+     ],
+     "risk": "Kedon Slovis's 2nd start: in his 1st (309 yds vs PHI) rookies Virgil and Wallace took 114 yds each; a Slovis benching for a still-ailing Carson Beck.",
+     "sources": [
+      {
+       "t": "Athlon: Slovis to start vs Jets",
+       "u": "https://athlonsports.com/nfl/new-york-jets-kedon-slovis-arizona-cardinals"
+      },
+      {
+       "t": "Fantasy Footballers: Beck to back up",
+       "u": "https://www.thefantasyfootballers.com/news/653537/carson-beck-to-be-backup-in-week-15/"
+      },
+      {
+       "t": "Cards Wire via Yahoo: Jets vs McBride",
+       "u": "https://sports.yahoo.com/nfl/articles/jets-defense-expect-turbulence-cardinals-205710102.html"
+      },
+      {
+       "t": "ESPN NFL injuries",
+       "u": "https://www.espn.com/nfl/injuries"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203117924&selectionId=50496911",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 3,
+     "league": "nba",
+     "game": "PHX @ MEM",
+     "gid": "401910151",
+     "start": "2026-12-20T21:00:00Z",
+     "bet": "Dejounte Murray under 19.5 pts + ast",
+     "market": "prop",
+     "line": 19.5,
+     "odds": -106,
+     "prob": 0.64,
+     "conf": "medium",
+     "why": [
+      "Outside the -250..-176 band, from the screen's wider list (#30): bot 65% vs FanDuel 51.5%; NBA unders are near break-even vs FanDuel, so we keep our chance at 64%",
+      "Back from injury and new to PHX (5 games): Eddie's rules allow unders only, and he has 8-14 pts+ast in every Suns game (12 in 27 min vs MIL on Dec 18)",
+      "Still on a minutes target per coach Jordan Ott (18-27 min so far); shooting 3-9 in his last game",
+      "FanDuel's 19.5 tracks his New Orleans season numbers (19.4), not his Suns role; MEM D rated 63/100 vs him in the app"
+     ],
+     "risk": "Gillespie (ankle) and Kennard (back) out push his usage; if the minutes limit is lifted and he plays 32+, 20 is reachable.",
+     "sources": [
+      {
+       "t": "ESPN NBA injuries",
+       "u": "https://www.espn.com/nba/injuries"
+      },
+      {
+       "t": "ByteWire: Murray starts, minutes target",
+       "u": "https://bytewire.news/suns-start-dejounte-murray-vs-pistons-after-collin-gillespie-sprains-right-ankle/"
+      },
+      {
+       "t": "VAVEL PHX-MIL box score Dec 18",
+       "u": "https://vavel.com/en-us/nba/2026/12/18/1284333-suns-vs-bucks-live-score-updates-stats-and-nba-play-by-play.html"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203639785&selectionId=15695649",
+     "result": null,
+     "final": null
+    }
+   ]
+  }
+ ]
 }
