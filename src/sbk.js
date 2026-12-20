@@ -10,7 +10,8 @@ const HT={tab:(function(){ try{ const v=localStorage.getItem('ls_htab'); return 
 function htCount(gs){ return gs.length; }
 function homeHtml(body){
   /* build every pane (each builder logs its own tracked picks while rendering) */
-  let gold='', ouB='', cx='', hp='', bot='', tr='', info='';
+  let d3='', d3t='', gold='', ouB='', cx='', hp='', bot='', tr='', info='';
+  try{ d3=typeof d3Html==='function'?d3Html():''; d3t=typeof d3Teaser==='function'?d3Teaser():''; }catch(e){ d3=''; d3t=''; }
   try{ gold=typeof goldHtml==='function'?goldHtml():''; }catch(e){ gold=''; }
   try{ ouB=typeof ouBoardHtml==='function'?ouBoardHtml():''; }catch(e){ ouB=''; }
   try{ cx=typeof cxHtml==='function'?cxHtml():''; }catch(e){ cx=''; }
@@ -26,7 +27,7 @@ function homeHtml(body){
   const tb='<div class="htabs" role="tablist" aria-label="Home">'+tabs.map(([k,l,s])=>'<button class="htab" role="tab" data-act="htab" data-k="'+k+'" aria-pressed="'+(HT.tab===k)+'" aria-selected="'+(HT.tab===k)+'">'+l+'<small>'+esc(s)+'</small></button>').join('')+'</div>';
   const teaser=top?'<button class="hteaser" data-act="htab" data-k="picks"><span><b>🏅 '+nGold+' gold pick'+(nGold>1?'s':'')+' today</b><br><span class="small">'+esc(top.label)+' · '+Math.round(top.ps*100)+'% <span class="mono">'+fo(top.price)+'</span></span></span><span class="go">See picks ›</span></button>':'';
   const pane=(k,h)=>'<div class="hpane" data-pane="'+k+'"'+(HT.tab===k?'':' hidden')+' role="tabpanel">'+h+'</div>';
-  return tb+pane('games',teaser+body)+pane('picks',(gold||'')+(ouB||'')+(gold||ouB?'':'<section class="game"><div class="sec"><div class="small muted">No picks on the board right now.</div></div></section>'))+pane('parlays',cx+hp)+pane('bot',bot+(tr?'<section class="game hpsec"><div class="sec">'+tr+'</div></section>':'')+info);
+  return tb+pane('games',d3t+teaser+body)+pane('picks',d3+(gold||'')+(ouB||'')+(gold||ouB?'':'<section class="game"><div class="sec"><div class="small muted">No picks on the board right now.</div></div></section>'))+pane('parlays',cx+hp)+pane('bot',bot+(tr?'<section class="game hpsec"><div class="sec">'+tr+'</div></section>':'')+info);
 }
 function htSet(k){
   if(!/^(games|picks|parlays|bot)$/.test(k)) return; HT.tab=k; try{ localStorage.setItem('ls_htab',k); }catch(e){}

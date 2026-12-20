@@ -1423,10 +1423,42 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 .rcl .rcfd.oufd{white-space:normal;font-weight:600}
 .rcr.ourc:not(.ok):not(.bad){background:var(--surface2)}
 
+/* Scout's Daily 3 (daily3.js) */
+.d3 .sec{display:flex;flex-direction:column;gap:8px}
+.d3hd{display:flex;flex-direction:column;gap:2px}
+.d3hd b{font-size:16px}
+.d3rec{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.d3st b{color:var(--muted);font-weight:600;margin-right:4px}
+.d3p{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--surface2)}
+.d3p.won{border-color:var(--over)}
+.d3p.lost{border-color:var(--under)}
+.d3h{display:flex;align-items:center;gap:8px}
+.d3n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.d3m{flex:1;min-width:0;font-size:13px}
+.d3lg{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--muted)}
+.d3bet{font-size:15px}
+.d3o{color:var(--accent);font-weight:700;margin-left:4px}
+.d3u{font-size:11px;border-radius:6px;padding:1px 5px;background:var(--accent-soft)}
+.d3r{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.d3r.w{background:var(--over);color:#fff}
+.d3r.l{background:var(--under);color:#fff}
+.d3r.p{background:var(--line);color:var(--ink)}
+.d3r.q{border:1px solid var(--line);color:var(--muted)}
+.d3why{margin:2px 0 0;padding-left:18px;font-size:13px}
+.d3why li{margin:2px 0}
+.d3risk{color:var(--muted)}
+.d3les{border-left:3px solid var(--accent);padding-left:8px}
+.d3src a,.d3fd{color:var(--accent)}
+.d3fd{font-weight:600}
+.d3past summary,.d3how summary,.d3day summary{cursor:pointer;padding:4px 0}
+.d3day{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.d3day[open]>.d3p{margin-top:6px}
+.d3fine{opacity:.8}
+
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="a6348c8738">
+<body data-build="628a63e78c">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -1466,10 +1498,11 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
       getJSON('data/pastp.json?v='+v,8000).catch(function(){ return {}; }),
       getJSON('data/odds.json?v='+v,8000).catch(function(){ return null; }),
       getJSON('data/firstbasket.json?v='+v,8000).catch(function(){ return null; }),
-      getJSON('data/propbot.json?v='+v,8000).catch(function(){ return null; })
+      getJSON('data/propbot.json?v='+v,8000).catch(function(){ return null; }),
+      getJSON('data/daily3.json?v='+v+'-'+Math.floor(Date.now()/600000),8000).catch(function(){ return null; })
     ]).then(function(a){
       if(!a[0]||!Array.isArray(a[0].games)||!a[1]||!a[1].leagues) throw new Error('data files are not in the expected format');
-      return {meta:meta,slate:a[0],learn:a[1],pastp:a[2]||{},odds:a[3]||null,fb:a[4]||null,bot:a[5]||null};
+      return {meta:meta,slate:a[0],learn:a[1],pastp:a[2]||{},odds:a[3]||null,fb:a[4]||null,bot:a[5]||null,d3:a[6]||null};
     });
   }
   function fetchFresh(){ return getJSON('data/meta.json?t='+Date.now()).then(fetchAll); }
@@ -8092,6 +8125,77 @@ function goldDayHtml(date){
 }
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}
 
+/* ================= Scout's Daily 3 (2026-12-20) =================
+   Three researched bets a day, picked by a scheduled Claude session around 8 AM ET (ESPN, injury reports, news, matchups, trends, FanDuel's own
+   price from data/odds.json). Not the -300/-400 "safe" legs: each pick has to beat FanDuel's price by our own estimate (edge), at roughly -200 to +200.
+   A second session at ~7 AM ET grades yesterday's three from the box scores, writes what it learned into research/daily3_playbook.md and changes
+   the rules there. This file only shows data/daily3.json: today's three, the record, every past day. Practice only. */
+const D3={open:{past:false}};
+function d3Data(){ try{ const d=window.__LSDATA&&window.__LSDATA.d3; return d&&Array.isArray(d.days)?d:null; }catch(e){ return null; } }
+function d3EtDate(t){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(t?new Date(t):new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } }
+function d3Time(iso){ try{ return new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})+' ET'; }catch(e){ return ''; } }
+function d3Pay(o){ o=+o; if(!isFinite(o)||o===0) return null; return o>0?o/100:100/(-o); }
+function d3Imp(o){ o=+o; if(!isFinite(o)||o===0) return null; return o<0?(-o)/(-o+100):100/(o+100); }
+function d3Am(o){ o=+o; return isFinite(o)?(o>0?'+'+o:String(o)):''; }
+/* $10 on every graded pick at the FanDuel price that was posted */
+function d3Sum(days){ const t={w:0,l:0,p:0,n:0,net:0,risk:0,wait:0}; days.forEach(d=>(d.picks||[]).forEach(p=>{ const r=p.result;
+  if(r==='W'){ const x=d3Pay(p.odds); if(x==null) return; t.w++; t.n++; t.net+=10*x*(p.units||1); t.risk+=10*(p.units||1); }
+  else if(r==='L'){ t.l++; t.n++; t.net-=10*(p.units||1); t.risk+=10*(p.units||1); }
+  else if(r==='P'||r==='V') t.p++; else t.wait++; })); t.net=Math.round(t.net*100)/100; return t; }
+function d3SumTxt(t,lab){ if(!t.n) return '<span class="d3st"><b>'+esc(lab)+'</b> no graded picks yet</span>';
+  const roi=t.risk?Math.round(100*t.net/t.risk):0;
+  return '<span class="d3st"><b>'+esc(lab)+'</b> '+t.w+'-'+t.l+(t.p?'-'+t.p:'')+' · '+Math.round(100*t.w/t.n)+'% · <span class="'+(t.net>=0?'okc':'badc')+'">'+(t.net>=0?'+':'−')+'$'+Math.abs(t.net).toFixed(2)+'</span> on $10 each · ROI '+(roi>=0?'+':'')+roi+'%</span>'; }
+function d3Badge(r){ return r==='W'?'<span class="d3r w">Won</span>':r==='L'?'<span class="d3r l">Lost</span>':r==='P'?'<span class="d3r p">Push</span>':r==='V'?'<span class="d3r p">Void</span>':'<span class="d3r q">Pending</span>'; }
+function d3PickHtml(p,full){
+  const imp=d3Imp(p.odds), ch=p.prob!=null?+p.prob:null, edge=ch!=null&&imp!=null?Math.round((ch-imp)*1000)/10:null;
+  const why=(p.why||[]).slice(0,6).map(x=>'<li>'+esc(x)+'</li>').join('');
+  const src=(p.sources||[]).filter(s=>s&&s.u&&/^https:\/\//.test(s.u)).slice(0,6).map(s=>'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t||'source')+'</a>').join(' · ');
+  const link=p.link&&/^https:\/\/(sportsbook|[a-z]+\.sportsbook)\.fanduel\.com\//.test(p.link)?'<a class="d3fd" href="'+esc(p.link)+'" target="_blank" rel="noopener">Open on FanDuel ›</a>':'';
+  const x=p.result==='W'?d3Pay(p.odds):null;
+  const money=p.result==='W'&&x!=null?'<span class="okc">+$'+(10*x*(p.units||1)).toFixed(2)+'</span>':p.result==='L'?'<span class="badc">−$'+(10*(p.units||1)).toFixed(2)+'</span>':'';
+  return '<div class="d3p'+(p.result==='W'?' won':p.result==='L'?' lost':'')+'">'+
+    '<div class="d3h"><span class="d3n">'+esc(String(p.rank||''))+'</span><span class="d3m"><span class="d3lg">'+esc(String(p.league||'').toUpperCase())+'</span> '+esc(p.game||'')+(p.start?' <span class="muted small">· '+esc(d3Time(p.start))+'</span>':'')+'</span>'+d3Badge(p.result)+'</div>'+
+    '<div class="d3bet"><b>'+esc(p.bet||'')+'</b> <span class="mono d3o">'+esc(d3Am(p.odds))+'</span>'+(p.units&&p.units!==1?' <span class="d3u">'+esc(String(p.units))+'u</span>':'')+'</div>'+
+    '<div class="small d3nums">'+(ch!=null?'Our chance <b>'+Math.round(ch*100)+'%</b>':'')+(imp!=null?' · FanDuel implies '+Math.round(imp*100)+'%':'')+(edge!=null?' · edge <b class="'+(edge>=0?'okc':'badc')+'">'+(edge>=0?'+':'')+edge+' pts</b>':'')+(p.conf?' · confidence '+esc(String(p.conf)):'')+'</div>'+
+    (p.final?'<div class="small"><b>Final:</b> '+esc(p.final)+(money?' · '+money:'')+'</div>':'')+
+    (full&&why?'<ul class="d3why">'+why+'</ul>':'')+
+    (full&&p.risk?'<div class="small d3risk"><b>What beats it:</b> '+esc(p.risk)+'</div>':'')+
+    (full&&p.lesson?'<div class="small d3les"><b>Lesson:</b> '+esc(p.lesson)+'</div>':'')+
+    (full&&(src||link)?'<div class="small d3src">'+src+(src&&link?' · ':'')+link+'</div>':'')+
+  '</div>';
+}
+function d3Today(){ const D=d3Data(); if(!D) return null; const td=d3EtDate(); return D.days.find(d=>d.date===td)||null; }
+function d3Html(){
+  const D=d3Data();
+  const head='<div class="d3hd"><b>🎯 Scout\'s Daily 3</b><span class="small muted">Three researched bets, posted about 8 AM ET · graded and reviewed at 7 AM</span></div>';
+  if(!D) return '<section class="game d3"><div class="sec">'+head+'<div class="small muted">The first Daily 3 posts tomorrow around 8 AM ET.</div></div></section>';
+  const td=d3EtDate(), days=D.days.slice().sort((a,b)=>a.date<b.date?1:-1);
+  const today=days.find(d=>d.date===td), past=days.filter(d=>d.date<td);
+  const all=d3Sum(days), wk=d3Sum(days.filter(d=>d.date>d3EtDate(Date.now()-7*864e5)));
+  let h=head+'<div class="d3rec">'+d3SumTxt(all,'All time')+d3SumTxt(wk,'Last 7 days')+'</div>';
+  if(today&&(today.picks||[]).length){
+    h+=(today.note?'<div class="small d3note">'+esc(today.note)+'</div>':'')+today.picks.map(p=>d3PickHtml(p,true)).join('');
+  } else {
+    const y=past[0];
+    h+='<div class="small muted d3wait">Today\'s three post around 8 AM ET'+(today&&today.note?': '+esc(today.note):'.')+'</div>';
+    if(y) h+='<div class="small"><b>Last posted ('+esc(y.date)+')</b></div>'+(y.picks||[]).map(p=>d3PickHtml(p,true)).join('')+(y.review?'<div class="small d3les"><b>Morning review:</b> '+esc(y.review)+'</div>':'');
+  }
+  if(past.length){
+    const rows=past.slice(0,30).map(d=>{ const s=d3Sum([d]);
+      return '<details class="d3day"><summary><b>'+esc(d.date)+'</b> · '+(s.n?s.w+'-'+s.l+(s.p?'-'+s.p:'')+' · <span class="'+(s.net>=0?'okc':'badc')+'">'+(s.net>=0?'+':'−')+'$'+Math.abs(s.net).toFixed(2)+'</span>':(s.wait?'waiting on finals':'no picks'))+'</summary>'+
+        (d.picks||[]).map(p=>d3PickHtml(p,true)).join('')+(d.review?'<div class="small d3les"><b>Morning review:</b> '+esc(d.review)+'</div>':'')+'</details>'; }).join('');
+    h+='<details class="d3past"'+(D3.open.past?' open':'')+'><summary class="small"><b>Past days</b> ('+past.length+')</summary>'+rows+'</details>';
+  }
+  if(D.rules) h+='<details class="d3how"><summary class="small">How the three are picked</summary><div class="small">'+esc(D.rules)+'</div></details>';
+  h+='<div class="small muted d3fine">Practice picks, not advice and not a guarantee. $10 figures use the FanDuel price posted with each pick.</div>';
+  return '<section class="game d3"><div class="sec">'+h+'</div></section>';
+}
+/* one-line teaser for the Games tab */
+function d3Teaser(){ const t=d3Today(); if(!t||!(t.picks||[]).length) return '';
+  const s=d3Sum([t]); const done=s.n+(t.picks.filter(p=>p.result==='P'||p.result==='V').length);
+  return '<button class="hteaser d3teaser" data-act="htab" data-k="picks"><span><b>🎯 Today\'s Daily 3</b><br><span class="small">'+t.picks.map(p=>esc(p.bet)+' <span class="mono">'+esc(d3Am(p.odds))+'</span>').join(' · ')+(done?' · '+s.w+'-'+s.l+' so far':'')+'</span></span><span class="go">See why ›</span></button>'; }
+try{ if(window.__LS) window.__LS.d3={data:d3Data,html:d3Html,sum:d3Sum}; }catch(e){}
+
 /* ================= Combos: 2x, 3x, 4x, 5x your money, all sports together =================
    For each target (+200, +300, +400, +500 combined odds) the app searches every FanDuel leg it has for games that have not started, across all
    sports, for the set of legs whose combined price lands between the target and the target + 83 points (so +200 to +283 for 2x) and whose chance of
@@ -8856,7 +8960,8 @@ const HT={tab:(function(){ try{ const v=localStorage.getItem('ls_htab'); return 
 function htCount(gs){ return gs.length; }
 function homeHtml(body){
   /* build every pane (each builder logs its own tracked picks while rendering) */
-  let gold='', ouB='', cx='', hp='', bot='', tr='', info='';
+  let d3='', d3t='', gold='', ouB='', cx='', hp='', bot='', tr='', info='';
+  try{ d3=typeof d3Html==='function'?d3Html():''; d3t=typeof d3Teaser==='function'?d3Teaser():''; }catch(e){ d3=''; d3t=''; }
   try{ gold=typeof goldHtml==='function'?goldHtml():''; }catch(e){ gold=''; }
   try{ ouB=typeof ouBoardHtml==='function'?ouBoardHtml():''; }catch(e){ ouB=''; }
   try{ cx=typeof cxHtml==='function'?cxHtml():''; }catch(e){ cx=''; }
@@ -8872,7 +8977,7 @@ function homeHtml(body){
   const tb='<div class="htabs" role="tablist" aria-label="Home">'+tabs.map(([k,l,s])=>'<button class="htab" role="tab" data-act="htab" data-k="'+k+'" aria-pressed="'+(HT.tab===k)+'" aria-selected="'+(HT.tab===k)+'">'+l+'<small>'+esc(s)+'</small></button>').join('')+'</div>';
   const teaser=top?'<button class="hteaser" data-act="htab" data-k="picks"><span><b>🏅 '+nGold+' gold pick'+(nGold>1?'s':'')+' today</b><br><span class="small">'+esc(top.label)+' · '+Math.round(top.ps*100)+'% <span class="mono">'+fo(top.price)+'</span></span></span><span class="go">See picks ›</span></button>':'';
   const pane=(k,h)=>'<div class="hpane" data-pane="'+k+'"'+(HT.tab===k?'':' hidden')+' role="tabpanel">'+h+'</div>';
-  return tb+pane('games',teaser+body)+pane('picks',(gold||'')+(ouB||'')+(gold||ouB?'':'<section class="game"><div class="sec"><div class="small muted">No picks on the board right now.</div></div></section>'))+pane('parlays',cx+hp)+pane('bot',bot+(tr?'<section class="game hpsec"><div class="sec">'+tr+'</div></section>':'')+info);
+  return tb+pane('games',d3t+teaser+body)+pane('picks',d3+(gold||'')+(ouB||'')+(gold||ouB?'':'<section class="game"><div class="sec"><div class="small muted">No picks on the board right now.</div></div></section>'))+pane('parlays',cx+hp)+pane('bot',bot+(tr?'<section class="game hpsec"><div class="sec">'+tr+'</div></section>':'')+info);
 }
 function htSet(k){
   if(!/^(games|picks|parlays|bot)$/.test(k)) return; HT.tab=k; try{ localStorage.setItem('ls_htab',k); }catch(e){}

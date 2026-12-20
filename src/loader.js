@@ -29,10 +29,11 @@
       getJSON('data/pastp.json?v='+v,8000).catch(function(){ return {}; }),
       getJSON('data/odds.json?v='+v,8000).catch(function(){ return null; }),
       getJSON('data/firstbasket.json?v='+v,8000).catch(function(){ return null; }),
-      getJSON('data/propbot.json?v='+v,8000).catch(function(){ return null; })
+      getJSON('data/propbot.json?v='+v,8000).catch(function(){ return null; }),
+      getJSON('data/daily3.json?v='+v+'-'+Math.floor(Date.now()/600000),8000).catch(function(){ return null; })
     ]).then(function(a){
       if(!a[0]||!Array.isArray(a[0].games)||!a[1]||!a[1].leagues) throw new Error('data files are not in the expected format');
-      return {meta:meta,slate:a[0],learn:a[1],pastp:a[2]||{},odds:a[3]||null,fb:a[4]||null,bot:a[5]||null};
+      return {meta:meta,slate:a[0],learn:a[1],pastp:a[2]||{},odds:a[3]||null,fb:a[4]||null,bot:a[5]||null,d3:a[6]||null};
     });
   }
   function fetchFresh(){ return getJSON('data/meta.json?t='+Date.now()).then(fetchAll); }

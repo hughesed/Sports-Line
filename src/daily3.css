@@ -1,0 +1,31 @@
+/* Scout's Daily 3 (daily3.js) */
+.d3 .sec{display:flex;flex-direction:column;gap:8px}
+.d3hd{display:flex;flex-direction:column;gap:2px}
+.d3hd b{font-size:16px}
+.d3rec{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.d3st b{color:var(--muted);font-weight:600;margin-right:4px}
+.d3p{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--surface2)}
+.d3p.won{border-color:var(--over)}
+.d3p.lost{border-color:var(--under)}
+.d3h{display:flex;align-items:center;gap:8px}
+.d3n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.d3m{flex:1;min-width:0;font-size:13px}
+.d3lg{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--muted)}
+.d3bet{font-size:15px}
+.d3o{color:var(--accent);font-weight:700;margin-left:4px}
+.d3u{font-size:11px;border-radius:6px;padding:1px 5px;background:var(--accent-soft)}
+.d3r{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.d3r.w{background:var(--over);color:#fff}
+.d3r.l{background:var(--under);color:#fff}
+.d3r.p{background:var(--line);color:var(--ink)}
+.d3r.q{border:1px solid var(--line);color:var(--muted)}
+.d3why{margin:2px 0 0;padding-left:18px;font-size:13px}
+.d3why li{margin:2px 0}
+.d3risk{color:var(--muted)}
+.d3les{border-left:3px solid var(--accent);padding-left:8px}
+.d3src a,.d3fd{color:var(--accent)}
+.d3fd{font-weight:600}
+.d3past summary,.d3how summary,.d3day summary{cursor:pointer;padding:4px 0}
+.d3day{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.d3day[open]>.d3p{margin-top:6px}
+.d3fine{opacity:.8}
