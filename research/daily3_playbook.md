@@ -15,6 +15,16 @@ The site's Overs & Unders picks from Dec 10–19 went **361-162 (69%) but lost $
 
 Lesson: a high hit rate is not the goal; **beating the price** is. The model mostly agrees with FanDuel, so it pays the vig on every pick. The Daily 3 only bets where research finds something the price has not caught up with.
 
+
+### 30-day backtest (2026-12-19): 52,712 graded FanDuel player legs (Nov 28–Dec 19) + 762 graded games
+
+- **A 30-day streak of 3-for-3 is not a realistic target.** Even legs that hit 85% make a 3-leg slip hit 61% (0.85³), and 30 of those in a row is about 1 in 3 million. The best rule tested had a longest streak of 5 days; the honest walk-forward screen won 38–46% of slips with legs hitting 72–74%. The goal is slips that win often enough at +175 to +250 to make money, and legs that keep hitting ~72%+.
+- **Leg price -250 to -176 is the sweet spot.** Same rule (top bot chance, one leg per game) at -300..-176 won 3 of 22 slips; at -250..-176 with the losing segments removed it won 11 of 22 (+$103 on $220). Legs at -300 and shorter hit more but pay too little; -130 and longer hit too rarely.
+- **What beat FanDuel's price (legs -250..+150):** NFL passing yards overs (hit 67% vs 57% implied, +19% ROI), NFL receiving yards overs (62% vs 56%, +9%, 473 player-games, positive in both halves of the month), CFB receiving yards overs (+5%). In the -250..-176 band: NFL rec yds overs 72% vs 68% implied (+6%), CFB rec yds overs 73% vs 68% (+8%).
+- **What lost:** NBA overs of every kind (−6% to −10%), NHL points/shots/assists overs, rushing yards overs (NFL and CFB), NFL unders, new-team overs (47% hit). NBA unders and NBA assists overs were close to break-even.
+- **The model's biggest "edges" on NBA overs are a trap:** legs where the bot rated itself 10+ pts above FanDuel hit 44% vs 52% implied (−15% ROI). Trust FanDuel's price over the model's on NBA overs.
+- **Team-side trends flip:** NBA games went over 44% of the time Nov 19–Dec 4, then 62% Dec 5–19. NBA underdogs of 9+ points covered 31 of 48 (65%) — worth watching, too small to be a rule. The team model's spread and total leans had no edge (49–54%).
+
 Break-even chances: -200 → 66.7% · -175 → 63.6% · -150 → 60.0% · -130 → 56.5% · -110 → 52.4% · +100 → 50.0% · +120 → 45.5% · +150 → 40.0% · +200 → 33.3%.
 
 ## 2. Price and edge rules (per leg and for the slip)
@@ -28,6 +38,14 @@ Break-even chances: -200 → 66.7% · -175 → 63.6% · -150 → 60.0% · -130 �
 - Stake: 1 unit ($10) per slip. Record keeps leg hit rate as well as slip results, so the review can tell bad legs from bad luck.
 
 Parlay math (3 legs): -250 ×3 ≈ +175 (36% if each is 71%) · -200 ×3 ≈ +238 (30% at 67%) · -150 ×3 ≈ +363 (22% at 60%) · -110 ×3 ≈ +596 (14% at 52%). A slip needs about 1 win in (1 + price/100) to break even; the edge on each leg multiplies into the slip.
+
+## 2b. Data screen (run first, every morning)
+
+Run `python tools/daily3_screen.py` before the research. It ranks today's FanDuel player legs (bot chance + how that league/stat/side actually did against FanDuel's price over the last 30 days, shrunk by sample size and capped at ±5 pts), drops segments that lost more than 5% over 40+ player-games, keeps -250..-176, one rung per player. It recomputes the segment table from the graded legs every day, so it keeps learning.
+
+- Start the shortlist from the screen's top 15, then research each (injuries, role, QB status, weather, game script). The research can strike any leg; it should add a leg from outside the screen only with a strong news reason (and note "outside screen").
+- Prefer legs from segments the screen lists as beating FanDuel (as of Dec 19: NFL/CFB receiving and passing yards overs). On days without football, use what the screen allows (mostly NBA unders and assists overs near break-even) and lean harder on the news.
+- Team sides and totals are allowed only with a specific news edge; the team model's leans alone have not beaten the line.
 
 ## 3. Evidence checklist (each pick needs at least 3 separate reasons)
 
@@ -64,6 +82,7 @@ Parlay math (3 legs): -250 ×3 ≈ +175 (36% if each is 71%) · -200 ×3 ≈ +23
 ## 7. Change log
 
 - 2026-12-19 — Playbook created from the Dec 10–19 O/U results (section 1).
+- 2026-12-19 — 30-day backtest added to section 1; section 2b data screen (tools/daily3_screen.py) added as the first step. Walk-forward on Dec 5–19: 13 slips, 5–6 won, legs 72–74%, positive at $10 each, best streak 2.
 - 2026-12-19 — Eddie: the Daily 3 is one 3-leg parlay slip, not three single bets. Leg band changed to -250..+150 (at most one plus-money leg), slip target +200..+600, leg edge ≥ +4 pts, leg chance cap 75%.
 
 ## 8. Lessons (newest first)
