@@ -29,3 +29,11 @@
 .d3day{margin:4px 0;display:flex;flex-direction:column;gap:6px}
 .d3day[open]>.d3p{margin-top:6px}
 .d3fine{opacity:.8}
+.d3slip{border:2px solid var(--accent);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.d3slip.won{border-color:var(--over)}
+.d3slip.lost{border-color:var(--under)}
+.d3sh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.d3so{color:var(--accent);font-weight:800;font-size:18px;margin-left:4px}
+.d3r.big{font-size:12px;padding:3px 10px}
+.d3legs{display:flex;flex-direction:column;gap:6px}
+.d3more summary{cursor:pointer;color:var(--accent)}
