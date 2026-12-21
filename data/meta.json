@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6446,
+ "runNumber": 6447,
  "deadlineHit": false,
- "generatedAt": "2026-12-21T17:22:43Z",
- "generatedAtET": "Mon Dec 21, 12:22 PM ET",
+ "generatedAt": "2026-12-21T17:32:43Z",
+ "generatedAtET": "Mon Dec 21, 12:32 PM ET",
  "today": "2026-12-21",
- "lastRunAt": "2026-12-21T17:22:43Z",
+ "lastRunAt": "2026-12-21T17:32:43Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -66,9 +66,9 @@
   },
   "cbb": {
    "status": "partial",
-   "games": 11,
+   "games": 10,
    "playerLevel": 0,
-   "teamLevel": 5,
+   "teamLevel": 4,
    "carried": 6,
    "error": "TLSA VS SF: TypeError: unsupported format string passed to NoneType.__format__",
    "newFinals": 0,
@@ -77,9 +77,9 @@
   },
   "nhl": {
    "status": "ok",
-   "games": 6,
+   "games": 7,
    "playerLevel": 0,
-   "teamLevel": 0,
+   "teamLevel": 1,
    "carried": 6,
    "error": null,
    "newFinals": 0,
@@ -110,7 +110,7 @@
   "window": 2104,
   "sched": 227,
   "pastp": 16,
-  "predictions": 1726,
+  "predictions": 1727,
   "graded": 1645,
   "storeGames": 17738
  },
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.3,
+  "seconds": 2.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,25 +149,25 @@
    "cbb": 856,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 9,
   "simTeamsUploaded": 1240,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 424 graded",
- "propBot": "ok: 51428 legs graded in 21 days (0 this run), 2667 waiting; researched 183 players, moved 114, kept out 5; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 51428 legs graded in 21 days (0 this run), 2670 waiting; researched 183 players, moved 114, kept out 5; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 54 of ~26 events; month 1966 of 2200)",
  "oddsLive": "kept (today's odds budget used: 54 events)",
- "fanduel": "ok: FanDuel lines on 20 cards, 749 player stats, FanDuel-only players on 0 cards; not in the feed (3): USU@GW, DEL@M-OH, ASU@WASH",
- "fanduelDirect": "ok: 20 games, 1580 player markets; main lines of 128 games on the league pages (21 FanDuel games in odds.json, pulled 2026-12-21T17:22:43Z; 6s)",
+ "fanduel": "ok: FanDuel lines on 19 cards, 749 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, MTL@CBJ, ASU@WASH",
+ "fanduelDirect": "ok: 19 games, 1582 player markets; main lines of 130 games on the league pages (21 FanDuel games in odds.json, pulled 2026-12-21T17:32:43Z; 5s)",
  "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 2 cards {'nba': 3, 'nfl': 3}; 15 stats from game logs, 0 from FanDuel's price only; 15 not on either ESPN roster",
- "fanduelClosing": "ok: 67 closing prices updated (179 upcoming games checked); past days: FanDuel prices on 1119 of 2104 games",
- "finals": "ok: 326 finals for the page (179 with box scores), 0 new this run, 0 ended games waiting",
+ "fanduelClosing": "ok: 69 closing prices updated (179 upcoming games checked); past days: FanDuel prices on 1119 of 2104 games",
+ "finals": "ok: 326 finals for the page (179 with box scores), 0 new this run, 1 ended games waiting",
  "oversUnders": "ok: 212 games on file, 0 legs graded this run, record 440-200, 65 pending",
  "errors": [
   "cbb: TLSA VS SF: TypeError: unsupported format string passed to NoneType.__format__"
  ],
- "requests": 517,
- "failedRequests": 8,
- "retries": 10,
- "seconds": 63.4
+ "requests": 532,
+ "failedRequests": 6,
+ "retries": 8,
+ "seconds": 48.8
 }
