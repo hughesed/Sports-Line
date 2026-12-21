@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "runNumber": 6395,
+ "runNumber": 6396,
  "deadlineHit": false,
- "generatedAt": "2026-12-21T01:21:44Z",
- "generatedAtET": "Sun Dec 20, 8:21 PM ET",
+ "generatedAt": "2026-12-21T01:31:45Z",
+ "generatedAtET": "Sun Dec 20, 8:31 PM ET",
  "today": "2026-12-20",
- "lastRunAt": "2026-12-21T01:21:44Z",
+ "lastRunAt": "2026-12-21T01:31:45Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
   "nfl": {
    "status": "ok",
    "games": 2,
-   "playerLevel": 2,
+   "playerLevel": 1,
    "teamLevel": 0,
-   "carried": 0,
+   "carried": 1,
    "error": null,
    "newFinals": 0,
    "storeGames": 507,
@@ -49,15 +49,15 @@
    "teamLevel": 1,
    "carried": 6,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 3049,
+   "newFinals": 1,
+   "storeGames": 3050,
    "lastFinal": "2026-12-20"
   },
   "cfb": {
    "status": "ok",
-   "games": 4,
+   "games": 5,
    "playerLevel": 0,
-   "teamLevel": 2,
+   "teamLevel": 3,
    "carried": 2,
    "error": null,
    "newFinals": 0,
@@ -66,10 +66,10 @@
   },
   "cbb": {
    "status": "ok",
-   "games": 10,
+   "games": 9,
    "playerLevel": 0,
    "teamLevel": 6,
-   "carried": 4,
+   "carried": 3,
    "error": null,
    "newFinals": 0,
    "storeGames": 8890,
@@ -77,9 +77,9 @@
   },
   "nhl": {
    "status": "ok",
-   "games": 10,
+   "games": 9,
    "playerLevel": 0,
-   "teamLevel": 2,
+   "teamLevel": 1,
    "carried": 8,
    "error": null,
    "newFinals": 0,
@@ -104,15 +104,15 @@
   }
  },
  "counts": {
-  "slate": 34,
+  "slate": 33,
   "playerCards": 19,
-  "teamCards": 15,
+  "teamCards": 14,
   "window": 2110,
   "sched": 287,
   "pastp": 17,
-  "predictions": 1715,
-  "graded": 1626,
-  "storeGames": 17719
+  "predictions": 1716,
+  "graded": 1627,
+  "storeGames": 17720
  },
  "calibration": {
   "slopes": {
@@ -122,8 +122,8 @@
    "nba": 1.0,
    "cbb": 1.0193
   },
-  "graded": 1626,
-  "accML": 0.67,
+  "graded": 1627,
+  "accML": 0.671,
   "accBook": 0.667
  },
  "social": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.2,
+  "seconds": 5.7,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 856,
    "nhl": 32
   },
-  "gamesUploaded": 4,
+  "gamesUploaded": 3,
+  "simTeamsUploaded": 1240,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 417 graded",
- "propBot": "ok: 52887 legs graded in 21 days (0 this run), 3309 waiting; researched 94 players, moved 48, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "0 new snapshots, 1 graded, wnba 6 graded, nba 418 graded",
+ "propBot": "ok: 53197 legs graded in 21 days (310 this run), 2993 waiting; researched 94 players, moved 48, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 54 of ~26 events; month 1966 of 2200)",
  "oddsLive": "kept (today's odds budget used: 54 events)",
- "fanduel": "ok: FanDuel lines on 15 cards, 218 player stats, FanDuel-only players on 0 cards; not in the feed (3): USU@GW, DEL@M-OH, TOL@GASO",
- "fanduelDirect": "ok: 13 games, 208 player markets; main lines of 106 games on the league pages (13 FanDuel games in odds.json, pulled 2026-12-21T01:21:44Z; 2s)",
+ "fanduel": "ok: FanDuel lines on 14 cards, 218 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, TOL@GASO, ASU@WASH",
+ "fanduelDirect": "ok: 12 games, 208 player markets; main lines of 104 games on the league pages (12 FanDuel games in odds.json, pulled 2026-12-21T01:31:45Z; 3s)",
  "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
- "fanduelClosing": "ok: 45 closing prices updated (83 upcoming games checked); past days: FanDuel prices on 1058 of 2110 games",
- "finals": "ok: 319 finals for the page (171 with box scores), 0 new this run, 3 ended games waiting",
- "oversUnders": "ok: 197 games on file, 0 legs graded this run, record 410-184, 58 pending",
+ "fanduelClosing": "ok: 44 closing prices updated (82 upcoming games checked); past days: FanDuel prices on 1058 of 2110 games",
+ "finals": "ok: 320 finals for the page (172 with box scores), 1 new this run, 9 ended games waiting",
+ "oversUnders": "ok: 197 games on file, 4 legs graded this run, record 411-187, 54 pending",
  "errors": [],
- "requests": 427,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 28.2
+ "requests": 403,
+ "failedRequests": 5,
+ "retries": 5,
+ "seconds": 28.3
 }
