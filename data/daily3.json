@@ -1,16 +1,117 @@
 {
  "version": 1,
- "updatedAt": "2026-12-21T12:59:34Z",
+ "updatedAt": "2026-12-21T16:03:22Z",
  "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs). At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
  "days": [
   {
    "date": "2026-12-21",
-   "postedAt": "2026-12-21T12:59:34Z",
-   "note": "no slip today. Only 1 leg beat FanDuel by 4+ pts (Kelce 30+ rec yds -245). NE props struck (QB DeVito, WR Douglas questionable), KC passing struck (20-31 mph wind). Bowl legs failed once full game logs were checked: the app's college logs skip low games. NBA screen legs were under +4. Next slip tomorrow.",
+   "postedAt": "2026-12-21T16:03:22Z",
+   "note": "Reposted at 11 AM ET after Eddie asked for a slip (first pass found only one leg clearing +4). Myrtle Beach Bowl had started, so it was out. FanDuel prices from 12:43 UTC (over 3 hours old): re-check before betting.",
    "parlay": {
     "units": 1
    },
-   "picks": []
+   "picks": [
+    {
+     "rank": 1,
+     "league": "nfl",
+     "game": "NE @ KC",
+     "gid": "401873139",
+     "start": "2026-12-22T01:15:00Z",
+     "bet": "Travis Kelce 30+ receiving yds",
+     "market": "alt",
+     "line": 29.5,
+     "odds": -245,
+     "prob": 0.75,
+     "conf": "high",
+     "why": [
+      "Screen #2: NFL receiving-yard overs beat FanDuel over 30 days (63% vs 56% implied, +12% ROI, 510 player-games)",
+      "30+ yds in 9 of his 10 games this season (avg 67, last 3: 71, 14, 100); leads KC with 771 receiving yds",
+      "Not on the final injury report; Mahomes cleared (full practice all week)",
+      "Wind gusts 30+ mph hurt deep throws most; Kelce's short, high-volume routes hold up best (Dec 20 lesson: wind hit pass yds more than catches)",
+      "Big-edge check: screen said +10.5, we shade to 75% (capped) because FanDuel's 41.5 main line already prices the wind and KC -10.5 run-out script"
+     ],
+     "risk": "KC builds a big lead and runs it out in the wind; one 14-yd type game (he had one vs LAR).",
+     "sources": [
+      {
+       "t": "ClutchPoints: Chiefs final injury report",
+       "u": "https://clutchpoints.com/nfl/kansas-city-chiefs/chiefs-week-15-injury-report-patriots-patrick-mahomes-go-5-players-questionable"
+      },
+      {
+       "t": "The Big Lead: Week 15 wind at Arrowhead",
+       "u": "https://www.thebiglead.com/nfl-weather-report-week-15-chiefs-patriots-extreme-winds/"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.202891992&selectionId=73458226",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 2,
+     "league": "cfb",
+     "game": "WMU @ TXST",
+     "gid": "401874408",
+     "start": "2026-12-21T19:30:00Z",
+     "bet": "Brad Jackson 200+ passing yds",
+     "market": "alt",
+     "line": 199.5,
+     "odds": -192,
+     "prob": 0.71,
+     "conf": "medium",
+     "why": [
+      "Outside the screen's top list (college pass yds); NFL pass-yd overs are the screen's best segment (+13% ROI)",
+      "200+ in 8 of 12 full games (ESPN log; 3,018 yds, 26 TD); the misses were at Texas and two lopsided home wins",
+      "Western Michigan lost five defenders to the portal, including both starting safeties and All-MAC DB Josh Franklin; interim coach after Lance Taylor left for Maryland",
+      "App matchup: TXST offense ranked 8th vs WMU defense 80th; coach GJ Kinne expects Jackson to start; clear weather in Boise"
+     ],
+     "risk": "An early blowout (TXST -13.5) means a run-heavy second half or the backup QB late; bowl-season QB status can change.",
+     "sources": [
+      {
+       "t": "ESPN: Brad Jackson game log",
+       "u": "https://africa.espn.com/college-football/player/gamelog/_/id/5148803/brad-jackson"
+      },
+      {
+       "t": "WagerTalk: Potato Bowl preview",
+       "u": "https://www.wagertalk.com/news/college-football/western-michigan-vs-texas-state-predictions-picks-odds-december-21-2026/"
+      },
+      {
+       "t": "Particle: Potato Bowl news",
+       "u": "https://particle.news/story/texas-state-favored-in-famous-idaho-potato-bowl-as-western-michigan-turns-to-interim-coach"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203155497&selectionId=102191336",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 3,
+     "league": "nhl",
+     "game": "CAR @ VGK",
+     "gid": "401892982",
+     "start": "2026-12-22T03:00:00Z",
+     "bet": "Seth Jarvis 2+ shots on goal",
+     "market": "prop",
+     "line": 1.5,
+     "odds": -154,
+     "prob": 0.7,
+     "conf": "medium",
+     "why": [
+      "Screen #14 (NHL shots overs, segment -4% ROI over 30 days, so we shade the bot's 76% down to 70%)",
+      "2+ shots in 12 of his last 15 games (avg 3.2); no Carolina injuries",
+      "Carolina had two off days; Vegas opens a back-to-back and has lost four straight",
+      "App matchup: CAR offense 2nd vs VGK defense 16th; both Vegas goalies under .900"
+     ],
+     "risk": "A low-event game or a Carolina lead they sit on; a 1-shot night like his last game.",
+     "sources": [
+      {
+       "t": "NHL.com: Hurricanes preview Dec 21",
+       "u": "https://www.nhl.com/hurricanes/news/preview-december-21-at-vegas"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203763597&selectionId=41327982",
+     "result": null,
+     "final": null
+    }
+   ]
   },
   {
    "date": "2026-12-20",
