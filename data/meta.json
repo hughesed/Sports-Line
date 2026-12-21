@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6482,
+ "runNumber": 6483,
  "deadlineHit": false,
- "generatedAt": "2026-12-21T23:02:41Z",
- "generatedAtET": "Mon Dec 21, 6:02 PM ET",
+ "generatedAt": "2026-12-21T23:12:41Z",
+ "generatedAtET": "Mon Dec 21, 6:12 PM ET",
  "today": "2026-12-21",
- "lastRunAt": "2026-12-21T23:02:41Z",
+ "lastRunAt": "2026-12-21T23:12:41Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -60,27 +60,27 @@
    "teamLevel": 3,
    "carried": 3,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 1870,
+   "newFinals": 1,
+   "storeGames": 1871,
    "lastFinal": "2026-12-21"
   },
   "cbb": {
    "status": "ok",
-   "games": 14,
+   "games": 15,
    "playerLevel": 0,
    "teamLevel": 2,
-   "carried": 12,
+   "carried": 13,
    "error": null,
    "newFinals": 1,
-   "storeGames": 8916,
+   "storeGames": 8917,
    "lastFinal": "2026-12-21"
   },
   "nhl": {
    "status": "ok",
-   "games": 9,
+   "games": 8,
    "playerLevel": 0,
    "teamLevel": 0,
-   "carried": 9,
+   "carried": 8,
    "error": null,
    "newFinals": 0,
    "storeGames": 587,
@@ -105,26 +105,26 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 21,
-  "teamCards": 17,
+  "playerCards": 20,
+  "teamCards": 18,
   "window": 2104,
   "sched": 227,
   "pastp": 16,
   "predictions": 1733,
-  "graded": 1647,
-  "storeGames": 17760
+  "graded": 1648,
+  "storeGames": 17762
  },
  "calibration": {
   "slopes": {
-   "cfb": 0.9075,
+   "cfb": 0.9074,
    "nfl": 1.0942,
    "nhl": 1.15,
    "nba": 1.0202,
    "cbb": 1.0
   },
-  "graded": 1647,
+  "graded": 1648,
   "accML": 0.672,
-  "accBook": 0.668
+  "accBook": 0.669
  },
  "social": {
   "enabled": true,
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 6.0,
+  "seconds": 6.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +149,23 @@
    "cbb": 857,
    "nhl": 32
   },
-  "gamesUploaded": 14,
+  "gamesUploaded": 12,
   "simTeamsUploaded": 1241,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 424 graded",
- "propBot": "ok: 51511 legs graded in 21 days (0 this run), 3265 waiting; researched 229 players, moved 145, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 51657 legs graded in 21 days (146 this run), 3098 waiting; researched 231 players, moved 147, kept out 1; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 54 of ~26 events; month 1966 of 2200)",
  "oddsLive": "kept (today's odds budget used: 54 events)",
- "fanduel": "ok: FanDuel lines on 19 cards, 845 player stats, FanDuel-only players on 0 cards; not in the feed (3): DEL@M-OH, UL@JXST, UTSA@AFA",
- "fanduelDirect": "ok: 19 games, 1727 player markets; main lines of 145 games on the league pages (24 FanDuel games in odds.json, pulled 2026-12-21T23:02:41Z; 7s)",
- "espnXref": "ok: 7 FanDuel players added from ESPN rosters on 4 cards {'nba': 4, 'nfl': 3}; 28 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
+ "fanduel": "ok: FanDuel lines on 19 cards, 856 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, UL@JXST, UTSA@AFA",
+ "fanduelDirect": "ok: 19 games, 1747 player markets; main lines of 144 games on the league pages (24 FanDuel games in odds.json, pulled 2026-12-21T23:12:41Z; 7s)",
+ "espnXref": "ok: 9 FanDuel players added from ESPN rosters on 5 cards {'nba': 6, 'nfl': 3}; 39 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
  "fanduelClosing": "ok: 81 closing prices updated (154 upcoming games checked); past days: FanDuel prices on 1119 of 2104 games",
- "finals": "ok: 339 finals for the page (183 with box scores), 1 new this run, 2 ended games waiting",
+ "finals": "ok: 341 finals for the page (184 with box scores), 2 new this run, 0 ended games waiting",
  "oversUnders": "ok: 212 games on file, 0 legs graded this run, record 446-200, 56 pending",
  "errors": [],
- "requests": 577,
+ "requests": 579,
  "failedRequests": 8,
  "retries": 10,
- "seconds": 61.9
+ "seconds": 57.6
 }
