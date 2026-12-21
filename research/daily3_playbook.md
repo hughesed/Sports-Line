@@ -33,6 +33,8 @@ Break-even chances: -200 → 66.7% · -175 → 63.6% · -150 → 60.0% · -130 �
 - **Leg price band: -250 to +150.** Never shorter than -250 (no -300/-400 "safe" legs). At most **one** leg at plus money.
 - **Slip price target: +175 to +600** (product of the three legs' decimal odds). Three legs in the -250..-176 sweet spot (section 1) price about +175 to +260; over +600 means the slip hits too rarely.
 - **Edge per leg** = our chance − FanDuel's implied chance. Minimum **+4 pts** on every leg. Our chance must be written down from the evidence before comparing to the price, not backed out of it.
+- **Big-edge check (2026-12-20):** if our edge on a leg is **more than 10 pts**, treat it as a warning, not a gift. Write down the specific fact FanDuel's price is missing. If FanDuel's own fair price at that line (`fair` in odds.json) leans the other way, or the gap comes from a role that is changing (see section 4), skip the leg. Murray under 19.5 showed a +12.5 edge while FanDuel's fair price leaned over, and the over won.
+- **The third league's leg needs the same quality as the others.** When the two-per-league cap forces a leg from another league, it still has to pass every rule here. If nothing clean is left, take the shortest-priced clean leg from that league, even if the edge is smaller, rather than a long-priced "value" leg.
 - Our chance per leg capped at **75%**. Slip chance = product of the three (legs from different games are treated as independent).
 - Every leg is a must-hit, so the weakest leg decides the slip: when in doubt, swap the shakiest leg for a shorter one with a cleaner story rather than chase price.
 - Stake: 1 unit ($10) per slip. Record keeps leg hit rate as well as slip results, so the review can tell bad legs from bad luck.
@@ -58,8 +60,11 @@ Run `python tools/daily3_screen.py` before the research. It ranks today's FanDue
 
 ## 4. Hard rules (from Eddie)
 
-- Players who are **new to their team** (recent trade, first games with a new team): unders only, never overs. Check trade news.
-- Players **coming back from injury**, and the teammates who covered for them: unders where possible, never overs.
+- **Role still settling = no prop at all, over OR under** (Eddie, 2026-12-20, after the Dejounte Murray loss). Skip the player entirely if any of these apply:
+  - **New to the team**: fewer than **10 games** with the new team (recent trade, signing, waiver claim). Check trade news and `propbot.json` `today[].under` ("New team: N games").
+  - **Back from injury**: within his first **5 games** back from an absence of 3+ games, or on (or just coming off) a minutes restriction / snap count. This also covers the teammates who filled in for him.
+  - **Minutes or role changing today**: a teammate who shares his minutes or touches is out or questionable today (for example, a starting guard out moves a backup guard into the starting lineup), and the player has fewer than 3 full games in that new role. Check `boostNotes` in `data/slate.json`.
+  - Why: the line and our evidence are both built on a role that is about to change. Murray had 5 games with PHX after a long injury; his minutes went 18 → 20 → 27 → 32 and he went over 19.5 pts+ast by half a point. An under is not "safe" just because his recent numbers are low.
 - **Questionable / game-time decision** players: no props on them, and no side/total that depends on them.
 - **NHL player props: overs only**, and only points, assists, shots on goal and saves.
 - Regular-season stats drive picks (this season, then last season). Not playoffs, not preseason.
@@ -83,8 +88,9 @@ Run `python tools/daily3_screen.py` before the research. It ranks today's FanDue
 
 - 2026-12-19 — Playbook created from the Dec 10–19 O/U results (section 1).
 - 2026-12-19 — 30-day backtest added to section 1; section 2b data screen (tools/daily3_screen.py) added as the first step. Walk-forward on Dec 5–19: 13 slips, 5–6 won, legs 72–74%, positive at $10 each, best streak 2. Slip target lowered to +175 so three sweet-spot legs qualify.
+- 2026-12-20 — Eddie, after the Dec 20 slip lost on the Murray leg (20 vs under 19.5): section 4 now bans all props, over or under, on players whose role is still settling (fewer than 10 games with a new team, first 5 games back from injury or a minutes limit, minutes changing because a teammate is out). This replaces "new-team / back-from-injury: unders only". Section 2: added a big-edge check (edge > 10 pts → find what FanDuel knows or skip) and made the cross-league leg meet the same standard. Eddie suggested QB passing-yard unders against strong pass defenses (Burrow 257, under 305.5, on Dec 20). That is on watch, not a rule: over the last 30 days NFL pass-yard unders hit 36% vs 53% implied (−32% ROI, 41 QB-games), and Carolina's pass D was rated weak (31/100, Jaycee Horn out). The review should log pass-yard unders against top-10 pass defenses and revisit after 10+ graded cases.
 - 2026-12-19 — Eddie: the Daily 3 is one 3-leg parlay slip, not three single bets. Leg band changed to -250..+150 (at most one plus-money leg), slip target +200..+600, leg edge ≥ +4 pts, leg chance cap 75%.
 
 ## 8. Lessons (newest first)
 
-_No graded Daily 3 picks yet._
+- **2026-12-20 — slip lost (Murray leg).** Chase 7+ receptions won (9). Dejounte Murray under 19.5 pts+ast lost: 15 pts and 5 ast in 32 min. McBride 50+ rec yds is waiting on the final (the 7 AM review grades it). Verdict on Murray: **research miss**. We knew he was 5 games into a new team after a long injury, that his minutes target was rising, and that two guards were out. We wrote all of that down as the risk and picked him anyway, because the edge looked large. Fix: section 4 "role still settling" rule and the section 2 big-edge check. Lesson: a low recent average is not evidence for an under when the player's minutes are growing; it is the reason the line is higher than his recent numbers.

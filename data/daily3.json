@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updatedAt": "2026-12-20T13:00:47Z",
+ "updatedAt": "2026-12-21T00:01:17Z",
  "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +200 and +600. No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, NHL points, rushing yards overs). At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
  "days": [
   {
    "date": "2026-12-20",
    "postedAt": "2026-12-20T13:00:47Z",
-   "note": "Two NFL legs (league cap) + one NBA leg. Struck: Rudolph/Sanders pass yds (snow and 15-25 mph wind in PIT/NJ, Rudolph benching talk), Bowers/RJ Harvey (back from absences), Drake London (QB carousel). FanDuel prices from 12:43 UTC.",
+   "note": "Two NFL legs (league cap) + one NBA leg. Struck: Rudolph/Sanders pass yds (snow and 15-25 mph wind in PIT/NJ, Rudolph benching talk), Bowers/RJ Harvey (back from absences), Drake London (QB carousel). FanDuel prices from 12:43 UTC. Murray leg lost by 0.5 (research miss: role was still changing). New rules in playbook section 4.",
    "parlay": {
     "units": 1
    },
@@ -49,8 +49,9 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.202975812&selectionId=40890769",
-     "result": null,
-     "final": null
+     "result": "W",
+     "final": "9 receptions",
+     "lesson": "Reasons held: volume WR, Burrow healthy, Horn out, high total. Keep this leg type."
     },
     {
      "rank": 2,
@@ -127,8 +128,9 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203639785&selectionId=15695649",
-     "result": null,
-     "final": null
+     "result": "L",
+     "final": "20 pts + ast (15 pts, 5 ast) in 32 min, lost by half a point",
+     "lesson": "Research miss, not bad luck. He had 5 games with PHX after a long injury and his minutes were still climbing (18, 20, 27, then 32). With Gillespie and Kennard out, his role was changing that day. We listed this exact risk and bet anyway. Our 12.5-pt 'edge' over FanDuel was the warning: FanDuel's own fair price leaned over. New rule: no props either way on players still settling into a new team or coming back from injury."
     }
    ]
   }

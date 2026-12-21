@@ -48,6 +48,8 @@ def segments(rows, lo=-250, hi=150):
         out[k] = dict(n=n, cl=cl, hit=s["w"] / n, impl=s["ex"] / n, roi=s["net"] / n, gap=s["w"] / n - s["ex"] / n)
     return out
 
+SETTLING = set()   # player ids flagged in data/slate.json as back from an absence (filled in main)
+
 def adj_chance(r, seg):
     s = seg.get(seg_of(r))
     if not s: return r["ps"], None
@@ -58,7 +60,8 @@ def blocked(r, seg):
     s = seg.get(seg_of(r))
     if s and s["cl"] >= 40 and s["roi"] < -0.05: return "segment lost %.0f%% over %d player-games" % (-100 * s["roi"], s["cl"])
     if r.get("av"): return "bot avoid flag"
-    if r.get("nt") and r["r"] == "o": return "new to team: unders only"
+    if r.get("nt"): return "new to team (<10 games): no props either side"   # Eddie 2026-12-20, playbook section 4
+    if str(r.get("i")) in SETTLING: return "role still settling (back from absence / minutes changing): no props"
     if r["lg"] == "nhl" and (r["r"] != "o" or r["s"] not in ("pts", "ast", "sog", "saves")): return "NHL: overs on pts/ast/sog/saves only"
     return None
 
@@ -125,6 +128,11 @@ def main():
         for g in json.load(open(os.path.join(ROOT, "data", "slate.json")))["games"]:
             t = g.get("teams") or {}; names[str(g["id"])] = "%s @ %s %s" % ((t.get("away") or {}).get("abbr", "?"), (t.get("home") or {}).get("abbr", "?"), g.get("iso", ""))
     except Exception: pass
+    try:
+        for g in json.load(open(os.path.join(ROOT, "data", "slate.json")))["games"]:
+            for pl in g.get("players") or []:
+                if any("Back from an absence" in f for f in (pl.get("flags") or [])): SETTLING.add(str(pl.get("id")))
+    except Exception: pass
     print("Daily 3 screen for %s: %d open FanDuel legs, band %d..%d" % (d, len(legs), a.lo, a.hi))
     print("\nSegments that beat FanDuel over the last 30 days (40+ player-games, ROI > 0):")
     for k, s in sorted(seg.items(), key=lambda x: -x[1]["roi"]):
@@ -134,7 +142,8 @@ def main():
     for i, c in enumerate(screen(legs, seg, a.lo, a.hi, a.top), 1):
         r = c["leg"]; s = c["seg"]
         print("%2d. %-22s %-7s %s %-6s %5d  adj %.0f%% vs FD %.0f%% (edge %+.1f)  [%s]  %s%s" % (i, r["n"], r["s"], "o" if r["r"] == "o" else "u", r["t"], r["pr"], 100 * c["adj"], 100 * imp(r["pr"]), 100 * c["edge"],
-              r["lg"].upper(), names.get(r["g"], r["g"]), ("  seg %+.0f%% ROI" % (100 * s["roi"])) if s else ""))
+              r["lg"].upper(), names.get(r["g"], r["g"]), ("  seg %+.0f%% ROI" % (100 * s["roi"])) if s else "")
+              + ("  CHECK: edge >10 pts, find what FanDuel knows or skip" if c["edge"] > 0.10 else ""))
 
 if __name__ == "__main__":
     main()
