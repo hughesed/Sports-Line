@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6416,
+ "runNumber": 6417,
  "deadlineHit": false,
- "generatedAt": "2026-12-21T05:00:27Z",
- "generatedAtET": "Mon Dec 21, 12:00 AM ET",
+ "generatedAt": "2026-12-21T05:30:31Z",
+ "generatedAtET": "Mon Dec 21, 12:30 AM ET",
  "today": "2026-12-21",
- "lastRunAt": "2026-12-21T05:00:27Z",
+ "lastRunAt": "2026-12-21T05:30:31Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 13,
-   "playerLevel": 0,
-   "teamLevel": 4,
-   "carried": 9,
+   "playerLevel": 1,
+   "teamLevel": 5,
+   "carried": 7,
    "error": null,
    "newFinals": 0,
    "storeGames": 3055,
@@ -72,7 +72,7 @@
    "carried": 6,
    "error": "TLSA VS SF: TypeError: unsupported format string passed to NoneType.__format__",
    "newFinals": 1,
-   "storeGames": 8895,
+   "storeGames": 8896,
    "lastFinal": "2026-12-21"
   },
   "nhl": {
@@ -105,14 +105,14 @@
  },
  "counts": {
   "slate": 37,
-  "playerCards": 20,
-  "teamCards": 17,
-  "window": 2102,
+  "playerCards": 21,
+  "teamCards": 16,
+  "window": 2103,
   "sched": 227,
   "pastp": 16,
-  "predictions": 1725,
-  "graded": 1643,
-  "storeGames": 17736
+  "predictions": 1726,
+  "graded": 1644,
+  "storeGames": 17737
  },
  "calibration": {
   "slopes": {
@@ -122,7 +122,7 @@
    "nba": 1.0202,
    "cbb": 1.0
   },
-  "graded": 1643,
+  "graded": 1644,
   "accML": 0.671,
   "accBook": 0.668
  },
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 9,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.1,
+  "seconds": 7.3,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,25 +149,25 @@
    "cbb": 856,
    "nhl": 32
   },
-  "gamesUploaded": 0,
+  "gamesUploaded": 11,
   "simTeamsUploaded": 1240,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 423 graded",
- "propBot": "ok: 50815 legs graded in 21 days (0 this run), 1893 waiting; researched 143 players, moved 80, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "2 new snapshots, 0 graded, wnba 6 graded, nba 423 graded",
+ "propBot": "ok: 50815 legs graded in 21 days (0 this run), 2149 waiting; researched 150 players, moved 87, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 54 of ~26 events; month 1966 of 2200)",
  "oddsLive": "kept (today's odds budget used: 54 events)",
- "fanduel": "ok: FanDuel lines on 19 cards, 442 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, TOL@GASO, ASU@WASH",
- "fanduelDirect": "kept (19 FanDuel games in odds.json, pulled 2026-12-21T04:50:28Z; 0s)",
- "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
- "fanduelClosing": "ok: 0 closing prices updated (84 upcoming games checked); past days: FanDuel prices on 1117 of 2102 games",
- "finals": "ok: 324 finals for the page (178 with box scores), 1 new this run, 2 ended games waiting",
- "oversUnders": "ok: 198 games on file, 0 legs graded this run, record 438-198, 20 pending",
+ "fanduel": "ok: FanDuel lines on 19 cards, 491 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, TOL@GASO, ASU@WASH",
+ "fanduelDirect": "ok: 18 games, 1020 player markets; main lines of 114 games on the league pages (20 FanDuel games in odds.json, pulled 2026-12-21T05:30:31Z; 4s)",
+ "espnXref": "ok: 16 FanDuel players added from ESPN rosters on 3 cards {'nba': 13, 'nfl': 3}; 96 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
+ "fanduelClosing": "ok: 56 closing prices updated (85 upcoming games checked); past days: FanDuel prices on 1118 of 2103 games",
+ "finals": "ok: 325 finals for the page (178 with box scores), 1 new this run, 1 ended games waiting",
+ "oversUnders": "ok: 199 games on file, 0 legs graded this run, record 438-198, 22 pending",
  "errors": [
   "cbb: TLSA VS SF: TypeError: unsupported format string passed to NoneType.__format__"
  ],
- "requests": 441,
- "failedRequests": 15,
- "retries": 15,
- "seconds": 34.0
+ "requests": 442,
+ "failedRequests": 12,
+ "retries": 12,
+ "seconds": 43.6
 }
