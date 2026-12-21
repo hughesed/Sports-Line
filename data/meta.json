@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6404,
+ "runNumber": 6405,
  "deadlineHit": false,
- "generatedAt": "2026-12-21T03:00:06Z",
- "generatedAtET": "Sun Dec 20, 10:00 PM ET",
+ "generatedAt": "2026-12-21T03:10:23Z",
+ "generatedAtET": "Sun Dec 20, 10:10 PM ET",
  "today": "2026-12-20",
- "lastRunAt": "2026-12-21T03:00:06Z",
+ "lastRunAt": "2026-12-21T03:10:23Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -44,9 +44,9 @@
   },
   "nba": {
    "status": "ok",
-   "games": 8,
+   "games": 9,
    "playerLevel": 1,
-   "teamLevel": 2,
+   "teamLevel": 3,
    "carried": 5,
    "error": null,
    "newFinals": 0,
@@ -66,21 +66,21 @@
   },
   "cbb": {
    "status": "partial",
-   "games": 10,
+   "games": 11,
    "playerLevel": 0,
    "teamLevel": 5,
-   "carried": 5,
+   "carried": 6,
    "error": "TLSA VS SF: TypeError: unsupported format string passed to NoneType.__format__",
-   "newFinals": 0,
-   "storeGames": 8892,
+   "newFinals": 1,
+   "storeGames": 8893,
    "lastFinal": "2026-12-21"
   },
   "nhl": {
    "status": "ok",
-   "games": 9,
+   "games": 8,
    "playerLevel": 0,
    "teamLevel": 1,
-   "carried": 8,
+   "carried": 7,
    "error": null,
    "newFinals": 0,
    "storeGames": 585,
@@ -104,15 +104,15 @@
   }
  },
  "counts": {
-  "slate": 34,
+  "slate": 35,
   "playerCards": 18,
-  "teamCards": 16,
+  "teamCards": 17,
   "window": 2110,
   "sched": 287,
   "pastp": 17,
-  "predictions": 1719,
-  "graded": 1636,
-  "storeGames": 17729
+  "predictions": 1721,
+  "graded": 1637,
+  "storeGames": 17730
  },
  "calibration": {
   "slopes": {
@@ -122,9 +122,9 @@
    "nba": 1.0,
    "cbb": 1.0
   },
-  "graded": 1636,
+  "graded": 1637,
   "accML": 0.671,
-  "accBook": 0.667
+  "accBook": 0.668
  },
  "social": {
   "enabled": true,
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 6.4,
+  "seconds": 6.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,25 +149,25 @@
    "cbb": 856,
    "nhl": 32
   },
-  "gamesUploaded": 5,
+  "gamesUploaded": 9,
   "simTeamsUploaded": 1240,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 421 graded",
- "propBot": "ok: 54227 legs graded in 21 days (0 this run), 2096 waiting; researched 89 players, moved 43, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 54227 legs graded in 21 days (0 this run), 2231 waiting; researched 109 players, moved 54, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 54 of ~26 events; month 1966 of 2200)",
  "oddsLive": "kept (today's odds budget used: 54 events)",
- "fanduel": "ok: FanDuel lines on 14 cards, 180 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, TOL@GASO, ASU@WASH",
- "fanduelDirect": "kept (13 FanDuel games in odds.json, pulled 2026-12-21T02:50:05Z; 0s)",
- "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
- "fanduelClosing": "ok: 0 closing prices updated (79 upcoming games checked); past days: FanDuel prices on 1058 of 2110 games",
- "finals": "ok: 329 finals for the page (179 with box scores), 0 new this run, 6 ended games waiting",
+ "fanduel": "ok: FanDuel lines on 16 cards, 236 player stats, FanDuel-only players on 0 cards; not in the feed (4): USU@GW, DEL@M-OH, TOL@GASO, ASU@WASH",
+ "fanduelDirect": "ok: 15 games, 449 player markets; main lines of 107 games on the league pages (15 FanDuel games in odds.json, pulled 2026-12-21T03:10:23Z; 3s)",
+ "espnXref": "ok: 23 FanDuel players added from ESPN rosters on 4 cards {'nhl': 14, 'nba': 6, 'nfl': 3}; 62 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
+ "fanduelClosing": "ok: 52 closing prices updated (79 upcoming games checked); past days: FanDuel prices on 1058 of 2110 games",
+ "finals": "ok: 330 finals for the page (179 with box scores), 1 new this run, 5 ended games waiting",
  "oversUnders": "ok: 198 games on file, 0 legs graded this run, record 432-190, 34 pending",
  "errors": [
   "cbb: TLSA VS SF: TypeError: unsupported format string passed to NoneType.__format__"
  ],
- "requests": 379,
- "failedRequests": 9,
- "retries": 9,
- "seconds": 38.1
+ "requests": 414,
+ "failedRequests": 11,
+ "retries": 11,
+ "seconds": 30.9
 }
