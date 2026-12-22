@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updatedAt": "2026-12-21T16:03:22Z",
- "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs). At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
+ "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs; since Dec 22 college passing yards overs and NHL shots overs priced -175 or longer). No quarterback passing-yard overs on a team favored by 10+ points, since a blowout cuts the starter's throws. At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
  "days": [
   {
    "date": "2026-12-21",
@@ -42,8 +42,9 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.202891992&selectionId=73458226",
-     "result": null,
-     "final": null
+     "result": "W",
+     "final": "NE 23-20 at KC · Kelce 5 rec, 62 yds",
+     "lesson": "Research hit. The wind read held: Mahomes threw for only 109 yds and Kelce's short routes still got 62 of them. KC lost a close game, so the run-out risk never came. Keep: a high-volume TE in bad weather."
     },
     {
      "rank": 2,
@@ -79,8 +80,9 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203155497&selectionId=102191336",
-     "result": null,
-     "final": null
+     "result": "L",
+     "final": "TXST 65-17 vs WMU · Jackson 16/23, 190 pass yds (+82 rush)",
+     "lesson": "Research miss. We listed the blowout risk and took it anyway: as a 13.5-pt favorite TXST led big early, Jackson threw only 23 times, ran 11 times, and the backups threw the last 4 passes. He missed by 10 yds. It came from outside the screen, and CFB pass-yd overs lose to FanDuel (about -11% ROI over 21 days, 129 bot legs). Fix: no QB pass-yd overs on a team favored by 10+ points (new section 4 rule)."
     },
     {
      "rank": 3,
@@ -108,10 +110,12 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203763597&selectionId=41327982",
-     "result": null,
-     "final": null
+     "result": "W",
+     "final": "VGK 4-1 vs CAR · Jarvis 1 G, 3 SOG",
+     "lesson": "Mostly variance in our favor. The reasons held (volume shooter, rested CAR vs a VGK back-to-back) and he cleared by 1.5 shots, but NHL shot overs at -175 or longer lose to FanDuel over 21 days (-5% at -175..-131 on 440 bot legs, -12% at -130..-101). We now allow these only at -250..-176."
     }
-   ]
+   ],
+   "review": "Slip lost (2 of 3 legs hit, -$10 at about +253). Kelce 30+ yds (62) and Jarvis 2+ shots (3) won; Brad Jackson 200+ pass yds broke it at 190 because Texas State won 65-17 and stopped throwing. A research miss: the blowout risk was written down and taken anyway, on a leg from outside the screen."
   },
   {
    "date": "2026-12-20",
