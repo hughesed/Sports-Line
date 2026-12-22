@@ -1,8 +1,124 @@
 {
  "version": 1,
- "updatedAt": "2026-12-21T16:03:22Z",
+ "updatedAt": "2026-12-22T13:01:46Z",
  "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs; since Dec 22 college passing yards overs and NHL shots overs priced -175 or longer). No quarterback passing-yard overs on a team favored by 10+ points, since a blowout cuts the starter's throws. At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
  "days": [
+  {
+   "date": "2026-12-22",
+   "postedAt": "2026-12-22T13:01:46Z",
+   "note": "FanDuel prices from 12:34 UTC (fresh). The screen's top Toledo receivers were struck: Toledo's starting QB is in the transfer portal and a Lenoir-Rhyne transfer starts, which FanDuel has priced. Geekie is the thinnest leg (NHL shot overs only break even at this price over 30 days).",
+   "parlay": {
+    "units": 1
+   },
+   "picks": [
+    {
+     "rank": 1,
+     "league": "cfb",
+     "game": "ASU @ WASH",
+     "gid": "401874411",
+     "start": "2026-12-23T01:30:00Z",
+     "bet": "Chris Lawson 70+ receiving yds",
+     "market": "alt",
+     "line": 69.5,
+     "odds": -186,
+     "prob": 0.72,
+     "conf": "high",
+     "why": [
+      "Screen #3: CFB receiving-yard overs beat FanDuel over 30 days (59% vs 56% implied, +6% ROI, 139 player-games)",
+      "70+ in 9 of his last 10 games (last 5: 155, 89, 124, 59, 147); Washington's top receiver with 68 catches, 1,057 yds",
+      "Arizona State's pass defense ranks 102nd (229.9 yds a game allowed)",
+      "Jedd Fisch expects no Washington opt-outs; Demond Williams Jr. starts (2,452 yds, 17 TD)",
+      "FanDuel's main line is 82.5, so 70+ gives a 13-yd cushion; Washington -9.5 stays under the 10-pt blowout rule"
+     ],
+     "risk": "Washington builds an early lead on a short-handed ASU (no Omarion Miller, maybe no Reed Harris) and leans on the run; one quiet game like his 59 vs Indiana.",
+     "sources": [
+      {
+       "t": "Arizona Sports: Independence Bowl QBs and opt-outs",
+       "u": "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl-jake-fette-demond-williams-washington"
+      },
+      {
+       "t": "The Game Haus: Independence Bowl preview",
+       "u": "https://thegamehaus.com/college-football/2026-radiance-technologies-independence-bowl-preview/2026/12/11/"
+      },
+      {
+       "t": "ESPN: Chris Lawson",
+       "u": "https://africa.espn.com/college-football/player/_/id/5141559/chris-lawson"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203325693&selectionId=102682815",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 2,
+     "league": "nba",
+     "game": "DAL @ GS",
+     "gid": "401910171",
+     "start": "2026-12-23T03:30:00Z",
+     "bet": "Cooper Flagg 8+ assists",
+     "market": "alt",
+     "line": 7.5,
+     "odds": -215,
+     "prob": 0.73,
+     "conf": "medium",
+     "why": [
+      "Screen #6 (NBA assists overs, about -4% ROI over 30 days, so we shade the bot's number down; -250..-176 band per the Dec 21 NBA rule)",
+      "8+ assists in each of his last 5 games with Kyrie Irving out (10, 11, 13, 13, 8) and 9 of his last 10",
+      "Irving (out both games of this back-to-back) and P.J. Washington are out; Flagg has run the offense for 6 games, so the role is settled",
+      "FanDuel's main line is 8.5 with the over at -125, so 8+ gives a full assist of cushion",
+      "Golden State: De'Anthony Melton out, Draymond Green and Gary Payton II questionable"
+     ],
+     "risk": "A blowout either way cuts his fourth quarter, or he goes scoring-first like his 5-assist game vs Boston.",
+     "sources": [
+      {
+       "t": "ESPN NBA injuries",
+       "u": "https://www.espn.com/nba/injuries"
+      },
+      {
+       "t": "Yardbarker: Flagg on his 11-assist night",
+       "u": "https://www.yardbarker.com/nba/articles/mavericks_cooper_flagg_explains_11_assist_night_against_bucks/s1_17810_44713626"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203860881&selectionId=75811215",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 3,
+     "league": "nhl",
+     "game": "BOS @ NYI",
+     "gid": "401892984",
+     "start": "2026-12-23T00:00:00Z",
+     "bet": "Morgan Geekie 2+ shots on goal",
+     "market": "prop",
+     "line": 1.5,
+     "odds": -225,
+     "prob": 0.74,
+     "conf": "medium",
+     "why": [
+      "NHL shot overs at -250..-176 are break-even over 30 days (68% vs 68%, 452 legs), which is why this is the thinnest leg",
+      "2+ shots in 13 of his last 15 games; 3.6 a game in the 5 since Boston lost Elias Lindholm, Zadorov, Hampus Lindholm and Borgen (1.8 before)",
+      "Those four are out through at least Dec 26, so his bigger role holds tonight",
+      "Islanders are without Bo Horvat, Ryan Pulock and Alexander Romanov; the app drops their defense from 62 to 53",
+      "Both teams had two days off; Sorokin left the Dec 20 game early (day-to-day)"
+     ],
+     "risk": "A low-event, tight-checking game; his early-season rate was only about 1.6 shots a game.",
+     "sources": [
+      {
+       "t": "ESPN NHL injuries",
+       "u": "https://www.espn.com/nhl/injuries"
+      },
+      {
+       "t": "CBS Sports: Morgan Geekie",
+       "u": "https://www.cbssports.com/nhl/players/2879828/morgan-geekie"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203845990&selectionId=39505240",
+     "result": null,
+     "final": null
+    }
+   ]
+  },
   {
    "date": "2026-12-21",
    "postedAt": "2026-12-21T16:03:22Z",
