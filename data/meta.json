@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6487,
- "deadlineHit": false,
- "generatedAt": "2026-12-21T23:52:47Z",
- "generatedAtET": "Mon Dec 21, 6:52 PM ET",
+ "runNumber": 6488,
+ "deadlineHit": true,
+ "generatedAt": "2026-12-22T00:02:49Z",
+ "generatedAtET": "Mon Dec 21, 7:02 PM ET",
  "today": "2026-12-21",
- "lastRunAt": "2026-12-21T23:52:47Z",
+ "lastRunAt": "2026-12-22T00:02:49Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,7 +71,7 @@
    "teamLevel": 2,
    "carried": 13,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 8918,
    "lastFinal": "2026-12-21"
   },
@@ -105,8 +105,8 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 20,
-  "teamCards": 18,
+  "playerCards": 21,
+  "teamCards": 17,
   "window": 2104,
   "sched": 227,
   "pastp": 16,
@@ -128,18 +128,16 @@
  },
  "social": {
   "enabled": true,
-  "errors": [
-   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
-  ],
+  "errors": [],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
-  "failedCalls": 2,
-  "seconds": 2.5,
+  "calls": 3,
+  "failedCalls": 0,
+  "seconds": 1.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +147,23 @@
    "cbb": 857,
    "nhl": 32
   },
-  "gamesUploaded": 14,
-  "simTeamsUploaded": 1241,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 424 graded",
- "propBot": "ok: 51657 legs graded in 21 days (0 this run), 3182 waiting; researched 236 players, moved 155, kept out 1; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (today's odds budget used: 54 of ~26 events; month 1966 of 2200)",
- "oddsLive": "kept (today's odds budget used: 54 events)",
- "fanduel": "ok: FanDuel lines on 21 cards, 876 player stats, FanDuel-only players on 0 cards; not in the feed (3): DEL@M-OH, UL@JXST, UTSA@AFA",
- "fanduelDirect": "ok: 21 games, 1822 player markets; main lines of 143 games on the league pages (24 FanDuel games in odds.json, pulled 2026-12-21T23:52:47Z; 5s)",
- "espnXref": "ok: 11 FanDuel players added from ESPN rosters on 7 cards {'nhl': 2, 'nba': 6, 'nfl': 3}; 35 stats from game logs, 0 from FanDuel's price only; 17 not on either ESPN roster",
- "fanduelClosing": "ok: 81 closing prices updated (152 upcoming games checked); past days: FanDuel prices on 1119 of 2104 games",
- "finals": "ok: 341 finals for the page (184 with box scores), 0 new this run, 1 ended games waiting",
+ "propBot": "ok: 51657 legs graded in 21 days (0 this run), 3267 waiting; researched 171 players, moved 92, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "odds": "ok: 55 events (+3 kept: in play, or leagues not pulled this time); soccer {'UEFA_CHAMPIONS_LEAGUE': 0, 'MLS': 0, 'EPL': 'skipped (time)', 'LA_LIGA': 'skipped (time)', 'BUNDESLIGA': 'skipped (time)', 'IT_SERIE_A': 'skipped (time)', 'FR_LIGUE_1': 'skipped (time)', 'LIGA_MX': 'skipped (time)'}",
+ "oddsLive": "kept (today's odds budget used: 55 events)",
+ "fanduel": "ok: FanDuel lines on 15 cards, 592 player stats, FanDuel-only players on 1 cards; not in the feed (2): UL@JXST, UTSA@AFA",
+ "fanduelDirect": "ok: 14 games, 1213 player markets; main lines of 127 games on the league pages (22 FanDuel games in odds.json, pulled 2026-12-22T00:02:49Z; 5s)",
+ "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 3 cards {'nba': 2, 'nfl': 3}; 14 stats from game logs, 6 from FanDuel's price only; 15 not on either ESPN roster",
+ "fanduelClosing": "ok: 64 closing prices updated (129 upcoming games checked); past days: FanDuel prices on 1119 of 2104 games",
+ "finals": "ok: 341 finals for the page (184 with box scores), 0 new this run, 2 ended games waiting",
  "oversUnders": "ok: 212 games on file, 0 legs graded this run, record 446-200, 56 pending",
- "errors": [],
- "requests": 591,
- "failedRequests": 7,
- "retries": 9,
- "seconds": 42.9
+ "errors": [
+  "time limit reached: 153 ESPN requests were skipped to stay inside the run budget; the next run catches up"
+ ],
+ "requests": 418,
+ "failedRequests": 3,
+ "retries": 5,
+ "seconds": 161.8
 }
