@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6622,
+ "runNumber": 6623,
  "deadlineHit": false,
- "generatedAt": "2026-12-23T04:59:17Z",
- "generatedAtET": "Tue Dec 22, 11:59 PM ET",
- "today": "2026-12-22",
- "lastRunAt": "2026-12-23T04:59:17Z",
+ "generatedAt": "2026-12-23T05:29:19Z",
+ "generatedAtET": "Wed Dec 23, 12:29 AM ET",
+ "today": "2026-12-23",
+ "lastRunAt": "2026-12-23T05:29:19Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -55,24 +55,24 @@
   },
   "cfb": {
    "status": "ok",
-   "games": 7,
+   "games": 6,
    "playerLevel": 0,
    "teamLevel": 3,
-   "carried": 4,
+   "carried": 3,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 1873,
-   "lastFinal": "2026-12-22"
+   "newFinals": 1,
+   "storeGames": 1874,
+   "lastFinal": "2026-12-23"
   },
   "cbb": {
    "status": "ok",
-   "games": 16,
+   "games": 17,
    "playerLevel": 0,
    "teamLevel": 6,
-   "carried": 10,
+   "carried": 11,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 9040,
+   "newFinals": 5,
+   "storeGames": 9045,
    "lastFinal": "2026-12-23"
   },
   "nhl": {
@@ -82,8 +82,8 @@
    "teamLevel": 0,
    "carried": 2,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 600,
+   "newFinals": 2,
+   "storeGames": 602,
    "lastFinal": "2026-12-23"
   },
   "tennis": {
@@ -105,24 +105,24 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 19,
-  "teamCards": 19,
-  "window": 2051,
-  "sched": 170,
+  "playerCards": 18,
+  "teamCards": 20,
+  "window": 2087,
+  "sched": 98,
   "pastp": 16,
-  "predictions": 1780,
-  "graded": 1689,
-  "storeGames": 17913
+  "predictions": 1781,
+  "graded": 1694,
+  "storeGames": 17921
  },
  "calibration": {
   "slopes": {
-   "cfb": 0.9258,
+   "cfb": 0.9257,
    "nfl": 1.063,
-   "nhl": 1.1,
+   "nhl": 1.1001,
    "nba": 1.0203,
    "cbb": 1.0195
   },
-  "graded": 1689,
+  "graded": 1694,
   "accML": 0.67,
   "accBook": 0.667
  },
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.3,
+  "seconds": 6.0,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 4,
+  "gamesUploaded": 12,
+  "simTeamsUploaded": 1243,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 436 graded",
- "propBot": "ok: 53907 legs graded in 21 days (0 this run), 2986 waiting; researched 123 players, moved 61, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 51509 legs graded in 21 days (176 this run), 2816 waiting; researched 123 players, moved 49, kept out 1; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (today's odds budget used: 50 of ~20 events; month 2071 of 2200)",
  "oddsLive": "kept (today's odds budget used: 50 events)",
- "fanduel": "ok: FanDuel lines on 15 cards, 763 player stats, FanDuel-only players on 0 cards; not in the feed (8): GTWN@CONN, UNM@BOIS, WYO@TULN, SDSU@UNLV, HOU@PHI, GB@CHI...",
- "fanduelDirect": "kept (20 FanDuel games in odds.json, pulled 2026-12-23T04:49:37Z; 0s)",
+ "fanduel": "ok: FanDuel lines on 16 cards, 763 player stats, FanDuel-only players on 0 cards; not in the feed (8): GTWN@CONN, UNM@BOIS, WYO@TULN, SDSU@UNLV, HOU@PHI, GB@CHI...",
+ "fanduelDirect": "ok: 16 games, 1550 player markets; main lines of 68 games on the league pages (20 FanDuel games in odds.json, pulled 2026-12-23T05:29:19Z; 4s)",
  "espnXref": "ok: 4 FanDuel players added from ESPN rosters on 3 cards {'nba': 4}; 16 stats from game logs, 0 from FanDuel's price only; 13 not on either ESPN roster",
- "fanduelClosing": "ok: 0 closing prices updated (29 upcoming games checked); past days: FanDuel prices on 1181 of 2051 games",
- "finals": "ok: 410 finals for the page (191 with box scores), 0 new this run, 9 ended games waiting",
- "oversUnders": "ok: 231 games on file, 0 legs graded this run, record 514-220, 30 pending",
+ "fanduelClosing": "ok: 26 closing prices updated (29 upcoming games checked); past days: FanDuel prices on 1269 of 2087 games",
+ "finals": "ok: 368 finals for the page (170 with box scores), 7 new this run, 2 ended games waiting",
+ "oversUnders": "ok: 231 games on file, 7 legs graded this run, record 520-220, 24 pending",
  "errors": [],
- "requests": 636,
+ "requests": 644,
  "failedRequests": 6,
  "retries": 6,
- "seconds": 39.7
+ "seconds": 34.5
 }
