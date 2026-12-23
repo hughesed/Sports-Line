@@ -45,7 +45,7 @@ def main():
         errs = [e for e in errs if "Failed to load resource" not in e]
         check("no page errors", not errs, errs[:3])
         b.close()
-    sys.exit(res())
+    sys.exit(0 if all(ok for ok, _, _ in res) else 1)
 
 if __name__ == "__main__":
     main()

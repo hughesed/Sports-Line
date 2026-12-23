@@ -1,7 +1,7 @@
 {
  "version": 1,
- "updatedAt": "2026-12-22T13:01:46Z",
- "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs; since Dec 22 college passing yards overs and NHL shots overs priced -175 or longer). No quarterback passing-yard overs on a team favored by 10+ points, since a blowout cuts the starter's throws. At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
+ "updatedAt": "2026-12-23T12:03:51Z",
+ "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs; since Dec 22 college passing yards overs and NHL shots overs priced -175 or longer). No quarterback passing-yard overs on a team favored by 10+ points, since a blowout cuts the starter's throws. Since Dec 23, a leg from a bet type that has only broken even against FanDuel needs fresh news from the last two days that the price may not have caught; a player's recent streak is not enough, because the price already shows it. At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
  "days": [
   {
    "date": "2026-12-22",
@@ -46,8 +46,9 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203325693&selectionId=102682815",
-     "result": null,
-     "final": null
+     "result": "L",
+     "final": "WASH 41-23 vs ASU · Lawson 4 rec, 66 yds",
+     "lesson": "Variance, missed by 4 yds. The reasons held: Washington kept throwing while ahead (Williams 24 of 34 for 275) and the run game did nothing (63 yds), so the blowout risk never cut his chances. The targets went to Dezmen Roebuck instead (8 for 76); Lawson's 66 came on 4 catches, one a 40-yd grab in double coverage."
     },
     {
      "rank": 2,
@@ -80,8 +81,9 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203860881&selectionId=75811215",
-     "result": null,
-     "final": null
+     "result": "L",
+     "final": "DAL 128-118 at GS · Flagg 29 pts, 8 reb, 7 ast, 37 min",
+     "lesson": "Variance by one assist, but the written risk happened: he went scoring-first (29 pts) with Curry out for Golden State. The 8+ streak with Irving out was real, yet it was 6 games old and FanDuel's -215 at 7.5 had already priced it. Bot NBA assist overs at -250..-176 beat the price over the last week (+8%, 131 legs); the screen's 30-day number for the segment was -4%."
     },
     {
      "rank": 3,
@@ -114,10 +116,12 @@
       }
      ],
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203845990&selectionId=39505240",
-     "result": null,
-     "final": null
+     "result": "L",
+     "final": "NYI 5-2 vs BOS · Geekie 1 SOG",
+     "lesson": "Variance in a break-even segment. Boston trailed 2-0 and 4-1, which normally means more shots, and he still had 1. The edge we wrote down (+5 pts) came only from his 5-game rate since four Bruins went down, which FanDuel had already priced at -225; bot NHL shot overs at -250..-176 were 0% over 30 days and -3% over the last 7 (160 legs)."
     }
-   ]
+   ],
+   "review": "Slip lost (0 of 3 legs hit, -$10 at about +225). All three legs missed: Lawson 66 yds (needed 70), Flagg 7 ast (needed 8), Geekie 1 shot (needed 2). Two near-misses look like plain variance, but Flagg and Geekie came from segments that only break even against FanDuel, and their edge rested on recent streaks the price had already seen. New rule: those legs now need fresh news."
   },
   {
    "date": "2026-12-21",
