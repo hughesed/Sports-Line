@@ -1,8 +1,139 @@
 {
  "version": 1,
- "updatedAt": "2026-12-23T12:58:50Z",
+ "updatedAt": "2026-12-24T13:03:16Z",
  "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs; since Dec 22 college passing yards overs and NHL shots overs priced -175 or longer). No quarterback passing-yard overs on a team favored by 10+ points, since a blowout cuts the starter's throws. Since Dec 23, a leg from a bet type that has only broken even against FanDuel needs fresh news from the last two days that the price may not have caught; a player's recent streak is not enough, because the price already shows it. At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
  "days": [
+  {
+   "date": "2026-12-24",
+   "postedAt": "2026-12-24T13:03:16Z",
+   "note": "FanDuel prices from 12:49 UTC (fresh). Only three games fit the window (New Mexico Bowl, Hawaii Bowl, Texans at Eagles), so one leg from each. Struck: Makai Lemon (third-string QB McKee, Goedert and Smith back, edge +13 with no fact to explain it), Dalton Schultz and Eric Richardson (the app's stat list was missing their low games again: Schultz's real log has 11, 11, 26, 5 in recent weeks, Richardson cleared 15 in only 6 of 11), Kyle Frendt (Wyoming QB Hughes back from a broken forearm, so the passing roles change), Taeshaun Lyons (40+ in only 4 of 10), Xavier Hutchinson (25+ in 9 of 14, no edge). Hill's leg is outside the screen and sits at the 75% cap at -245 (edge +4.0, the same as Kelce on Dec 21).",
+   "parlay": {
+    "units": 1
+   },
+   "picks": [
+    {
+     "rank": 1,
+     "league": "nfl",
+     "game": "HOU @ PHI",
+     "gid": "401873140",
+     "start": "2026-12-25T01:15:00Z",
+     "bet": "Nico Collins 40+ receiving yds",
+     "market": "alt",
+     "line": 39.5,
+     "odds": -200,
+     "prob": 0.72,
+     "conf": "high",
+     "why": [
+      "Screen segment: NFL receiving-yard overs beat FanDuel over 30 days (63% vs 56% implied, +11% ROI, 512 player-games); the bot rates 40+ at 69% plus the segment's +4 pts (left off the top 15 only by the two-per-game cap)",
+      "40+ in 9 of 12 games this season (ESPN log: 75, 118, 56, 74, 6, 55, 94, 58, 102, 15, 83, 37); Houston's No. 1 target at about 7.6 targets a game",
+      "Eagles secondary is thin: CB Riq Woolen ruled out, CBs Kelee Ringo and Jonathan Jones questionable; edge rushers Greenard and Hunt and LB Baun on IR",
+      "Tank Dell is questionable (abdomen, limited all week); if he sits, more of Stroud's 37 throws a game go to Collins",
+      "Texans -7 stays under the 10-point blowout rule; forecast mid-30s, 10-14 mph wind, gusts near 20, under 15% rain or snow"
+     ],
+     "risk": "Houston gets ahead of a third-string QB and runs the ball late; quiet games like 15 at Pittsburgh and 37 against Jacksonville came against top defenses.",
+     "sources": [
+      {
+       "t": "ESPN: Nico Collins game log",
+       "u": "https://www.espn.com.au/nfl/player/gamelog/_/id/4258173/nico-collins"
+      },
+      {
+       "t": "SI Score: Texans vs Eagles injury preview",
+       "u": "https://sicscore.com/news/texans-vs-eagles-injury-preview-nfl-week-16-2026"
+      },
+      {
+       "t": "SportsBettingDime: Texans-Eagles weather",
+       "u": "https://www.sportsbettingdime.com/news/nfl/early-picks-weather-forecast-texans-vs-eagles/"
+      },
+      {
+       "t": "ClutchPoints: McKee starts for Eagles",
+       "u": "https://clutchpoints.com/nfl/philadelphia-eagles/eagles-news-nick-sirianni-reveals-qb1-tnf-vs-texans-after-joe-milton-injury"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203764950&selectionId=40988202",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 2,
+     "league": "cfb",
+     "game": "SDSU @ UNLV",
+     "gid": "401874416",
+     "start": "2026-12-25T00:00:00Z",
+     "bet": "Kayden McGee 25+ receiving yds",
+     "market": "alt",
+     "line": 24.5,
+     "odds": -182,
+     "prob": 0.71,
+     "conf": "medium",
+     "why": [
+      "Screen #3 (19.5 rung): CFB receiving-yard overs beat FanDuel over 30 days (59% vs 56% implied, +5% ROI, 181 player-games); the bot rates 25+ at 74%",
+      "25+ in 10 of 11 games (ESPN log: 48, 44, 11, 85, 43, 99, 117, 33, 64, 29, 36); UNLV's leading receiver, 609 yds, 7 TD, 23.4 yds a catch",
+      "San Diego State's pass defense allows 249 yds a game, its worst since 2013, and safety Josh Hunter is out for the season",
+      "CBS (Dec 24) lists McGee expected to play and Jackson Arnold (Mountain West Offensive Player of the Year, 2,370 pass yds) starting; UNLV's only listed opt-out is a linebacker",
+      "UNLV -2.5/-3, total 50.5: a close game keeps the deep shots coming"
+     ],
+     "risk": "Low volume: one or two catches in each of his last four games, so a single short catch or a missed deep ball beats it.",
+     "sources": [
+      {
+       "t": "ESPN: Kayden McGee game log",
+       "u": "https://www.espn.com.au/college-football/player/gamelog/_/id/5149831/kayden-mcgee"
+      },
+      {
+       "t": "CBS Sports: Hawaii Bowl odds and who's out",
+       "u": "https://www.cbssports.com/betting/news/san-diego-state-vs-unlv-hawaii-bowl-odds-picks-parlay-former-mountain-west-rivals-clash-on-christmas-eve/"
+      },
+      {
+       "t": "SportsBettingDime: 2026 bowl opt-out tracker",
+       "u": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203955940&selectionId=103939800",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 3,
+     "league": "cfb",
+     "game": "WYO @ TULN",
+     "gid": "401874415",
+     "start": "2026-12-24T19:30:00Z",
+     "bet": "Destyn Hill 40+ receiving yds",
+     "market": "alt",
+     "line": 39.5,
+     "odds": -245,
+     "prob": 0.75,
+     "conf": "medium",
+     "why": [
+      "Outside screen (bot 71% at 40+, no edge on its own), in a positive segment (CFB rec yds overs +5% ROI, 181 player-games). The news the bot has not used: Tulane's No. 2 WR Anthony Brown-Stephens (348 yds) is not with the team, per coach Will Hall (Dec 23)",
+      "40+ in 10 of 11 games this season, and 8 of 8 since freshman Trace Johnson took over at QB (54, 62, 54, 51, 55, 44, 44, 47); Tulane's leader with 46 catches, 580 yds",
+      "Wyoming is without both starting safeties (Jaden DaCosta, Brooklyn Cheek) and DE Esaia Bogar, all headed to the transfer portal",
+      "Johnson has 7 TD passes in his last 3 games; forecast in Albuquerque is sunny and dry, near freezing"
+     ],
+     "risk": "Wyoming runs the ball and shortens the game (Tulane allows 213 rush yds a game), so Tulane gets few possessions; his last three games were 44, 44 and 47.",
+     "sources": [
+      {
+       "t": "Ourlads: Destyn Hill 2026 game log",
+       "u": "https://www.ourlads.com/ncaa-football-depth-charts/player-game-stats/destyn-hill/2026/163736"
+      },
+      {
+       "t": "Albuquerque Journal: Wyoming, Tulane prepare for altitude",
+       "u": "https://www.abqjournal.com/sports/elevation-the-high-and-the-low-of-it/3186823"
+      },
+      {
+       "t": "SportsBettingDime: 2026 bowl opt-out tracker",
+       "u": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+      },
+      {
+       "t": "Athlon: Wyoming at Tulane preview",
+       "u": "https://athlonsports.com/college-football/wyoming-cowboys-at-tulane-green-wave-ncaaf-prediction-picks-odds-week17-2026"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203942122&selectionId=102879158",
+     "result": null,
+     "final": null
+    }
+   ]
+  },
   {
    "date": "2026-12-23",
    "postedAt": "2026-12-23T12:58:50Z",
