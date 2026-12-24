@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6694,
- "deadlineHit": false,
- "generatedAt": "2026-12-23T23:59:04Z",
- "generatedAtET": "Wed Dec 23, 6:59 PM ET",
+ "runNumber": 6695,
+ "deadlineHit": true,
+ "generatedAt": "2026-12-24T00:08:52Z",
+ "generatedAtET": "Wed Dec 23, 7:08 PM ET",
  "today": "2026-12-23",
- "lastRunAt": "2026-12-23T23:59:04Z",
+ "lastRunAt": "2026-12-24T00:08:52Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -66,9 +66,9 @@
   },
   "cbb": {
    "status": "ok",
-   "games": 14,
+   "games": 13,
    "playerLevel": 0,
-   "teamLevel": 3,
+   "teamLevel": 2,
    "carried": 11,
    "error": null,
    "newFinals": 0,
@@ -104,9 +104,9 @@
   }
  },
  "counts": {
-  "slate": 34,
+  "slate": 33,
   "playerCards": 20,
-  "teamCards": 14,
+  "teamCards": 13,
   "window": 2090,
   "sched": 98,
   "pastp": 16,
@@ -128,18 +128,16 @@
  },
  "social": {
   "enabled": true,
-  "errors": [
-   "battle data upload: RuntimeError: HTTP 500 on /rest/v1/sim_players: ON CONFLICT DO UPDATE command cannot affect row a second time"
-  ],
+  "errors": [],
   "pending": 0,
   "finalize_days": 0,
   "battle_tick": {
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
-  "failedCalls": 2,
-  "seconds": 2.4,
+  "calls": 3,
+  "failedCalls": 0,
+  "seconds": 1.3,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +147,23 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 12,
-  "simTeamsUploaded": 1243,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 437 graded",
- "propBot": "ok: 51929 legs graded in 21 days (0 this run), 3570 waiting; researched 175 players, moved 56, kept out 1; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (today's odds budget used: 50 of ~20 events; month 2071 of 2200)",
- "oddsLive": "kept (today's odds budget used: 50 events)",
- "fanduel": "ok: FanDuel lines on 16 cards, 906 player stats, FanDuel-only players on 0 cards; not in the feed (4): GB@CHI, BUF@DEN, LAR@SEA, CIN@IND",
- "fanduelDirect": "ok: 16 games, 1753 player markets; main lines of 92 games on the league pages (20 FanDuel games in odds.json, pulled 2026-12-23T23:59:04Z; 4s)",
- "espnXref": "ok: 4 FanDuel players added from ESPN rosters on 3 cards {'nba': 2, 'nfl': 2}; 9 stats from game logs, 0 from FanDuel's price only; 10 not on either ESPN roster",
- "fanduelClosing": "ok: 22 closing prices updated (24 upcoming games checked); past days: FanDuel prices on 1272 of 2090 games",
- "finals": "ok: 376 finals for the page (173 with box scores), 0 new this run, 0 ended games waiting",
+ "propBot": "ok: 51929 legs graded in 21 days (0 this run), 3579 waiting; researched 132 players, moved 31, kept out 1; calibration on: cfb, nba, nfl, nhl",
+ "odds": "ok: 18 events (+1 kept: in play, or leagues not pulled this time); soccer {'UEFA_CHAMPIONS_LEAGUE': 0, 'MLS': 'RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}', 'EPL': 'skipped (rate limited)', 'LA_LIGA': 'skipped (rate limited)', 'BUNDESLIGA': 'skipped (rate limited)', 'IT_SERIE_A': 'skipped (rate limited)', 'FR_LIGUE_1': 'skipped (rate limited)', 'LIGA_MX': 'skipped (rate limited)'}",
+ "oddsLive": "ok: 0 in-play events (0 live, 0 with FanDuel lines); failed: NCAAF",
+ "fanduel": "ok: FanDuel lines on 12 cards, 615 player stats, FanDuel-only players on 0 cards; not in the feed (4): GB@CHI, BUF@DEN, LAR@SEA, CIN@IND",
+ "fanduelDirect": "ok: 12 games, 1208 player markets; main lines of 88 games on the league pages (19 FanDuel games in odds.json, pulled 2026-12-24T00:08:52Z; 3s)",
+ "espnXref": "ok: 4 FanDuel players added from ESPN rosters on 2 cards {'nba': 2, 'nfl': 2}; 4 stats from game logs, 11 from FanDuel's price only; 10 not on either ESPN roster",
+ "fanduelClosing": "ok: 18 closing prices updated (19 upcoming games checked); past days: FanDuel prices on 1272 of 2090 games",
+ "finals": "ok: 376 finals for the page (173 with box scores), 0 new this run, 1 ended games waiting",
  "oversUnders": "ok: 242 games on file, 0 legs graded this run, record 523-221, 60 pending",
- "errors": [],
- "requests": 758,
+ "errors": [
+  "time limit reached: 73 ESPN requests were skipped to stay inside the run budget; the next run catches up"
+ ],
+ "requests": 693,
  "failedRequests": 2,
  "retries": 2,
- "seconds": 31.7
+ "seconds": 180.1
 }
