@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6829,
+ "runNumber": 6830,
  "deadlineHit": false,
- "generatedAt": "2026-12-25T06:08:09Z",
- "generatedAtET": "Fri Dec 25, 1:08 AM ET",
+ "generatedAt": "2026-12-25T06:38:04Z",
+ "generatedAtET": "Fri Dec 25, 1:38 AM ET",
  "today": "2026-12-25",
- "lastRunAt": "2026-12-25T06:08:09Z",
+ "lastRunAt": "2026-12-25T06:38:04Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -44,10 +44,10 @@
   },
   "nba": {
    "status": "ok",
-   "games": 13,
+   "games": 12,
    "playerLevel": 5,
    "teamLevel": 0,
-   "carried": 8,
+   "carried": 7,
    "error": null,
    "newFinals": 0,
    "storeGames": 3084,
@@ -104,8 +104,8 @@
   }
  },
  "counts": {
-  "slate": 38,
-  "playerCards": 27,
+  "slate": 37,
+  "playerCards": 26,
   "teamCards": 11,
   "window": 1967,
   "sched": 217,
@@ -139,7 +139,7 @@
   },
   "calls": 7,
   "failedCalls": 2,
-  "seconds": 5.9,
+  "seconds": 5.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,22 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 8,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 452 graded",
- "propBot": "ok: 52277 legs graded in 21 days (0 this run), 1788 waiting; researched 121 players, moved 35, kept out 3; calibration on: cfb, nba, nfl, nhl",
- "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NCAAF: skipped (rate limited); NBA: skipped (rate limited); NHL: skipped (rate limited); NCAAB: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-12-25T10:08:32Z",
+ "propBot": "ok: 52277 legs graded in 21 days (0 this run), 1791 waiting; researched 121 players, moved 35, kept out 3; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (odds feed backing off until 10:08Z after 6 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 10:08Z)",
  "fanduel": "ok: FanDuel lines on 8 cards, 544 player stats, FanDuel-only players on 0 cards; not in the feed (16): UVA@NU, JMU@PITT, ILL@UNC, CIN@IND, MRSH@CMU, TB@FLA...",
- "fanduelDirect": "ok: 8 games, 1087 player markets; main lines of 34 games on the league pages (8 FanDuel games in odds.json, pulled 2026-12-25T06:08:09Z; 4s)",
+ "fanduelDirect": "ok: 8 games, 1087 player markets; main lines of 34 games on the league pages (8 FanDuel games in odds.json, pulled 2026-12-25T06:38:04Z; 4s)",
  "espnXref": "ok: 20 FanDuel players added from ESPN rosters on 6 cards {'nba': 8, 'nfl': 12}; 42 stats from game logs, 0 from FanDuel's price only",
  "fanduelClosing": "ok: 8 closing prices updated (10 upcoming games checked); past days: FanDuel prices on 1301 of 1967 games",
  "finals": "ok: 324 finals for the page (161 with box scores), 0 new this run, 0 ended games waiting",
  "oversUnders": "ok: 254 games on file, 0 legs graded this run, record 574-237, 33 pending",
  "errors": [],
- "requests": 978,
- "failedRequests": 2,
- "retries": 2,
- "seconds": 47.7
+ "requests": 1001,
+ "failedRequests": 0,
+ "retries": 0,
+ "seconds": 37.7
 }
