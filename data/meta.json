@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 6889,
+ "runNumber": 6890,
  "deadlineHit": false,
- "generatedAt": "2026-12-25T22:30:55Z",
- "generatedAtET": "Fri Dec 25, 5:30 PM ET",
+ "generatedAt": "2026-12-25T22:40:57Z",
+ "generatedAtET": "Fri Dec 25, 5:40 PM ET",
  "today": "2026-12-25",
- "lastRunAt": "2026-12-25T22:30:55Z",
+ "lastRunAt": "2026-12-25T22:40:57Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -79,8 +79,8 @@
    "status": "ok",
    "games": 5,
    "playerLevel": 0,
-   "teamLevel": 1,
-   "carried": 4,
+   "teamLevel": 0,
+   "carried": 5,
    "error": null,
    "newFinals": 0,
    "storeGames": 602,
@@ -149,7 +149,7 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 8,
+  "gamesUploaded": 5,
   "simTeamsUploaded": 1243,
   "configured": true
  },
@@ -158,14 +158,14 @@
  "odds": "kept (odds feed backing off until 23:10Z after 9 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 23:10Z)",
  "fanduel": "ok: FanDuel lines on 15 cards, 488 player stats, FanDuel-only players on 0 cards; not in the feed (9): CAR@PIT, TB@ATL, ARI@NO, CLE@BAL, LAC@MIA, NE@NYJ...",
- "fanduelDirect": "ok: 15 games, 902 player markets; main lines of 73 games on the league pages (15 FanDuel games in odds.json, pulled 2026-12-25T22:30:55Z; 4s)",
- "espnXref": "ok: 23 FanDuel players added from ESPN rosters on 6 cards {'nba': 2, 'nfl': 9, 'nhl': 12}; 57 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
- "fanduelClosing": "ok: 21 closing prices updated (29 upcoming games checked); past days: FanDuel prices on 1301 of 1967 games",
+ "fanduelDirect": "kept (15 FanDuel games in odds.json, pulled 2026-12-25T22:30:55Z; 0s)",
+ "espnXref": "ok: 11 FanDuel players added from ESPN rosters on 5 cards {'nba': 2, 'nfl': 9}; 30 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
+ "fanduelClosing": "ok: 0 closing prices updated (29 upcoming games checked); past days: FanDuel prices on 1301 of 1967 games",
  "finals": "ok: 327 finals for the page (164 with box scores), 0 new this run, 0 ended games waiting",
  "oversUnders": "ok: 259 games on file, 0 legs graded this run, record 579-243, 41 pending",
  "errors": [],
- "requests": 1060,
- "failedRequests": 2,
- "retries": 2,
- "seconds": 51.5
+ "requests": 1059,
+ "failedRequests": 4,
+ "retries": 4,
+ "seconds": 44.1
 }
