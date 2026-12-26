@@ -16,7 +16,9 @@ def sample():
         why=["Reason one", "Reason two", "Reason three"], risk="Bench minutes", sources=[dict(t="ESPN injuries", u="https://www.espn.com/nba/injuries")],
         link="https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2", result=res, final=fin)
     return dict(version=1, updatedAt=st, rules="Test rules", days=[
-        dict(date=td.isoformat(), picks=[pk(1, "Cavaliers -8.5", -110, 0.60), pk(2, "Over 221.5", +105, 0.55), pk(3, "Mitchell 25+ pts", -150, 0.66)]),
+        dict(date=td.isoformat(), picks=[pk(1, "Cavaliers -8.5", -110, 0.60), pk(2, "Over 221.5", +105, 0.55), pk(3, "Mitchell 25+ pts", -150, 0.66)],
+             threes=dict(parlay=dict(units=1), picks=[pk(1, "Bane 3+ 3PM", -240, 0.75), pk(2, "Camara 3+ 3PM", -152, 0.68), pk(3, "Brown 3+ 3PM", -130, 0.63)]),
+             ou=dict(parlay=dict(units=1), picks=[pk(1, "Diggs 30+ rec yds", -215, 0.75), pk(2, "Under 47.5", -116, 0.57)])),
         dict(date=yd.isoformat(), review="Two research hits, one variance loss.", picks=[pk(1, "A", -110, 0.6, "W", "CLE 118-104"), pk(2, "B", +120, 0.5, "L", "x"), pk(3, "C", -150, 0.66, "W", "y")])])
 
 def main():
@@ -33,13 +35,21 @@ def main():
         check("games tab teaser", pg.locator(".d3teaser").count() == 1)
         pg.locator(".htab[data-k=picks]").click(); pg.wait_for_timeout(400)
         check("section on picks tab", pg.locator(".hpane[data-pane=picks] .d3").count() == 1)
-        check("one slip with 3 legs", pg.locator(".hpane[data-pane=picks] .d3 > .sec > .d3slip").count() == 1 and pg.locator(".hpane[data-pane=picks] .d3 > .sec > .d3slip .d3p").count() == 3)
-        txt = pg.locator(".hpane[data-pane=picks] .d3").inner_text()
+        check("one ML slip with 3 legs", pg.locator(".hpane[data-pane=picks] .d3pane[data-d3p=ml] > .d3slip").count() == 1 and pg.locator(".hpane[data-pane=picks] .d3pane[data-d3p=ml] > .d3slip .d3p").count() == 3)
+        txt = pg.locator(".hpane[data-pane=picks] .d3pane[data-d3p=ml]").inner_text()
         check("record: slips 0-1, -$10, legs 2-1", "slips 0-1" in txt and "$10.00" in txt and "legs 2-1" in txt, txt[:300])
         check("parlay price +552 and $55.23 to win", "+552" in txt and "$55.23" in txt, txt[:400])
         check("edge shown", "edge" in txt and "+7.6 pts" in txt)
         check("reasons + FanDuel link", pg.locator(".hpane[data-pane=picks] .d3 .d3why li").count() >= 9 and pg.locator(".hpane[data-pane=picks] .d3fd").count() >= 3)
-        check("past days", pg.locator(".hpane[data-pane=picks] .d3day").count() == 1)
+        check("past days", pg.locator(".hpane[data-pane=picks] .d3day").count() >= 1)
+        check("three tabs", pg.locator(".hpane[data-pane=picks] .d3tab").count() == 3)
+        pg.locator(".hpane[data-pane=picks] .d3tab[data-d3k=threes]").click(); pg.wait_for_timeout(200)
+        tp = pg.locator(".hpane[data-pane=picks] .d3pane[data-d3p=threes]")
+        check("3 pointers tab shows its slip", tp.is_visible() and tp.locator(".d3p").count() == 3 and "Bane 3+ 3PM" in tp.inner_text())
+        check("other panes hidden", not pg.locator(".hpane[data-pane=picks] .d3pane[data-d3p=ml]").is_visible())
+        pg.locator(".hpane[data-pane=picks] .d3tab[data-d3k=ou]").click(); pg.wait_for_timeout(200)
+        check("O/U tab shows its slip", "Diggs 30+ rec yds" in pg.locator(".hpane[data-pane=picks] .d3pane[data-d3p=ou]").inner_text())
+        pg.locator(".hpane[data-pane=picks] .d3tab[data-d3k=ml]").click(); pg.wait_for_timeout(200)
         if shot:
             pg.set_viewport_size({"width": 400, "height": 1400}); pg.locator(".hpane[data-pane=picks] .d3").screenshot(path=shot)
         errs = [e for e in errs if "Failed to load resource" not in e]
