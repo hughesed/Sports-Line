@@ -1462,11 +1462,17 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 .d3r.big{font-size:12px;padding:3px 10px}
 .d3legs{display:flex;flex-direction:column;gap:6px}
 .d3more summary{cursor:pointer;color:var(--accent)}
+.d3tabs{display:flex;gap:6px;overflow-x:auto}
+.d3tab{flex:1 1 0;min-width:96px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);padding:6px 8px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.d3tab small{font-weight:500;font-size:11px;color:var(--muted)}
+.d3tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.d3pane{display:flex;flex-direction:column;gap:8px}
+.d3pane[hidden]{display:none}
 
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="a11f8fa8a9">
+<body data-build="b24db0a238">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -8133,7 +8139,7 @@ function goldDayHtml(date){
 }
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}
 
-/* ================= Scout's Daily 3 parlay (2026-12-20) =================
+/* ================= Scout's Daily 3 parlay (2026-12-20; three tabs since 2026-12-26: moneyline, 3 pointers, overs & unders) =================
    One researched 3-leg parlay a day (one bet slip), picked by a scheduled Claude session around 8 AM ET (ESPN, injury reports, news, matchups,
    trends, FanDuel's own price per leg from data/odds.json). Each leg has to beat FanDuel's price by our own estimate (edge); legs come from
    3 different games. A second session at ~7 AM ET grades yesterday's slip from the box scores, writes what it learned into
@@ -8201,34 +8207,57 @@ function d3SlipHtml(day){
   '</div>';
 }
 function d3Today(){ const D=d3Data(); if(!D) return null; const td=d3EtDate(); return D.days.find(d=>d.date===td)||null; }
-function d3Html(){
-  const D=d3Data();
-  const head='<div class="d3hd"><b>🎯 Scout\'s Daily 3 parlay</b><span class="small muted">One researched 3-leg slip, posted about 8 AM ET · graded and reviewed at 7 AM</span></div>';
-  if(!D) return '<section class="game d3"><div class="sec">'+head+'<div class="small muted">The first Daily 3 parlay posts tomorrow around 8 AM ET.</div></div></section>';
-  const td=d3EtDate(), days=D.days.slice().sort((a,b)=>a.date<b.date?1:-1);
+/* three slips a day since 2026-12-26 (Eddie): Daily 3 = moneyline parlay of 3 teams (day.picks), 3 Pointers = NBA 3-pointers-made props
+   (day.threes.picks), Overs & Unders = game totals or player props (day.ou.picks). Each is one 3-leg parlay with its own record.
+   Days before 2026-12-26 keep their old prop/alt-line slips under the Daily 3 tab. */
+const D3K=[['ml','🎯 Daily 3','moneyline'],['threes','🏀 3 Pointers','3PM props'],['ou','📈 Overs & Unders','totals + props']];
+D3.tab=(function(){ try{ const v=localStorage.getItem('ls_d3tab'); return /^(ml|threes|ou)$/.test(v||'')?v:'ml'; }catch(e){ return 'ml'; } })();
+function d3Of(d,k){ if(!d) return d; if(k==='ml') return d; const x=d[k]||{}; return Object.assign({date:d.date},x,{picks:x.picks||[]}); }
+function d3Pane(D,k,lab){
+  const td=d3EtDate(), days=D.days.slice().sort((a,b)=>a.date<b.date?1:-1).map(d=>d3Of(d,k));
   const today=days.find(d=>d.date===td), past=days.filter(d=>d.date<td);
   const all=d3Sum(days), wk=d3Sum(days.filter(d=>d.date>d3EtDate(Date.now()-7*864e5)));
-  let h=head+'<div class="d3rec">'+d3SumTxt(all,'All time')+d3SumTxt(wk,'Last 7 days')+'</div>';
+  let h='<div class="d3rec">'+d3SumTxt(all,'All time')+d3SumTxt(wk,'Last 7 days')+'</div>';
   if(today&&(today.picks||[]).length) h+=d3SlipHtml(today);
   else {
-    const y=past[0];
-    h+='<div class="small muted d3wait">Today\'s slip posts around 8 AM ET'+(today&&today.note?': '+esc(today.note):'.')+'</div>';
-    if(y&&(y.picks||[]).length) h+='<div class="small"><b>Last posted ('+esc(y.date)+')</b></div>'+d3SlipHtml(y);
+    const y=past.find(d=>(d.picks||[]).length);
+    h+='<div class="small muted d3wait">Today\'s '+esc(lab)+' slip posts around 8 AM ET'+(today&&today.note?': '+esc(today.note):'.')+'</div>';
+    if(y) h+='<div class="small"><b>Last posted ('+esc(y.date)+')</b></div>'+d3SlipHtml(y);
   }
-  if(past.length){
-    const rows=past.slice(0,30).map(d=>{ const s=d3Slip(d);
+  const pd=past.filter(d=>(d.picks||[]).length||d.note);
+  if(pd.length){
+    const rows=pd.slice(0,30).map(d=>{ const s=d3Slip(d);
       const sum=!s?'no slip':s.res==='W'?'<span class="okc">won '+esc(d3Am(s.price))+' · +$'+s.net.toFixed(2)+'</span>':s.res==='L'?'<span class="badc">lost · '+s.won+'/'+s.n+' legs</span>':s.res==='P'?'push':'waiting on finals';
-      return '<details class="d3day"><summary><b>'+esc(d.date)+'</b> · '+sum+'</summary>'+d3SlipHtml(d)+'</details>'; }).join('');
-    h+='<details class="d3past"'+(D3.open.past?' open':'')+'><summary class="small"><b>Past days</b> ('+past.length+')</summary>'+rows+'</details>';
+      return '<details class="d3day"><summary><b>'+esc(d.date)+'</b> · '+sum+'</summary>'+(s?d3SlipHtml(d):(d.note?'<div class="small muted">'+esc(d.note)+'</div>':''))+'</details>'; }).join('');
+    h+='<details class="d3past"'+(D3.open.past?' open':'')+'><summary class="small"><b>Past days</b> ('+pd.length+')</summary>'+rows+'</details>';
   }
-  if(D.rules) h+='<details class="d3how"><summary class="small">How the slip is picked</summary><div class="small">'+esc(D.rules)+'</div></details>';
+  return h;
+}
+function d3Html(){
+  const head='<div class="d3hd"><b>🎯 Scout\'s Daily 3</b><span class="small muted">Three researched 3-leg slips (moneyline · 3 pointers · overs &amp; unders), posted about 8 AM ET · graded and reviewed at 7 AM</span></div>';
+  const D=d3Data();
+  if(!D) return '<section class="game d3"><div class="sec">'+head+'<div class="small muted">The first Daily 3 slips post tomorrow around 8 AM ET.</div></div></section>';
+  const td=d3EtDate(), t=D.days.find(d=>d.date===td);
+  const tabs='<div class="d3tabs" role="tablist">'+D3K.map(([k,l,s])=>{ const n=t?(d3Of(t,k).picks||[]).length:0;
+    return '<button class="d3tab" role="tab" data-d3k="'+k+'" aria-selected="'+(D3.tab===k)+'">'+l+'<small>'+esc(n?n+' legs today':s)+'</small></button>'; }).join('')+'</div>';
+  let h=head+tabs+D3K.map(([k,l])=>'<div class="d3pane" data-d3p="'+k+'"'+(D3.tab===k?'':' hidden')+'>'+d3Pane(D,k,l.replace(/^\S+\s/,''))+'</div>').join('');
+  const rules=D.rulesBy||{};
+  if(D.rules||rules.ml) h+='<details class="d3how"><summary class="small">How the slips are picked</summary><div class="small">'+esc(rules.all||D.rules||'')+'</div>'+
+    D3K.map(([k,l])=>rules[k]?'<div class="small"><b>'+esc(l)+':</b> '+esc(rules[k])+'</div>':'').join('')+'</details>';
   h+='<div class="small muted d3fine">Practice picks, not advice and not a guarantee. A parlay only pays if every leg hits. $10 figures use the FanDuel prices posted with the slip.</div>';
   return '<section class="game d3"><div class="sec">'+h+'</div></section>';
 }
+document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('.d3tab'); if(!b) return; e.preventDefault();
+  const k=b.getAttribute('data-d3k'); if(!/^(ml|threes|ou)$/.test(k||'')) return; D3.tab=k; try{ localStorage.setItem('ls_d3tab',k); }catch(err){}
+  document.querySelectorAll('.d3tab').forEach(x=>x.setAttribute('aria-selected',x.getAttribute('data-d3k')===k));
+  document.querySelectorAll('.d3pane').forEach(p=>{ p.hidden=p.getAttribute('data-d3p')!==k; });
+});
 /* one-line teaser for the Games tab */
-function d3Teaser(){ const t=d3Today(); if(!t||!(t.picks||[]).length) return ''; const s=d3Slip(t); if(!s) return '';
-  return '<button class="hteaser d3teaser" data-act="htab" data-k="picks"><span><b>🎯 Today\'s Daily 3 parlay <span class="mono">'+esc(d3Am(s.price))+'</span></b><br><span class="small">'+t.picks.map(p=>esc(p.bet)).join(' + ')+(s.res?' · '+(s.res==='W'?'won':s.res==='L'?'lost':'push'):s.won?' · '+s.won+' of '+s.n+' hit so far':'')+'</span></span><span class="go">See slip ›</span></button>'; }
-try{ if(window.__LS) window.__LS.d3={data:d3Data,html:d3Html,sum:d3Sum,slip:d3Slip}; }catch(e){}
+function d3Teaser(){ const t=d3Today(); if(!t) return ''; const ks=D3K.filter(([k])=>(d3Of(t,k).picks||[]).length); if(!ks.length) return '';
+  const parts=ks.map(([k,l])=>{ const s=d3Slip(d3Of(t,k)); return s?esc(l.replace(/^\S+\s/,''))+' <span class="mono">'+esc(d3Am(s.price))+'</span>'+(s.res?' ('+(s.res==='W'?'won':s.res==='L'?'lost':'push')+')':''):''; }).filter(Boolean);
+  return '<button class="hteaser d3teaser" data-act="htab" data-k="picks"><span><b>🎯 Today\'s Daily 3 slips</b><br><span class="small">'+parts.join(' · ')+'</span></span><span class="go">See slips ›</span></button>'; }
+try{ if(window.__LS) window.__LS.d3={data:d3Data,html:d3Html,sum:d3Sum,slip:d3Slip,of:d3Of}; }catch(e){}
 
 /* ================= Combos: 2x, 3x, 4x, 5x your money, all sports together =================
    For each target (+200, +300, +400, +500 combined odds) the app searches every FanDuel leg it has for games that have not started, across all

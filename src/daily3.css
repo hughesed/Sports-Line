@@ -37,3 +37,9 @@
 .d3r.big{font-size:12px;padding:3px 10px}
 .d3legs{display:flex;flex-direction:column;gap:6px}
 .d3more summary{cursor:pointer;color:var(--accent)}
+.d3tabs{display:flex;gap:6px;overflow-x:auto}
+.d3tab{flex:1 1 0;min-width:96px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);padding:6px 8px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.d3tab small{font-weight:500;font-size:11px;color:var(--muted)}
+.d3tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.d3pane{display:flex;flex-direction:column;gap:8px}
+.d3pane[hidden]{display:none}
