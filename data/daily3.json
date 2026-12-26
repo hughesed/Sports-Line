@@ -1,16 +1,368 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T12:59:13Z",
- "rules": "One bet slip a day: a 3-leg parlay, each leg from a different game. Every morning about 8 AM ET a research session reads ESPN (injury reports, news, depth charts, box scores), team and beat-writer news, matchup and schedule data, and FanDuel's own prices from the app's odds feed. Each leg must be a real FanDuel line priced between -250 and +150 (at most one plus-money leg), our estimated chance must beat FanDuel's implied chance by at least 4 points, and it needs at least three separate reasons (news, matchup, form, schedule, market). The slip should price between +175 and +600. No player props on anyone whose role is still settling (new team, just back from injury, minutes changing). No -300/-400 safe legs. The day starts from a data screen of the last 30 days of graded FanDuel legs: it favors the bet types that actually beat FanDuel's price (so far football receiving and passing yards overs, legs around -250 to -176) and drops the ones that lost (NBA overs, and since Dec 21 NBA unders and NBA props priced -130 or longer, NHL points, rushing yards overs; since Dec 22 college passing yards overs and NHL shots overs priced -175 or longer). No quarterback passing-yard overs on a team favored by 10+ points, since a blowout cuts the starter's throws. Weather comes from a forecast checked the morning of the pick; since Dec 25, no passing or wide-receiver yardage overs in a game with rain, snow or strong wind expected. Since Dec 23, a leg from a bet type that has only broken even against FanDuel needs fresh news from the last two days that the price may not have caught; a player's recent streak is not enough, because the price already shows it. At 7 AM the next day a review session grades the slip from the box scores, writes a lesson for each leg, and updates the playbook the next slip follows.",
+ "updatedAt": "2026-12-26T14:00:48Z",
+ "rules": "Three researched 3-leg parlay slips a day, posted about 8 AM ET after about 40 minutes of research (ESPN injury reports and game logs, team and beat-writer news, goalies and weather, matchups, line movement, FanDuel's prices from the app's odds feed). Each leg comes from a different game, uses a real FanDuel line, and our estimated chance has to beat FanDuel's implied chance. No props on players whose role is still settling (new team, just back from injury, minutes changing), and no sides or totals that hinge on a questionable player. A 7 AM review session spends about 20 minutes grading yesterday's slips, finding out why each leg won or lost, and updating the rules. Practice only.",
  "days": [
   {
    "date": "2026-12-26",
-   "postedAt": "2026-12-26T12:59:13Z",
-   "note": "No slip today: only two legs passed every rule, Stefon Diggs 30+ rec yds (-215, WSH @ MIN, dome; cleared 30 in all 13 games, off the final injury report, Burks out) and Da'Shawn Martin 25+ rec yds (-245, Pinstripe Bowl; 10 of 12 games, Covers 6:17 AM ET today: ~10 mph wind, dry). Struck: Ja'Marr Chase 7+ rec (ESPN log: 7+ in only 8 of 14; the app's stat list was missing his 2-, 3-, 5-, 5- and 1-catch games, which made the +17 edge), Mike Gesicki 15+ (real log 7 of 13), Noah Grevious 2+ rec (6 of 9) and Trech Kekahuna 25+ (6 of 11), all inflated by missing low games again; Pitt receivers (starting QB Heintschel hurt, Geriner or Dailey, 'anyone could start'), Illinois receivers incl. Eddie Kasper (QB Houser out; Kasper 3 games with ILL), Luke Dehnicke (NU's QB changed to Marchiol, real yardage well below the app's list), Central Michigan and Minnesota legs (starting QBs in the portal), Tee Higgins and Andrei Iosivas (in first 5 games back from absences), Chase Brown (questionable). No NBA or NHL screen leg had a segment above 0% plus fresh news from the last 48 hours. FanDuel prices from 12:36 UTC (fresh).",
+   "postedAt": "2026-12-26T14:00:48Z",
+   "note": "Redone at Eddie's request (about 9 AM ET): Daily 3 is now moneyline-only, with new 3 Pointers and Overs & Unders slips. Moneyline prices were tight today: every bowl line had already moved toward the favorite on QB and opt-out news (JMU from -2.5 to -7.5, UNC from -3.5 to -7.5), so the moneyline edges are only +2 to +3 pts. Skipped: POR, ORL, IND, BKN and DAL moneylines (each hinges on a questionable player); JMU (line moved 5 pts overnight); Marshall and UCF (moneyline priced above the spread). Struck earlier for the prop slips: Chase, Gesicki, Grevious, Kekahuna (the app's stat lists were missing their low games). FanDuel prices from 13:36 UTC (fresh).",
    "parlay": {
     "units": 1
    },
-   "picks": []
+   "picks": [
+    {
+     "rank": 1,
+     "league": "nba",
+     "game": "CHA @ ATL",
+     "gid": "401910188",
+     "start": "2026-12-26T20:30:00Z",
+     "bet": "Atlanta Hawks moneyline",
+     "market": "ml",
+     "line": null,
+     "odds": -205,
+     "prob": 0.7,
+     "conf": "medium",
+     "why": [
+      "Moneyline only since Dec 26 (Eddie). FanDuel -205 implies 67.2%; Atlanta -5.5 at home usually wins about 69-70%, so the moneyline is a little cheap next to the spread",
+      "Charlotte is without Kon Knueppel, Coby White and Moussa Diabate, with Grayson Allen questionable; it scores the fewest points in the NBA (104.8) and shoots the worst from the field (42.6%)",
+      "Atlanta won both meetings this season, 128-81 and 111-97; Charlotte is 3-9 on the road",
+      "Atlanta has a top-5 defense (107.9) and is 3-2 since Jalen Johnson went out, including a 129-102 win over Detroit on Dec 23",
+      "Line opened Hawks -4.5 and sits at -5.5, a small move only"
+     ],
+     "risk": "Charlotte won 4 of its last 5 and shot 18 of 36 from three at Orlando; Atlanta is still missing Jalen Johnson and CJ McCollum and is last in the East at 33.5% from three.",
+     "sources": [
+      {
+       "t": "Predictem: Hornets at Hawks preview",
+       "u": "https://www.predictem.com/nba/hornets-at-hawks-nba-preview-and-odds-for-saturday/"
+      },
+      {
+       "t": "StatChasers: team ratings",
+       "u": "https://statchasers.com/nba/atlanta-hawks-vs-charlotte-hornets/"
+      },
+      {
+       "t": "Hornets vs. Hawks injury report",
+       "u": "https://www.newsbreak.com/iheartsports-399562707/5091714245208-hornets-vs-hawks-injury-report-dec-26"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204011598&selectionId=237490",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 2,
+     "league": "nhl",
+     "game": "NJ @ BUF",
+     "gid": "ffd36467396",
+     "start": "2026-12-27T00:08:00Z",
+     "bet": "New Jersey Devils moneyline",
+     "market": "ml",
+     "line": null,
+     "odds": -138,
+     "prob": 0.605,
+     "conf": "medium",
+     "why": [
+      "FanDuel -138 implies 58.0% (55.6% after the vig)",
+      "Goalies (projected, NJ Hockey Now this morning): Connor Hellebuyck (16-4-0, 2.33 GAA, .909) for New Jersey vs Colten Ellis (7-4-1, 3.20, .879) for Buffalo; Buffalo's Ukko-Pekka Luukkonen is listed out or day-to-day",
+      "New Jersey is 27-11-0 (2nd in the Metro) and 11-6-0 on the road; Buffalo is 19-13-5 and 9-8-0 at home",
+      "Special teams: New Jersey's power play (20.8%) faces Buffalo's 23rd-ranked penalty kill (75.4%); Buffalo's power play is 31st (14.2%)"
+     ],
+     "risk": "Buffalo has won six straight (four in overtime), and New Jersey lost its last two 3-2. If Jake Allen starts instead of Hellebuyck, most of the edge is gone. One-goal hockey games are close to coin flips.",
+     "sources": [
+      {
+       "t": "NJ Hockey Now: Devils at Sabres",
+       "u": "https://newjerseyhockeynow.com/devils-game-39-projected-lines-how-to-watch-vs-sabres/"
+      },
+      {
+       "t": "LineupExperts: expected goalies",
+       "u": "https://www.lineupexperts.com/hockey/starting-goalies"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204038607&selectionId=25586",
+     "result": null,
+     "final": null
+    },
+    {
+     "rank": 3,
+     "league": "cfb",
+     "game": "ILL @ UNC",
+     "gid": "401874419",
+     "start": "2026-12-26T20:30:00Z",
+     "bet": "North Carolina moneyline (Duke's Mayo Bowl)",
+     "market": "ml",
+     "line": null,
+     "odds": -300,
+     "prob": 0.77,
+     "conf": "medium",
+     "why": [
+      "FanDuel -300 implies 75.0%; North Carolina -7.5 usually wins about 76-77% in college football",
+      "Illinois starts freshman Dane Eisenmenger, his first career start (Katin Houser out with a broken hand, Michael Clayton II in the portal)",
+      "Illinois is also without WR Collin Dixon (opt-out), WR Hudson Clement, TE Kaden Feagin, S Matthew Bailey and CB Xavier Scott (draft opt-outs); it lost its last three games, scoring 48 points in all, and threw 13 interceptions",
+      "North Carolina's freshman QB Travis Burgess has thrown for 350+ yards in both of his starts; the game is in Charlotte",
+      "Weather: weather.com for Bank of America Stadium this morning, 1% rain, 5 mph wind"
+     ],
+     "risk": "The line already moved from UNC -3.5 to -7.5 on the Illinois news, so most of the value is priced. North Carolina has no named play-caller since Bobby Petrino left, has made only 10 of 17 field goals, and may be without TE Jelani Thurman.",
+     "sources": [
+      {
+       "t": "TheSpread: Illinois vs North Carolina",
+       "u": "https://www.thespread.com/ncaaf-articles/illinois-vs-north-carolina-odds-preview-december-26-2026/"
+      },
+      {
+       "t": "Predictem: Duke's Mayo Bowl",
+       "u": "https://www.predictem.com/college-football/illinois-vs-north-carolina-prediction-dukes-mayo-bowl/"
+      },
+      {
+       "t": "NBC Chicago: Houser, Bailey out",
+       "u": "https://www.nbcchicago.com/news/local/illinois-stars-katin-houser-matthew-bailey-wont-play-in-dukes-mayo-bowl/4027607/"
+      },
+      {
+       "t": "weather.com: Bank of America Stadium",
+       "u": "https://weather.com/us/north-carolina/charlotte/poi/bank-of-america-stadium/tenday"
+      }
+     ],
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.201585528&selectionId=617088",
+     "result": null,
+     "final": null
+    }
+   ],
+   "threes": {
+    "parlay": {
+     "units": 1
+    },
+    "note": "NBA 3-pointer overs only break even against FanDuel over 30 days (-2%); legs need a recent role or volume change the price may not fully show, and real game logs checked on ESPN or RealGM.",
+    "picks": [
+     {
+      "rank": 1,
+      "league": "nba",
+      "game": "TOR @ ORL",
+      "gid": "401910191",
+      "start": "2026-12-27T00:00:00Z",
+      "bet": "Desmond Bane 3+ made threes",
+      "market": "alt",
+      "line": 2.5,
+      "odds": -240,
+      "prob": 0.75,
+      "conf": "high",
+      "why": [
+       "Screen segment NBA 3PM overs: seg ROI -2% over 30 days (break-even); 3PM overs at -250..-176 were +10% over 7 days (watch list). Our chance is capped at 75%",
+       "ESPN game log: 3+ threes in 24 of 28 games this season (4.3 made on 9.6 attempts a game); 3+ in 12 of his last 14",
+       "Orlando has been without Paolo Banchero (since game 2) and Franz Wagner (since Nov 12), so Bane's role as the No. 1 option is settled, not new",
+       "Toronto allows 37.8% from three (28th) and 48.4% from the field (last); it is also without Kawhi Leonard, Scottie Barnes and Trayce Jackson-Davis"
+      ],
+      "risk": "A cold night: he had 1 of 9 and 1 of 7 games this season. A blowout could cut his fourth quarter.",
+      "sources": [
+       {
+        "t": "ESPN: Bane game log",
+        "u": "https://www.espn.com/nba/player/gamelog/_/id/4066320"
+       },
+       {
+        "t": "Raptors at Magic preview",
+        "u": "https://www.newsbeep.com/us/961414/"
+       },
+       {
+        "t": "Raptors vs. Magic injury report",
+        "u": "https://www.newsbreak.com/iheartsports-399562707/5091714256135-raptors-vs-magic-injury-report-dec-26"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204233268&selectionId=26969962",
+      "result": null,
+      "final": null
+     },
+     {
+      "rank": 2,
+      "league": "nba",
+      "game": "POR @ WSH",
+      "gid": "401910187",
+      "start": "2026-12-26T18:00:00Z",
+      "bet": "Toumani Camara 3+ made threes",
+      "market": "prop",
+      "line": 2.5,
+      "odds": -152,
+      "prob": 0.68,
+      "conf": "medium",
+      "why": [
+       "Segment NBA 3PM overs: seg ROI -2% (break-even). What the price may underweight is his bigger role since Damian Lillard went out 12 games ago: about 10 three-point attempts a game, vs 7.5 for the season",
+       "Since Dec 1 (Lillard out, 12+ games): 3+ threes in 9 of 10, about 10 attempts a game (6 of 11 on Dec 23 at Boston); season 2.9 made on 7.5 attempts",
+       "Portland is also without Shaedon Sharpe and Vit Krejci, so the shots stay with him",
+       "Washington has one of the league's worst defenses (app matchup rating 37 of 100)"
+      ],
+      "risk": "Big-edge check: FanDuel's own fair price is about 56%, ours 68%. FanDuel may be weighting his full season (3+ in 18 of 30). Wizards Kyshawn George and Anthony Davis are questionable, which only affects their side.",
+      "sources": [
+       {
+        "t": "ESPN: Camara game log",
+        "u": "https://www.espn.com/nba/player/gamelog/_/id/4431736"
+       },
+       {
+        "t": "Trail Blazers vs. Wizards injury report",
+        "u": "https://www.newsbreak.com/iheartsports-399562707/5091714251708-trail-blazers-vs-wizards-injury-report-dec-26"
+       },
+       {
+        "t": "FOX Sports: Blazers at Celtics box",
+        "u": "https://www.foxsports.com/nba/portland-trail-blazers-vs-boston-celtics-dec-23-2026-game-boxscore-106945"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204213108&selectionId=43450264",
+      "result": null,
+      "final": null
+     },
+     {
+      "rank": 3,
+      "league": "nba",
+      "game": "NO @ BKN",
+      "gid": "401910190",
+      "start": "2026-12-26T23:00:00Z",
+      "bet": "Mikel Brown Jr. 3+ made threes",
+      "market": "prop",
+      "line": 2.5,
+      "odds": -130,
+      "prob": 0.63,
+      "conf": "medium",
+      "why": [
+       "Segment NBA 3PM overs: seg ROI -2% (break-even)",
+       "RealGM log: 3+ threes in 7 of his last 10 and 6 of his last 7, on about 8 attempts a game since his minutes rose to 30+ in December",
+       "Nolan Traore (hamstring) has missed 15 games and is out until late January, so Brown's bigger role is settled",
+       "New Orleans is 8-24 and on a six-game losing streak; it has the weakest defense in the app's matchup data (20 of 100). Brooklyn beat it 145-111 and 121-116"
+      ],
+      "risk": "Rookie shooting swings (1 of 7, 0 of 5 in November). He sat on Dec 22 and played 36 minutes on Dec 23. Zion Williamson is day-to-day, which affects the pace.",
+      "sources": [
+       {
+        "t": "RealGM: Brown game log",
+        "u": "https://basketball.realgm.com/player/Mikel-Brown-Jr/GameLogs/198014"
+       },
+       {
+        "t": "Athlon: Pelicans vs. Nets injury report",
+        "u": "https://athlonsports.com/nba/brooklyn-nets/new-orleans-pelicans-vs-brooklyn-nets-injury-report-december-26-2026"
+       },
+       {
+        "t": "HoopsNightly: Pelicans at Nets",
+        "u": "https://hoopsnightly.com/games/2026-12-26-nop-at-bkn"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204228680&selectionId=90736680",
+      "result": null,
+      "final": null
+     }
+    ]
+   },
+   "ou": {
+    "parlay": {
+     "units": 1
+    },
+    "note": "All three are overs from the segments that beat FanDuel over 30 days (NFL and CFB receiving yards and CFB receptions). No game total had a 4-pt edge today; CHA @ ATL under 215.5 and ILL @ UNC under 47.5 were close.",
+    "picks": [
+     {
+      "rank": 1,
+      "league": "nfl",
+      "game": "WSH @ MIN",
+      "gid": "401873147",
+      "start": "2026-12-27T01:00:00Z",
+      "bet": "Stefon Diggs 30+ receiving yds",
+      "market": "alt",
+      "line": 29.5,
+      "odds": -215,
+      "prob": 0.75,
+      "conf": "high",
+      "why": [
+       "Screen: NFL rec yds overs, seg ROI +8% over 30 days (545 player-games)",
+       "ESPN log: 30+ receiving yards in all 13 games this season (low 30), 4.5 catches a game",
+       "Treylon Burks is out; Diggs is off the final injury report after limited practices (knee/foot)",
+       "Indoors at U.S. Bank Stadium; Washington is a 7-point underdog, so it should be throwing late"
+      ],
+      "risk": "Minnesota's pass defense is top-tier (app rating 82). He is playing through new knee/foot soreness, and Antonio Williams is back as a target.",
+      "sources": [
+       {
+        "t": "ESPN: Diggs game log",
+        "u": "https://www.espn.com/nfl/player/gamelog/_/id/2976212/stefon-diggs"
+       },
+       {
+        "t": "Vikings.com final injury report",
+        "u": "https://www.vikings.com/news/injury-report-commanders-week-16-2026-nfl-season"
+       },
+       {
+        "t": "NBC Sports: Diggs cleared",
+        "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-24/stefon-diggs-knee-foot-good-to-go-after-2-lps"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203840366&selectionId=73565848",
+      "result": null,
+      "final": null
+     },
+     {
+      "rank": 2,
+      "league": "cfb",
+      "game": "UVA @ NU",
+      "gid": "401874417",
+      "start": "2026-12-26T17:00:00Z",
+      "bet": "Da'Shawn Martin 25+ receiving yds (Pinstripe Bowl)",
+      "market": "alt",
+      "line": 24.5,
+      "odds": -245,
+      "prob": 0.75,
+      "conf": "medium",
+      "why": [
+       "Screen: CFB rec yds overs, seg ROI +8% over 30 days",
+       "Ourlads log: 25+ in 10 of 12 games (misses: 13 and 22), 25+ in 8 of his last 9",
+       "Rico Flores Jr., Virginia's other top WR, has been out since October (knee), so Martin's role is settled",
+       "Weather: Covers (updated 6:17 AM ET today) expects about 10 mph wind and partly cloudy skies at Yankee Stadium; NWS shows no rain"
+      ],
+      "risk": "Both teams play slowly and lean on the run (Covers expects about 20-17), so targets could be thin. Bowl games spread the ball around.",
+      "sources": [
+       {
+        "t": "Ourlads: Martin game log",
+        "u": "https://www.ourlads.com/ncaa-football-depth-charts/player-game-stats/dashawn-martin/2026/172396"
+       },
+       {
+        "t": "Covers: Pinstripe Bowl preview",
+        "u": "https://www.covers.com/ncaaf/virginia-vs-northwestern-prediction-picks-odds-dec-26-2026"
+       },
+       {
+        "t": "NWS Bronx forecast",
+        "u": "https://forecast.weather.gov/MapClick.php?lat=40.85&lon=-73.87"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203963086&selectionId=102891310",
+      "result": null,
+      "final": null
+     },
+     {
+      "rank": 3,
+      "league": "cfb",
+      "game": "JMU @ PITT",
+      "gid": "401874418",
+      "start": "2026-12-26T19:00:00Z",
+      "bet": "Cole Keller 2+ receptions (Fenway Bowl)",
+      "market": "alt",
+      "line": 1.5,
+      "odds": -245,
+      "prob": 0.75,
+      "conf": "medium",
+      "why": [
+       "Screen: CFB receptions overs, the best segment at seg ROI +12% over 30 days (125 player-games)",
+       "Ourlads log: 2+ catches in 10 of 12 games (the two misses were 1-catch games). A 2-catch rung on a starting TE is a targets bet: he has been targeted in every game",
+       "JMU's QB JC Evans has been hot since taking over (47.3 points a game in his three starts); WR Michael Scott opted out and WR Braeden Wisloski is questionable, so targets go to the TE and the slot",
+       "Weather: StormStation247 (6:27 AM ET today) expects 44°F and dry at Fenway, gusts to 22 mph, under the 25-mph rule"
+      ],
+      "risk": "Pitt's defense is elite against the run, so JMU may throw more, but a JMU blowout could mean backups late. He had 1 catch at Southern Miss on Nov 5.",
+      "sources": [
+       {
+        "t": "Ourlads: Keller game log",
+        "u": "https://www.ourlads.com/ncaa-football-depth-charts/player-game-stats/cole-keller/2026/181863"
+       },
+       {
+        "t": "Covers: Fenway Bowl preview",
+        "u": "https://www.covers.com/ncaaf/james-madison-vs-pitt-prediction-picks-odds-dec-26-2026"
+       },
+       {
+        "t": "StormStation247: Fenway forecast",
+        "u": "https://stormstation247.com/news/dress-for-44-degrees-at-the-fenway-bowl"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204049179&selectionId=104196407",
+      "result": null,
+      "final": null
+     }
+    ]
+   }
   },
   {
    "date": "2026-12-25",
@@ -532,5 +884,10 @@
    ],
    "review": "Slip lost (2 of 3 legs hit, -$10). Chase 7+ catches (9) and McBride 50+ yds (71) both won; the NBA leg, Dejounte Murray under 19.5 pts+ast, broke it by half a point (20). That was a research miss: his role was still growing after a long injury and a trade. Both football legs, taken from the segments that beat FanDuel's price, held up."
   }
- ]
+ ],
+ "rulesBy": {
+  "ml": "Daily 3 (since Dec 26): moneyline only, three teams. Each leg priced -300 or longer (favorite or underdog, whichever is the best option), our chance at least 2 pts above FanDuel's implied (capped at 80%), at most two legs from one league, and no line that has already moved hard toward our side.",
+  "threes": "3 Pointers: NBA made-threes overs, -250 to +150 per leg, at most one plus-money leg, edge of at least 4 pts (chance capped at 75%), with the player's real game log checked and his role settled.",
+  "ou": "Overs & Unders: any over or under, game totals or player props, -250 to +150 per leg, edge of at least 4 pts (capped at 75%), from bet types that have beaten FanDuel's price; same-morning weather for outdoor football."
+ }
 }
