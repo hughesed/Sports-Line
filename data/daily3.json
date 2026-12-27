@@ -1,8 +1,162 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T12:10:00Z",
+ "updatedAt": "2026-12-27T13:30:10Z",
  "rules": "Three researched 3-leg parlay slips a day, posted about 8 AM ET after about 40 minutes of research (ESPN injury reports and game logs, team and beat-writer news, goalies and weather, matchups, line movement, FanDuel's prices from the app's odds feed). Each leg comes from a different game, uses a real FanDuel line, and our estimated chance has to beat FanDuel's implied chance. No props on players whose role is still settling (new team, just back from injury, minutes changing), and no sides or totals that hinge on a questionable player. Each leg's reasons start with the one fact or proven segment FanDuel's price has not caught; a player's hit rate in his game log, or a moneyline that looks cheap next to the spread, is support, not the edge. A 7 AM review session spends about 20 minutes grading yesterday's slips, finding out why each leg won or lost, and updating the rules. Practice only.",
  "days": [
+  {
+   "date": "2026-12-27",
+   "postedAt": "2026-12-27T13:30:10Z",
+   "note": "Researched about 41 minutes (12:50-13:31 UTC). FanDuel prices from the 13:12 UTC feed (fresh; leg prices unchanged since 12:42). No moneyline slip today: only two legs passed, and both are NHL (two-per-league cap). Passed: Edmonton -172 at Columbus (CBJ lost 6-4 in Washington last night, back-to-back, Fantilli and Voronkov out; ours 67.5% vs 63.2%) and Dallas -115 at Montreal (MTL back-to-back, Dobes played last night, Larkin and Slafkovsky unlikely; ours 59% vs 53.5%). Struck: KC +134 (four 49ers starters out, Mahomes full go, but All-Pro C Creed Humphrey is questionable after missing every practice, so it hinges on him), TB -176 (spread -1.5 to -3.5 and moneyline about -125 to -176 since open, +8 pts implied, so moved hard), JAX (DAL -2.5 to JAX -4), CAR (PIT -3.5 to CAR -3 after Rudolph's injury), NYJ (moved about 9 pts; NE QB questionable), CLE (moved 6+ toward Cleveland), SAS (Wembanyama doubtful), LV (Crosby questionable, missed all week), LAC (no fresh fact; move driven by draft position), ORL/MIA/NYK/CLE in the NBA (shorter than -300). Nothing else in the NBA had a fresh fact: rested teams facing back-to-back teams have not beaten FanDuel's close in the NBA this season (23 of 40, 57.5% vs 60.2% implied).",
+   "parlay": {
+    "units": 1
+   },
+   "picks": [],
+   "threes": {
+    "parlay": {
+     "units": 1
+    },
+    "note": "No slip today: no NBA 3-pointer over passed. Real logs struck the plus-money options (Donovan Mitchell 3+ in 9 of 29, LaVine knee absence since Dec 14), Trae Young 2+ (-230) is 21 of 31 (68%) vs 70% implied, Markkanen (-186) was questionable Dec 26 and sits in a break-even segment, and Spurs and Thunder shooters are in changing roles (Wembanyama doubtful, Fox out; nine Thunder out). The rest at -250..-176 had no fresh fact, and the bot rated 17 of 21 below FanDuel's price.",
+    "picks": []
+   },
+   "ou": {
+    "parlay": {
+     "units": 1
+    },
+    "note": "Three NFL receiving-yard overs (the only segment beating FanDuel by 5%+ over 30 days), all in calm weather. Struck by the role rules: Jakobi Meyers and Parker Washington (Washington back Dec 20 from a 3-game absence; Meyers' big games came while he was out), Ashton Jeanty and Tre Tucker (Brock Bowers 2 games back from a 4-game absence), Kyle Pitts (London newly out), CeeDee Lamb (2 catches last week, Dallas eliminated, strong JAX defense), Hunter Henry/DeMario Douglas (NE QB questionable), Charlie Kolar (Njoku questionable). All three legs are NFL: the two-per-league cap is written for the moneyline slip; no NBA or NHL over/under had a named edge. Flag for the review.",
+    "picks": [
+     {
+      "rank": 1,
+      "league": "nfl",
+      "game": "CLE @ BAL",
+      "gid": "401873149",
+      "start": "2026-12-27T18:00:00Z",
+      "bet": "Harold Fannin Jr. 40+ receiving yds",
+      "market": "alt",
+      "line": 39.5,
+      "odds": -240,
+      "prob": 0.75,
+      "conf": "high",
+      "why": [
+       "Screen: NFL rec yds overs, seg ROI +8% over 30 days (566 player-games), the one segment beating FanDuel by 5%+ on 100+ legs",
+       "Baltimore's secondary is depleted on the final report: CB Nate Wiggins and S Jaylinn Hawkins out, S Kyle Hamilton, CB Marlon Humphrey and CB Keyon Martin questionable (all missed or limited this week)",
+       "Real game log (ESPN + Browns.com): 40+ in 10 of 14 games, 7 for 114 last week vs the Giants; 68 catches for 816 yds, Cleveland's top target",
+       "Weather (NFLWeather, read 5:30 AM ET Dec 27): 45F, overcast, wind 3 mph at M&T Bank Stadium; covers.com 9% rain chance",
+       "FanDuel -240 = 70.6%; we have 75% (cap), +4.4"
+      ],
+      "risk": "He had 4 and 9 yds in two October games (one in rain, one vs Baltimore). Baltimore (Jacoby Brissett at QB, eliminated) may not push the pace, and Cleveland can win this on the ground.",
+      "sources": [
+       {
+        "t": "ESPN: Fannin game log",
+        "u": "https://www.espn.com/nfl/player/gamelog/_/id/5083076"
+       },
+       {
+        "t": "Browns.com: Fannin 114 yds in Week 15",
+        "u": "https://www.clevelandbrowns.com/news/harold-fannin-jr-records-114-receiving-yards-in-week-15-by-the-numbers"
+       },
+       {
+        "t": "NFL.com Week 16 injury report",
+        "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
+       },
+       {
+        "t": "NFLWeather Week 16 forecasts",
+        "u": "https://www.nflweather.com/week/2026/week-16"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203875067&selectionId=88457572",
+      "result": null,
+      "final": null
+     },
+     {
+      "rank": 2,
+      "league": "nfl",
+      "game": "SF @ KC",
+      "gid": "401873153",
+      "start": "2026-12-27T21:25:00Z",
+      "bet": "Travis Kelce 50+ receiving yds",
+      "market": "alt",
+      "line": 49.5,
+      "odds": -180,
+      "prob": 0.7,
+      "conf": "medium",
+      "why": [
+       "Screen: NFL rec yds overs, seg ROI +8% over 30 days (566 player-games)",
+       "San Francisco is without CB Deommodore Lenoir (second straight game) and LB Dre Greenlaw, the defender NBC Bay Area names as the key man on Kelce over the middle, is questionable (neck; DNP Wednesday, limited after)",
+       "Patrick Mahomes practiced fully all three days with no game designation after playing through a hamstring injury on Monday",
+       "NFL.com log: 50+ in 10 of 14 games, including 62 last week when Mahomes threw for only 109; Arrowhead forecast (NFLWeather, read 5:30 AM ET Dec 27) 47F, clear, wind 1 mph",
+       "FanDuel -180 = 64.3%; we have 70% (+5.7)"
+      ],
+      "risk": "San Francisco's pass rush leads the NFL with 18 sacks since Week 12, and Kelce had 15 and 14 yds in two games this season. If Greenlaw plays, the matchup is tougher.",
+      "sources": [
+       {
+        "t": "NFL.com: Kelce game log",
+        "u": "https://www.nfl.com/players/travis-kelce/stats/logs"
+       },
+       {
+        "t": "NFLWeather Week 16 forecasts",
+        "u": "https://www.nflweather.com/week/2026/week-16"
+       },
+       {
+        "t": "Chiefs.com Week 16 injury report",
+        "u": "https://www.chiefs.com/news/week-16-injury-report-49ers-vs-chiefs-2026"
+       },
+       {
+        "t": "NBC Bay Area: Greenlaw and the Kelce matchup",
+        "u": "https://www.nbcsportsbayarea.com/nfl/san-francisco-49ers/patrick-mahomes-chiefs-dre-greenlaw/1990875/"
+       },
+       {
+        "t": "TheSpread: 49ers-Chiefs preview",
+        "u": "https://www.thespread.com/nfl-articles/49ers-vs-chiefs-odds-preview-december-27-2026/"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.203933105&selectionId=38245762",
+      "result": null,
+      "final": null
+     },
+     {
+      "rank": 3,
+      "league": "nfl",
+      "game": "NE @ NYJ",
+      "gid": "401873151",
+      "start": "2026-12-27T18:00:00Z",
+      "bet": "Garrett Wilson 40+ receiving yds",
+      "market": "alt",
+      "line": 39.5,
+      "odds": -230,
+      "prob": 0.74,
+      "conf": "medium",
+      "why": [
+       "Screen: NFL rec yds overs, seg ROI +8% over 30 days (566 player-games)",
+       "New England CB Christian Gonzalez is questionable (illness) on the final report, and the Patriots are down to Tommy DeVito (wrist, questionable) at QB, so the Jets should control the ball with Geno Smith",
+       "NFL.com log: 40+ in 10 of 13 games (missed Week 9 with a concussion, settled role since), 77 and a TD last week",
+       "Weather (NFLWeather, read 5:30 AM ET Dec 27): 47F, mostly cloudy, wind 2 mph at MetLife; covers.com 4% rain chance",
+       "FanDuel -230 = 69.7%; we have 74% (+4.3)"
+      ],
+      "risk": "If Gonzalez plays, it is a tougher matchup (he shadowed Wilson to 4 catches for 44 in the October meeting, a 26-19 NE win). Wilson had 26, 27 and 39 in three games; a low-scoring division game (total 40.5) caps volume, and the Jets could lean on the run if they lead.",
+      "sources": [
+       {
+        "t": "NFL.com: Wilson 2026 game log",
+        "u": "https://www.nfl.com/players/garrett-wilson/stats/logs/2026/"
+       },
+       {
+        "t": "Jets Friday injury report",
+        "u": "https://www.newyorkjets.com/news/jets-injury-report-week-16-vs-patriots-friday-12-25-2026"
+       },
+       {
+        "t": "Pats Pulpit: Patriots Friday report",
+        "u": "https://www.patspulpit.com/new-england-patriots-news/148501/patriots-vs-jets-friday-injury-report-tommy-devito-rhamondre-stevenson-questionable-week-16"
+       },
+       {
+        "t": "NFLWeather Week 16 forecasts",
+        "u": "https://www.nflweather.com/week/2026/week-16"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204026948&selectionId=48336942",
+      "result": null,
+      "final": null
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-26",
    "postedAt": "2026-12-26T14:00:48Z",
