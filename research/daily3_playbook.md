@@ -4,10 +4,10 @@
 1. **Daily 3 = moneyline only** (`picks` in data/daily3.json): three teams. Each leg priced **-300 or longer** (Eddie: "-300 or better, the best option, underdog or not"), our chance at least **+2 pts** above FanDuel's implied, capped at **80%**, at most two legs per league. No moneyline that hinges on a questionable/GTD player, and none whose line already moved hard toward our side (numbers in section 2c). Legs at -201 to -300 need a named fresh fact (section 2c).
 2. **3 Pointers** (`threes.picks`): NBA made-threes **overs** (3PM unders lost over 30 days), **-250..-176 only, or plus money (at most one plus-money leg)**; nothing from -175 to -101 (section 2c), edge ≥ +4, chance capped at 75%. Check each player's real game log (ESPN/RealGM), not just the app's list, and confirm his role is settled (section 4).
 3. **Overs & Unders** (`ou.picks`): the best three overs or unders of the day, **game totals or player props**, -250..+150, at most one plus-money leg, edge ≥ +4, capped at 75%, from segments that beat FanDuel (section 2b). Same-morning weather for outdoor football.
-- **Time (Eddie):** the 8 AM session spends the **full 40 minutes on research** for the nine legs, every day at the same time; the 7 AM review spends **20 minutes** on why each leg won (keep doing it) or lost (fix it with a rule if it was a research miss).
+- **Time (Eddie):** the 11 AM session spends the **full 40 minutes on research** for the nine legs, every day at the same time; the 10 AM review spends **20 minutes** on why each leg won (keep doing it) or lost (fix it with a rule if it was a research miss).
 - Sections 2–5 below were written for the old single prop slip. They still apply to the 3 Pointers and Overs & Unders slips; for the moneyline slip, the price band, edge and cap above replace section 2's. The hard rules in section 4 and the "name the edge first" rule in section 2c apply to all three.
 
-The original Daily 3 (Dec 19–25) was **one bet slip: a 3-leg parlay**, each leg from a different game. The rules the 8 AM pick session follows and the 7 AM review session updates. The review session may change anything in sections 2–5, but every change goes in the **Change log** (section 7) with the evidence behind it. Section 1 is the starting evidence and stays as it is.
+The original Daily 3 (Dec 19–25) was **one bet slip: a 3-leg parlay**, each leg from a different game. The rules the pick session (11 AM ET since Dec 27, was 8 AM) follows and the review session (10 AM ET, was 7 AM) updates. The review session may change anything in sections 2–5, but every change goes in the **Change log** (section 7) with the evidence behind it. Section 1 is the starting evidence and stays as it is.
 
 ## 1. Why this exists (starting evidence, 2026-12-19)
 
@@ -112,6 +112,8 @@ Run `python tools/daily3_screen.py` before the research. It ranks today's FanDue
 - Do not change a rule on fewer than 10 graded picks of that kind unless it was a research miss with a clear fix.
 
 ## 7. Change log
+
+- 2026-12-27 — Eddie moved the review to ~10 AM ET and the research/pick session to ~11 AM ET (same 20 / 40 minutes) so more morning news and injury data are out; slips now only use games starting 12:00 PM ET or later.
 
 - 2026-12-19 — Playbook created from the Dec 10–19 O/U results (section 1).
 - 2026-12-19 — 30-day backtest added to section 1; section 2b data screen (tools/daily3_screen.py) added as the first step. Walk-forward on Dec 5–19: 13 slips, 5–6 won, legs 72–74%, positive at $10 each, best streak 2. Slip target lowered to +175 so three sweet-spot legs qualify.

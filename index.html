@@ -1472,7 +1472,7 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="b24db0a238">
+<body data-build="1c23e4dc82">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -8140,9 +8140,9 @@ function goldDayHtml(date){
 try{ if(window.__LS) window.__LS.gold={pick:goldPick,slip:goldSlip,legs:goldLegsOf,cal:goldCal,alt:altTotLeg,html:goldHtml}; }catch(e){}
 
 /* ================= Scout's Daily 3 parlay (2026-12-20; three tabs since 2026-12-26: moneyline, 3 pointers, overs & unders) =================
-   One researched 3-leg parlay a day (one bet slip), picked by a scheduled Claude session around 8 AM ET (ESPN, injury reports, news, matchups,
+   One researched 3-leg parlay a day (one bet slip), picked by a scheduled Claude session around 11 AM ET (ESPN, injury reports, news, matchups,
    trends, FanDuel's own price per leg from data/odds.json). Each leg has to beat FanDuel's price by our own estimate (edge); legs come from
-   3 different games. A second session at ~7 AM ET grades yesterday's slip from the box scores, writes what it learned into
+   3 different games. A second session at ~10 AM ET grades yesterday's slip from the box scores, writes what it learned into
    research/daily3_playbook.md and changes the rules there. This file only shows data/daily3.json: today's slip, the record, every past day.
    Slip math: parlay price = product of the legs' decimal FanDuel odds (or day.parlay.odds when FanDuel's own slip price was recorded);
    a pushed / void leg drops out and the price is recomputed from the rest; any lost leg loses the slip. Practice only. */
@@ -8221,7 +8221,7 @@ function d3Pane(D,k,lab){
   if(today&&(today.picks||[]).length) h+=d3SlipHtml(today);
   else {
     const y=past.find(d=>(d.picks||[]).length);
-    h+='<div class="small muted d3wait">Today\'s '+esc(lab)+' slip posts around 8 AM ET'+(today&&today.note?': '+esc(today.note):'.')+'</div>';
+    h+='<div class="small muted d3wait">Today\'s '+esc(lab)+' slip posts around 11 AM ET'+(today&&today.note?': '+esc(today.note):'.')+'</div>';
     if(y) h+='<div class="small"><b>Last posted ('+esc(y.date)+')</b></div>'+d3SlipHtml(y);
   }
   const pd=past.filter(d=>(d.picks||[]).length||d.note);
@@ -8234,9 +8234,9 @@ function d3Pane(D,k,lab){
   return h;
 }
 function d3Html(){
-  const head='<div class="d3hd"><b>🎯 Scout\'s Daily 3</b><span class="small muted">Three researched 3-leg slips (moneyline · 3 pointers · overs &amp; unders), posted about 8 AM ET · graded and reviewed at 7 AM</span></div>';
+  const head='<div class="d3hd"><b>🎯 Scout\'s Daily 3</b><span class="small muted">Three researched 3-leg slips (moneyline · 3 pointers · overs &amp; unders), posted about 11 AM ET · graded and reviewed at 10 AM</span></div>';
   const D=d3Data();
-  if(!D) return '<section class="game d3"><div class="sec">'+head+'<div class="small muted">The first Daily 3 slips post tomorrow around 8 AM ET.</div></div></section>';
+  if(!D) return '<section class="game d3"><div class="sec">'+head+'<div class="small muted">The first Daily 3 slips post tomorrow around 11 AM ET.</div></div></section>';
   const td=d3EtDate(), t=D.days.find(d=>d.date===td);
   const tabs='<div class="d3tabs" role="tablist">'+D3K.map(([k,l,s])=>{ const n=t?(d3Of(t,k).picks||[]).length:0;
     return '<button class="d3tab" role="tab" data-d3k="'+k+'" aria-selected="'+(D3.tab===k)+'">'+l+'<small>'+esc(n?n+' legs today':s)+'</small></button>'; }).join('')+'</div>';
