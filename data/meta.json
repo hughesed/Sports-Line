@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7008,
+ "runNumber": 7009,
  "deadlineHit": false,
- "generatedAt": "2026-12-27T00:48:22Z",
- "generatedAtET": "Sat Dec 26, 7:48 PM ET",
+ "generatedAt": "2026-12-27T00:58:23Z",
+ "generatedAtET": "Sat Dec 26, 7:58 PM ET",
  "today": "2026-12-26",
- "lastRunAt": "2026-12-27T00:48:22Z",
+ "lastRunAt": "2026-12-27T00:58:23Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.1,
+  "seconds": 2.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 9,
+  "gamesUploaded": 6,
+  "simTeamsUploaded": 1243,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 460 graded",
- "propBot": "ok: 54466 legs graded in 21 days (0 this run), 3402 waiting; researched 283 players, moved 91, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 54466 legs graded in 21 days (0 this run), 3443 waiting; researched 284 players, moved 91, kept out 2; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 03:49Z after 16 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 03:49Z)",
- "fanduel": "ok: FanDuel lines on 20 cards, 825 player stats, FanDuel-only players on 0 cards; not in the feed (4): MEM@LAC, ARMY@VT, DUKE@ARIZ, NYG@DET",
- "fanduelDirect": "ok: 20 games, 1504 player markets; main lines of 41 games on the league pages (20 FanDuel games in odds.json, pulled 2026-12-27T00:48:22Z; 5s)",
- "espnXref": "ok: 21 FanDuel players added from ESPN rosters on 10 cards {'nfl': 20, 'nba': 1}; 43 stats from game logs, 0 from FanDuel's price only",
- "fanduelClosing": "ok: 25 closing prices updated (40 upcoming games checked); past days: FanDuel prices on 1283 of 1882 games",
+ "fanduel": "ok: FanDuel lines on 20 cards, 839 player stats, FanDuel-only players on 0 cards; not in the feed (4): MEM@LAC, ARMY@VT, DUKE@ARIZ, NYG@DET",
+ "fanduelDirect": "ok: 20 games, 1530 player markets; main lines of 43 games on the league pages (20 FanDuel games in odds.json, pulled 2026-12-27T00:58:23Z; 4s)",
+ "espnXref": "ok: 22 FanDuel players added from ESPN rosters on 11 cards {'nfl': 20, 'nba': 2}; 44 stats from game logs, 0 from FanDuel's price only",
+ "fanduelClosing": "ok: 27 closing prices updated (40 upcoming games checked); past days: FanDuel prices on 1283 of 1882 games",
  "finals": "ok: 285 finals for the page (153 with box scores), 0 new this run, 3 ended games waiting",
  "oversUnders": "ok: 281 games on file, 0 legs graded this run, record 605-258, 73 pending",
  "errors": [],
- "requests": 1114,
+ "requests": 1116,
  "failedRequests": 8,
  "retries": 8,
- "seconds": 56.9
+ "seconds": 42.5
 }
