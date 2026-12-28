@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7134,
+ "runNumber": 7135,
  "deadlineHit": false,
- "generatedAt": "2026-12-28T04:35:58Z",
- "generatedAtET": "Sun Dec 27, 11:35 PM ET",
+ "generatedAt": "2026-12-28T04:45:54Z",
+ "generatedAtET": "Sun Dec 27, 11:45 PM ET",
  "today": "2026-12-27",
- "lastRunAt": "2026-12-28T04:35:58Z",
+ "lastRunAt": "2026-12-28T04:45:54Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -16,9 +16,9 @@
    "teamLevel": 0,
    "carried": 1,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 523,
-   "lastFinal": "2026-12-27"
+   "newFinals": 1,
+   "storeGames": 524,
+   "lastFinal": "2026-12-28"
   },
   "wnba": {
    "status": "empty",
@@ -44,12 +44,12 @@
   },
   "nba": {
    "status": "ok",
-   "games": 11,
+   "games": 12,
    "playerLevel": 0,
-   "teamLevel": 2,
+   "teamLevel": 3,
    "carried": 9,
    "error": null,
-   "newFinals": 2,
+   "newFinals": 0,
    "storeGames": 3109,
    "lastFinal": "2026-12-28"
   },
@@ -104,26 +104,26 @@
   }
  },
  "counts": {
-  "slate": 35,
+  "slate": 36,
   "playerCards": 24,
-  "teamCards": 11,
+  "teamCards": 12,
   "window": 1881,
   "sched": 316,
   "pastp": 19,
-  "predictions": 1866,
-  "graded": 1786,
-  "storeGames": 18021
+  "predictions": 1867,
+  "graded": 1787,
+  "storeGames": 18022
  },
  "calibration": {
   "slopes": {
    "cfb": 0.925,
-   "nfl": 1.0972,
+   "nfl": 1.0974,
    "nhl": 1.0606,
    "nba": 1.0,
    "cbb": 1.0393
   },
-  "graded": 1786,
-  "accML": 0.671,
+  "graded": 1787,
+  "accML": 0.672,
   "accBook": 0.669
  },
  "social": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.7,
+  "seconds": 5.8,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -153,19 +153,19 @@
   "simTeamsUploaded": 1243,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 2 graded, wnba 6 graded, nba 477 graded",
- "propBot": "ok: 59436 legs graded in 21 days (274 this run), 661 waiting; researched 99 players, moved 35, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 477 graded",
+ "propBot": "ok: 59604 legs graded in 21 days (168 this run), 478 waiting; researched 99 players, moved 35, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 08:26Z after 23 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
- "oddsLive": "ok: FanDuel in-play lines for 0 of 14 started games, 0 half/quarter boards (1s) | feed: kept (odds feed backing off until 08:26Z)",
- "fanduel": "ok: FanDuel lines on 14 cards, 264 player stats, FanDuel-only players on 0 cards; not in the feed (7): UVA@CLEM, ECU@SC, OKST@CLEM, SYR@FSU, NCSU@MIA, HOU@ORE...",
- "fanduelDirect": "ok: 14 games, 392 player markets; main lines of 68 games on the league pages (16 FanDuel games in odds.json, pulled 2026-12-28T04:35:58Z; 3s)",
+ "oddsLive": "no in-play lines for 14 games | feed: kept (odds feed backing off until 08:26Z)",
+ "fanduel": "ok: FanDuel lines on 14 cards, 264 player stats, FanDuel-only players on 0 cards; not in the feed (8): GS@PHX, UVA@CLEM, ECU@SC, OKST@CLEM, SYR@FSU, NCSU@MIA...",
+ "fanduelDirect": "kept (16 FanDuel games in odds.json, pulled 2026-12-28T04:35:58Z; 0s)",
  "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
- "fanduelClosing": "ok: 24 closing prices updated (46 upcoming games checked); past days: FanDuel prices on 1301 of 1881 games",
- "finals": "ok: 312 finals for the page (187 with box scores), 3 new this run, 0 ended games waiting",
- "oversUnders": "ok: 308 games on file, 6 legs graded this run, record 708-294, 22 pending",
+ "fanduelClosing": "ok: 1 closing prices updated (46 upcoming games checked); past days: FanDuel prices on 1301 of 1881 games",
+ "finals": "ok: 312 finals for the page (187 with box scores), 0 new this run, 0 ended games waiting",
+ "oversUnders": "ok: 308 games on file, 0 legs graded this run, record 708-294, 22 pending",
  "errors": [],
- "requests": 371,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 41.1
+ "requests": 369,
+ "failedRequests": 10,
+ "retries": 10,
+ "seconds": 36.3
 }
