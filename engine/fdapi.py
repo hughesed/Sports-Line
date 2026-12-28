@@ -80,7 +80,7 @@ def _event(eid, tab=None):
     return _get(f"https://{HOST}/api/event-page?_ak={AK}&eventId={eid}" + (f"&tab={tab}" if tab else "") + "&useCombinedTouchdownsVirtualMarket=true&usePulse=true&useQuickBets=true")
 
 def _markets(d): return list((((d or {}).get("attachments") or {}).get("markets") or {}).values())
-def _open(m): return (m.get("marketStatus") or "OPEN") == "OPEN" and not m.get("inPlay")
+def _open(m, live=False): return (m.get("marketStatus") or "OPEN") == "OPEN" and (live or not m.get("inPlay"))
 def _active(rs): return [r for r in rs or [] if (r.get("runnerStatus") or "ACTIVE") == "ACTIVE" and _am(r) is not None]
 
 # ---------------------------------------------------------------- one game -> one event in odds.json's shape
@@ -90,14 +90,14 @@ def _team_side(name, ev):
     if n and n == _norm(ev["awayName"]): return "away"
     return None
 
-def _main(ev, mks):
+def _main(ev, mks, live=False):
     M = ev["main"]
     def bk(odds, line, link, alts=None):
         b = {"odds": odds, "line": line, "link": link}
         if alts: b["alts"] = alts
         return {"books": {"fanduel": b}}
     for m in mks:
-        if not _open(m): continue
+        if not _open(m, live): continue
         mt = (m.get("marketType") or ""); rs = _active(m.get("runners"))
         if mt == "MONEY_LINE" and len(rs) == 2:
             sides = {_team_side(r.get("runnerName"), ev): r for r in rs}
@@ -120,7 +120,7 @@ def _main(ev, mks):
                 M["total"]["over"]["fair"] = {"odds": _fair(_am(o), _am(u)), "line": ln}; M["total"]["under"]["fair"] = {"odds": _fair(_am(u), _am(o)), "line": ln}
     # FanDuel's alternate game totals ("Over 2.5", "Under 8.5") and alternate spreads ("Toronto Maple Leafs +2.5") as alts on the main line
     for m in mks:
-        if not _open(m): continue
+        if not _open(m, live): continue
         mt = (m.get("marketType") or "")
         if mt.startswith("ALTERNATE_TOTAL") and M.get("total"):
             for r in _active(m.get("runners")):
@@ -383,3 +383,151 @@ def merge(odds_path, cache, now=None):
     o["fdAt"] = cache.get("at"); o["fdInfo"] = cache.get("info")
     tmp = odds_path + ".tmp"; json.dump(o, open(tmp, "w"), separators=(",", ":")); os.replace(tmp, odds_path)
     return len(fe)
+
+
+# ================================================================ games in play: FanDuel's current GAME lines (no player props)
+# Full game, 1st / 2nd half and each quarter: moneyline, spread, total, team totals, and "race to X points". Written on the game's event in data/odds.json as
+#   main / tt (full game)   per: {"h1","h2","q1".."q4": {ml, spread, total, tt, race}}   race (full game): {"20": {home, away}}
+# with live=true, src "fanduel-live" and asOf = the pull time. src/liveou.js and src/gamelines.js read it. A market FanDuel has suspended is left out.
+LIVE_TABS = re.compile(r"half|quarter|qtr|popular|race|game lines|margin|team|period|all", re.I)
+SEG = [("h1", r"(1st|first)[ _-]*half|\b1h\b"), ("h2", r"(2nd|second)[ _-]*half|\b2h\b"), ("q1", r"(1st|first)[ _-]*(quarter|qtr)|\b(1q|q1)\b"), ("q2", r"(2nd|second)[ _-]*(quarter|qtr)|\b(2q|q2)\b"),
+       ("q3", r"(3rd|third)[ _-]*(quarter|qtr)|\b(3q|q3)\b"), ("q4", r"(4th|fourth)[ _-]*(quarter|qtr)|\b(4q|q4)\b")]
+NOT_LINE = re.compile(r"odd|even|exact|correct|margin|alternate|\balt\b|3[ -]?way|3 ?pt|threes|both teams|double|parlay|highest|last|next|drive|touchdown|\btds?\b|field goal|yards|yds|rebound|assist|player|to score|first to score|minute|\bmin\b|any|each|either|overtime|combo|tie|no bet", re.I)
+
+def _seg(nm):
+    hit = [k for k, rx in SEG if re.search(rx, nm, re.I)]
+    if len(hit) > 1: return None                      # "1st Half / Full Game", "Q1 & Q2": not one period
+    return hit[0] if hit else "game"
+
+def _bk(m, r, line=None): return {"books": {"fanduel": {"odds": _am(r), "line": line, "link": _link(m, r)}}}
+
+def _ou(m, rs):
+    """the over and under of a two-runner total ("Over" with the line in handicap, or "Over 112.5")"""
+    out = {}
+    for r in rs:
+        x = re.match(r"\s*(over|under)\b\s*\(?([\d.]+)?", r.get("runnerName") or "", re.I)
+        if not x: return None
+        ln = float(r.get("handicap") or 0) or (float(x.group(2)) if x.group(2) else 0)
+        if ln <= 0: return None
+        out[x.group(1).lower()] = _bk(m, r, ln)
+    return out if len(out) == 2 and out["over"]["books"]["fanduel"]["line"] == out["under"]["books"]["fanduel"]["line"] else None
+
+def _side_of(name, ev):
+    """a runner's team, also when the runner carries the line: "Denver Nuggets -3.5", "Denver Nuggets (-3.5)" """
+    return _team_side(re.sub(r"\s*\(?[+-]?\d+(\.\d+)?\)?\s*$", "", (name or "").strip()), ev)
+
+def live_lines(ev, mks):
+    """fill ev with FanDuel's in-play game lines; returns the period / race market names it did not understand (kept in odds.json fdLive for upkeep)"""
+    _main(ev, mks, live=True); missed = []
+    M = ev["main"]
+    for m in mks:
+        if not _open(m, True): continue
+        nm = (m.get("marketName") or "").strip(); rs = _active(m.get("runners")); sg = _seg(nm)
+        if sg is None: continue
+        box = None
+        rc = re.search(r"race to (\d+)", nm, re.I)
+        if rc:
+            sides = {_side_of(r.get("runnerName"), ev): r for r in rs}
+            if "home" in sides and "away" in sides:
+                box = ev if sg == "game" else ev.setdefault("per", {}).setdefault(sg, {})
+                box.setdefault("race", {})[rc.group(1)] = {s: _bk(m, sides[s]) for s in ("home", "away")}
+            else: missed.append(nm)
+            continue
+        if len(rs) != 2 or NOT_LINE.search(nm):
+            if sg != "game": missed.append(nm)
+            continue
+        ou = _ou(m, rs); team = None
+        n = _norm(nm)
+        if ou:
+            h, a = _norm(ev["homeName"]) in n, _norm(ev["awayName"]) in n
+            if h != a: team = "home" if h else "away"
+            elif re.search(r"\bhome\b", nm, re.I): team = "home"
+            elif re.search(r"\baway\b", nm, re.I): team = "away"
+            if not re.search(r"total|points|over", nm, re.I): missed.append(nm); continue
+            if sg == "game":
+                if team: ev.setdefault("tt", {}).setdefault(team, ou)
+                elif not M.get("total") and re.search(r"^(total|game total|total points|over/under)", nm, re.I): M["total"] = ou
+            else:
+                box = ev.setdefault("per", {}).setdefault(sg, {})
+                if team: box.setdefault("tt", {})[team] = ou
+                else: box.setdefault("total", ou)
+            continue
+        sides = {_side_of(r.get("runnerName"), ev): r for r in rs}
+        if "home" not in sides or "away" not in sides:
+            if sg != "game": missed.append(nm)
+            continue
+        hc = {}
+        for s, r in sides.items():
+            x = re.search(r"([+-]\d+(?:\.\d+)?)\)?\s*$", r.get("runnerName") or "")
+            hc[s] = float(r.get("handicap") or 0) or (float(x.group(1)) if x else 0.0)
+        kind = "spread" if re.search(r"spread|handicap", nm, re.I) else "ml" if re.search(r"money ?line|winner|to win|result", nm, re.I) else None
+        if kind is None or (kind == "spread" and abs(hc["home"] + hc["away"]) > 0.01) or (kind == "ml" and (hc["home"] or hc["away"])):
+            if sg != "game": missed.append(nm)
+            continue
+        val = {s: _bk(m, sides[s], hc[s] if kind == "spread" else None) for s in ("home", "away")}
+        if sg == "game":
+            if re.search(r"^(money ?line|spread|point spread|game winner)", nm, re.I): M.setdefault(kind, val)
+        else: ev.setdefault("per", {}).setdefault(sg, {}).setdefault(kind, val)
+    return missed
+
+def _live_event(lg, g, e):
+    eid = e["eventId"]; nm = e.get("name") or ""
+    away, home = [re.sub(r"\s*\(.*?\)\s*$", "", x).strip() for x in nm.split(" @ ", 1)]
+    ev = {"id": "fd" + str(eid), "fdId": eid, "src": "fanduel-live", "league": LEAGUE[lg], "start": (e.get("openDate") or "").replace(".000Z", "Z"), "live": True, "final": False,
+          "home": None, "away": None, "homeName": home, "awayName": away, "eventLinks": {"fanduel": f"https://sportsbook.fanduel.com/{SPORT[lg]}/-/{eid}"}, "main": {}, "props": []}
+    d = _event(eid); mks = _markets(d); tabs = []
+    try: tabs = [t.get("title") for t in (((d or {}).get("layout") or {}).get("tabs") or {}).values() if t.get("title")]
+    except Exception: pass
+    for t in [t for t in tabs if LIVE_TABS.search(t) and not re.search(r"player|prop|parlay", t, re.I)][:8]:
+        try: mks += _markets(_event(eid, _slug(t)))
+        except Exception: pass
+        time.sleep(0.1)
+    missed = live_lines(ev, list({m.get("marketId"): m for m in mks}.values()))
+    return ev, missed
+
+def refresh_live(cache_path, odds_path, games, now=None, budget_s=35):
+    """FanDuel's current game lines for the slate games in play -> data/odds.json. -> (status string, how many games got lines). Also drops in-play events of games that are over."""
+    if os.environ.get("FD_DIRECT", "1") == "0": return "off (FD_DIRECT=0)", 0
+    now = now or datetime.datetime.now(datetime.timezone.utc); t0 = time.time()
+    if now.tzinfo is None: now = now.replace(tzinfo=datetime.timezone.utc)
+    def age_h(iso):
+        try: return (now - datetime.datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds() / 3600
+        except Exception: return None
+    live = [g for g in games or [] if (g.get("key") or g.get("lg")) in PAGE and age_h(g.get("iso") or "") is not None and -0.03 <= age_h(g["iso"]) <= 6]
+    try: cached = json.load(open(cache_path)).get("events") or []
+    except Exception: cached = []
+    known = [{"eventId": e.get("fdId"), "name": f"{e.get('awayName')} @ {e.get('homeName')}", "openDate": e.get("start")} for e in cached if e.get("fdId")]
+    pages, errs, todo = {}, [], []
+    for g in live:
+        lg = g.get("key") or g.get("lg")
+        hit = next((e for e in known if _is_game(g, e)), None)        # the id from the pregame pull; the league page only when that is missing
+        if hit is None:
+            if lg not in pages:
+                try: pages[lg] = list((((_page(lg) or {}).get("attachments") or {}).get("events") or {}).values())
+                except Exception as ex: pages[lg] = []; errs.append(f"{lg}: {ex}")
+            hit = next((e for e in pages[lg] if _is_game(g, e)), None)
+        if hit: todo.append((lg, g, hit))
+    evs, missed = [], []
+    def one(x):
+        if time.time() - t0 > budget_s: return None, [], "time"
+        try: ev, ms = _live_event(*x); return ev, ms, None
+        except Exception as ex: return None, [], str(ex)
+    with cf.ThreadPoolExecutor(6) as ex:
+        for ev, ms, err in ex.map(one, todo):
+            if err: errs.append(err)
+            if ev and (ev["main"] or ev.get("per") or ev.get("tt")): evs.append(ev); missed += ms
+    try: o = json.load(open(odds_path))
+    except Exception: o = {"generatedAt": None, "source": "fanduel", "events": []}
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    for e in evs: e["asOf"] = stamp
+    def keep(e):
+        if any(e.get("id") == f["id"] or _same(e, f) for f in evs): return False
+        a = age_h(e.get("start") or "")
+        if e.get("src") == "fanduel-live": return bool(errs) and a is not None and a < 6 and (age_h(e.get("asOf") or "") or 9) < 0.34       # a failed pull keeps the last lines 20 minutes
+        return not (e.get("live") and a is not None and a > 8)                                                                               # an old feed event stuck on "live"
+    before = o.get("events") or []; o["events"] = [e for e in before if keep(e)] + evs
+    if not evs and len(o["events"]) == len(before): return ("no games in play" if not live else f"no in-play lines for {len(live)} games" + (f"; {errs[0]}" if errs else "")), 0
+    if evs: o["liveAt"] = stamp
+    o["fdLive"] = {"at": stamp, "games": len(evs), "periods": sum(len(e.get("per") or {}) for e in evs), "unread": sorted(set(missed))[:40], "errors": errs[:4]}
+    tmp = odds_path + ".tmp"; json.dump(o, open(tmp, "w"), separators=(",", ":")); os.replace(tmp, odds_path)
+    return f"ok: FanDuel in-play lines for {len(evs)} of {len(live)} started games, {o['fdLive']['periods']} half/quarter boards" + (f"; errors: {'; '.join(errs[:2])}" if errs else "") + f" ({time.time() - t0:.0f}s)", len(evs)

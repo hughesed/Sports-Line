@@ -265,3 +265,11 @@ One cross-game parlay per sport and size (**4**, **8**, **12-15** legs), built f
 * **Gold picks**: each gold pick and gold slip on a past day shows what $10 on it paid (a slip is one $10 parlay at the prices written down; a void leg drops out, as at FanDuel), with the day's and the last 7 days' total.
 * **Picks graded while the app was closed** (`engine/finals.py`, `data/finals.json`): the final score of every card of the last 8 days, plus the ESPN box score of cards with player props (read 40 a run). The page grades every pending tracked pick (gold picks and slips, safe slips, stacks, combos) from it, so a day's results no longer depend on the app being open at the final.
 * Backfill (once, from git history): `python tools/fdclose_backfill.py <repo with history> <since>`. Test: `tools/usd_report_test.py` (24 checks; `--no-browser` for the engine part).
+
+## Live game lines (2026-12-27)
+
+Basketball and football show one live card (Live tab, big screen, short version on the home board): projected total with its trend, spread, winner, team totals, halves, quarters, race to 15 / 20 (NBA quarters) and 10 / 15 / 20 (football games), winning margin. No player props on the live screens in any sport.
+
+- `src/gamemodel.js`: the model, fitted on 2024-2026 NBA and NFL play-by-play. `node tools/gamemodel_test.js games.json` compares what it says with what happened.
+- `src/gamelines.js` / `.css`: the card. `tools/gamelines_ui_test.py` tests it.
+- `engine/fdapi.py` `refresh_live`: FanDuel's in-play game, half, quarter and race lines, straight from FanDuel, every bot run. `data/odds.json` `fdLive` says how many games it read and lists period market names it did not understand. `tools/fd_live_test.py` tests it.

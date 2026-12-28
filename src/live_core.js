@@ -240,6 +240,7 @@ function finalOf(g){
 // useModel=false: the practice "market" baseline: book totals / season averages with a slow pace response. Prices come from the baseline.
 function teamProbs(g,st,useModel){
   const cr=g.crossroads, ln=g.lines, lg=g.key||g.lg;
+  if(GM[lg]){ const q=glProbs(g,st,useModel); if(q) return q; }       // basketball, football: the fitted game-line model (gamemodel.js)
   const f=st.f, r=Math.max(0,1-f); const m=st.home-st.away, tot=st.home+st.away;
   const muM=useModel?cr.projMargin:-ln.sprHome, muT=useModel?cr.projTotal:ln.total;
   let remM=r*muM; let remT=(muT*KAPPA_T+tot)/(KAPPA_T+f)*r - 0; // pace-adjusted remaining total

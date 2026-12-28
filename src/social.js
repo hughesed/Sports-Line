@@ -112,13 +112,17 @@ function slipHtml(){
   h=h.replace('>Place practice bet</button>','>'+(SOC.user?'Place practice bet':'Sign in to bet')+'</button>').replace('Stake $<input','Stake <input').replace('aria-label="Stake in dollars"','aria-label="Stake in practice coins"').replace(/\$10 pays \$/,'10 coins pay ');
   return h;
 }
+/* FanDuel in-play legs (fl:) the practice server can price: winner and game total. It would settle a live spread at the pregame number and has no team totals, so those stay out */
+const flServerTok=id=>{ const p=String(id).split(':'); return p[0]!=='fl'?id:(p[2]==='ml'||p[2]==='tot')?'l:'+p.slice(1).join(':'):null; };
 async function placeBetServer(){
   if(!SOC.user){ openModal('in'); return; }
   const err=placeCheck(); if(err){ S.slipMsg=err; renderSlip(); return; }
   if(SOC.sending) return; SOC.sending=true;
   const bad=S.slip.filter(l=>l.id.indexOf('o:')===0&&!hpServerTok(l));
-  if(bad.length){ S.slipMsg='The practice server only prices lines on its own slate: '+bad.map(l=>l.label).join(', ')+' use a different line or are not supported, so take them out or open the sportsbook instead.'; renderSlip(); return; }
-  const legs=S.slip.map(l=>l.live?{tok:l.id,price:l.price,label:l.label}:(l.id.indexOf('o:')===0?hpServerTok(l):l.id));
+  if(bad.length){ S.slipMsg='The practice server only prices lines on its own slate: '+bad.map(l=>l.label).join(', ')+' use a different line or are not supported, so take them out or open the sportsbook instead.'; renderSlip(); SOC.sending=false; return; }
+  const badL=S.slip.filter(l=>l.live&&!flServerTok(l.id));
+  if(badL.length){ SOC.sending=false; S.slipMsg='The practice server cannot settle live spreads or team totals yet: take out '+badL.map(l=>l.label).join(', ')+', or open the pick on FanDuel.'; renderSlip(); return; }
+  const legs=S.slip.map(l=>l.live?{tok:flServerTok(l.id),price:l.price,label:l.label}:(l.id.indexOf('o:')===0?hpServerTok(l):l.id));
   const sent={}; S.slip.forEach(l=>{ sent[l.id]=l.price; });
   const bb=S.betMode==='single'?null:activeBoost();
   S.slipMsg='Placing…'; renderSlip();

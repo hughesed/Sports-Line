@@ -44,9 +44,9 @@ def main():
               ids.forEach(id=>{ const g=L.lf.game(id), st=L.lf.state(id), e=L.lf.ev(id), rows=L.lf.rows(g,st), odKey=L.lf.odKey;
                 rows.forEach(r=>{ info.rows++;
                   // the price and line are FanDuel's own
-                  let src=null; if(r.kind==='tot') src=e.main.total[r.side]; else if(r.kind==='tt') src=e.tt[r.team][r.side];
+                  let src=null; if(r.kind==='tot') src=e.main.total[r.side]; else if(r.kind==='ml') src=e.main.ml[r.team]; else if(r.kind==='spr') src=e.main.spread[r.team]; else if(r.kind==='tt') src=e.tt[r.team][r.side];
                   else src=(e.props||[]).find(p=>p.side===r.side&&p.stat===r.stat&&p.books.fanduel&&+p.books.fanduel.line===r.line&&odKey(p.name)===odKey(r.pl.name));
-                  const fd=src&&src.books&&src.books.fanduel; if(!fd||+fd.odds!==r.price||+fd.line!==r.line||fd.link!==r.link) bad.push(r.label);
+                  const fd=src&&src.books&&src.books.fanduel; if(!fd||+fd.odds!==r.price||(r.kind!=='ml'&&+fd.line!==r.line)||fd.link!==r.link) bad.push(r.label);
                   if(r.kind==='prop'){ if(L.lf.key(id)==='nhl'&&r.side==='under') info.nhlUnder++;
                     if(r.side==='over'&&(L.lf.newTeam(r.pl)||L.rk.ret(r.pl)||L.rk.rep(r.pl))) info.overNo++;
                     const c=(st.cur[r.pid]||{})[r.stat]||0; if(c>=r.T) info.passed++; }

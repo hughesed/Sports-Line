@@ -74,12 +74,13 @@ function espnBuild(key,gid,sbEv){
     doc.p={}; Object.keys(p).forEach(k=>{ if(Object.keys(p[k]).length) doc.p[k]=p[k]; });
     const g0=G[gid]; Object.keys(full).forEach(aid=>{ const nk=full[aid]; if(doc.p[aid]&&!doc.p[nk]&&g0&&(g0.players||[]).some(q=>q.id===nk)) doc.p[nk]=doc.p[aid]; if(dnp.indexOf(aid)>=0&&dnp.indexOf(nk)<0) dnp.push(nk); });      // feed-built players carry a name id
     if(dnp.length) doc.dnp=dnp;
-    let plays=[];
+    let plays=[], every=s.plays||[];
     if(lg==='nfl'){
       const dr=s.drives||{}; let allp=[];
       (dr.previous||[]).concat(dr.current?[dr.current]:[]).forEach(d=>{ (d.plays||[]).forEach(pl=>{ pl._dr=d.id; pl._drteam=(d.team||{}).id; allp.push(pl); }); });
       const seen={}; allp.forEach(x=>seen[x.id]=x);
       allp=Object.keys(seen).map(k=>seen[k]).sort((a,b)=>sToi(a.sequenceNumber)-sToi(b.sequenceNumber));
+      every=allp;
       allp.slice(-50).forEach(pl=>{
         const st_=pl.start||{}, en=pl.end||{};
         const tid=(st_.team||{}).id||pl._drteam;
@@ -121,6 +122,7 @@ function espnBuild(key,gid,sbEv){
       });
     }
     doc.plays=plays;
+    if(lg==='nfl'||lg==='wnba') { try{ doc.tl=glTimeline(key,every); }catch(e){ doc.tl=[]; } }        // every score change of the game: [second, home, away] (gamelines.js: trend, halves, quarters, races)
     doc.ts=sTeamStats(lg,s,home,away);
     doc.nm={};
     if(lg==='mlb'){ Object.keys(nm).forEach(k=>{ if(plays.some(pp=>pp.bt===k||pp.pi===k)) doc.nm[k]=nm[k]; }); }

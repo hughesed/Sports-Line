@@ -1141,6 +1141,31 @@ body.vchat .foot{display:none}
 /* the game the Live tab was opened at */
 .lvfocus{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px;transition:outline-color .6s}
 
+/* live game lines (gamelines.js) */
+.sec:empty{display:none}
+.glhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface2)}
+.glh1,.glh2{display:flex;flex-direction:column;gap:1px;min-width:0}.glh2{align-items:flex-end;text-align:right}
+.glh1>b{font-size:32px;line-height:1.1;font-weight:800}
+.gltr{font-weight:800;font-size:14px;white-space:nowrap}.glhero.up .gltr{color:var(--over)}.glhero.down .gltr{color:var(--under)}
+.glh3{grid-column:1/-1}
+.glsp{width:132px;height:40px;display:block}.glsp path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}.glsp circle{fill:var(--accent)}.glsp .ln{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.glsg{display:flex;gap:6px;overflow-x:auto;margin:2px -2px;padding:2px;scrollbar-width:none}.glsg::-webkit-scrollbar{display:none}
+.glsg button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:13px}
+.glsg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.glsg i{font-style:normal;font-size:11px;font-weight:600;opacity:.75}
+.glr{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.glrh{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.glst{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.glst button{border:0;background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;min-width:42px;min-height:40px}
+.glst .v{background:var(--surface);padding:0 8px;min-width:64px;white-space:nowrap}
+.glcs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.glc{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;min-height:48px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;text-decoration:none}
+.glc b{font-size:18px;grid-row:1/3;grid-column:2}.glc .l{font-weight:600;font-size:13px}.glc .p{font-size:12px;color:var(--muted);min-height:1em}
+.glc.lead{border-color:var(--over);background:var(--over-soft)}.glc.on{outline:2px solid var(--accent)}
+.glle{display:flex;flex-direction:column;gap:6px;border:1px solid var(--accent);border-radius:12px;padding:10px 12px}
+.glle button{display:flex;justify-content:space-between;gap:10px;min-height:40px;align-items:center;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;padding:4px 0}.glle .mono{font-size:12px;text-align:right}
+.glt{width:100%;border-collapse:collapse;font-size:13px}.glt th,.glt td{padding:6px 4px;text-align:center;border-top:1px solid var(--line)}.glt tr>th:first-child{text-align:left}
+
 /* ===== Parlay stacks (home screen, under Best same-game parlays) ===== */
 .plchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 8px;margin:0 -2px}
 .plchips::-webkit-scrollbar{display:none}
@@ -1472,7 +1497,7 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="1c23e4dc82">
+<body data-build="e47d24754d">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -1944,6 +1969,67 @@ function ctxNotesFor(g,st,sides,withPace){
   return n.slice(0,3);
 }
 
+/* ================= live game-line model: basketball and football =================
+   Fitted on play-by-play of the last three NBA and NFL seasons (2024-2026: 3,943 NBA and 808 NFL games), checked on the 2026 season it was not fitted on
+   (tools/gamemodel_test.js keeps that check). What it learned, and why it replaced the old one:
+   - a hot or cold scoring start mostly fades. In the NBA only a sliver of it carries over, in the NFL none that could be measured. The old model carried about
+     half of it, so its "70%" live overs and unders came in about half the time.
+   - scoring is not spread evenly: NFL 2nd and 4th quarters score far more than the 1st and 3rd.
+   - the margin so far stands and the rest of the game goes the way the closing spread said. FanDuel's closing spread is at least as good as our own
+     projection in every league, so the spread is 85% FanDuel's close, 15% ours.
+   College and WNBA use the same shapes scaled to their own totals (not separately checked).
+   All times are seconds of regulation. st = {el, h, a, qh, qa} (elapsed, score, score when the current period began is looked up from the timeline). */
+const GM_S={nba:[0,.0582,.1233,.187,.2513,.309,.3709,.4343,.5023,.5626,.6278,.6909,.7565,.8137,.8737,.9336,1],
+  nfl:[0,.0244,.0842,.1403,.2025,.2546,.3153,.3723,.5034,.5297,.5897,.6477,.719,.7828,.8435,.9034,1],
+  cbb:[0,.0535,.1105,.1685,.2275,.2875,.3485,.4105,.4735,.5335,.5955,.6585,.7225,.7885,.8555,.9245,1]};
+const GM={nba:{T:2880,S:'nba',k:5.96,vT:[286.4,53.3],vM:[304.8,-119.3],ev:'bb',ot:300},
+  nfl:{T:3600,S:'nfl',k:200,vT:[188.8,-24.9],vM:[240,-97.3],ev:'fb',ot:600},
+  wnba:{T:2400,S:'nba',k:5.96,vT:[233,43],vM:[192,-75],ev:'bb',ot:300},
+  cbb:{T:2400,S:'cbb',k:5.96,vT:[247,46],vM:[264,-103],ev:'bb',ot:300,halves:true},
+  cfb:{T:3600,S:'nfl',k:200,vT:[282,-37],vM:[380,-154],ev:'fb',ot:600}};
+/* share of a game's points scored by moment x (0-1) */
+function gmShare(P,x){ const S=GM_S[P.S], y=Math.max(0,Math.min(1,x))*16, i=Math.min(15,Math.floor(y)); return S[i]+(S[i+1]-S[i])*(y-i); }
+const GM_SEG={game:[0,1],h1:[0,.5],h2:[.5,1],q1:[0,.25],q2:[.25,.5],q3:[.5,.75],q4:[.75,1]};
+/* what is still to come between now and the end of a segment. pre = {tot, mar} (closing total, home margin); returns means and sds of the points and margin to come */
+function gmRest(P,pre,x,tot,seg){
+  const s=GM_SEG[seg], a=Math.max(x,s[0]), b=s[1]; if(a>=b) return {t:0,m:0,sT:0,sM:0,d:0};
+  const now=gmShare(P,x), dS=gmShare(P,b)-gmShare(P,a), d=b-a;
+  const t=dS*(pre.tot+(now/(now+P.k))*(tot/Math.max(now,1e-6)-pre.tot)), m=dS*pre.mar;
+  return {t:Math.max(0,t),m:m,sT:Math.sqrt(Math.max(.01,P.vT[0]*d+P.vT[1]*d*d)),sM:Math.sqrt(Math.max(.01,P.vM[0]*d+P.vM[1]*d*d)),d:d};
+}
+/* the whole answer for one segment. sc = points already scored inside the segment {h,a}; tot = the game's points so far */
+function gmSeg(P,pre,x,tot,sc,seg){
+  const R=gmRest(P,pre,x,tot,seg), T=sc.h+sc.a+R.t, M=sc.h-sc.a+R.m, done=R.d<=0;
+  const over=L=>done?(T>L?1:T<L?0:.5):1-phi((L-T)/R.sT);
+  const cover=L=>done?(M+L>0?1:M+L<0?0:.5):phi((M+L)/R.sM);                       // home side with home line L
+  const sTeam=Math.sqrt(R.sT*R.sT+R.sM*R.sM)/2;
+  const team=(side,L)=>{ const mu=(T+(side==='home'?M:-M))/2; return done?(mu>L?1:mu<L?0:.5):1-phi((L-mu)/sTeam); };
+  const band=(lo,hi)=>done?(M>=lo&&M<=hi?1:0):phi((hi+.5-M)/R.sM)-phi((lo-.5-M)/R.sM);
+  return {T:T,M:M,h:(T+M)/2,a:(T-M)/2,win:cover(0),over:over,cover:cover,team:team,band:band,done:done,left:R.d,started:x>GM_SEG[seg][0],rest:R};
+}
+/* race to X points inside a segment: every scoring play goes to a team by its share of the points to come; stops when a team reaches X or time runs out.
+   -> {home, away, none}. h, a = points each already has in the segment (both below X) */
+const GM_EV={bb:[[1,.29],[2,.48],[3,.23]],fb:[[7,.52],[3,.35],[6,.07],[8,.04],[2,.02]]};
+function gmRace(P,R,h,a,X){
+  if(h>=X||a>=X) return h>=X&&a>=X?null:{home:h>=X?1:0,away:a>=X?1:0,none:0};
+  if(R.d<=0) return {home:0,away:0,none:1};
+  const ev=GM_EV[P.ev], mean=ev.reduce((s,e)=>s+e[0]*e[1],0);
+  const ph=Math.max(.05,Math.min(.95,.5+(R.m/Math.max(R.t,.1))/2)), mu=R.t/mean, sd=Math.sqrt(Math.max(.3,mu*(P.ev==='bb'?.55:.6)));
+  const alive=n=>1-phi((n-.5-mu)/sd);                                                  // chance at least n more scoring plays happen
+  let D={}; D[h+','+a]=1; let H=0,A=0;
+  for(let n=1;n<=2*X+2;n++){
+    const w=alive(n); if(w<1e-5) break; const N={}; let any=false;
+    for(const k in D){ const p=D[k], c=k.split(','), x=+c[0], y=+c[1];
+      ev.forEach(e=>{ const q=p*e[1];
+        if(x+e[0]>=X) H+=q*ph*w; else { const kk=(x+e[0])+','+y; N[kk]=(N[kk]||0)+q*ph; any=true; }
+        if(y+e[0]>=X) A+=q*(1-ph)*w; else { const kk=x+','+(y+e[0]); N[kk]=(N[kk]||0)+q*(1-ph); any=true; } }); }
+    D=N; if(!any) break; }
+  const z=H+A; if(z<=0) return {home:0,away:0,none:1};
+  /* teams trade possessions, so a lead holds better than coin flips say: stretched to what happened (basketball 15 / 20 in a quarter, football 10 / 15 / 20 in a game) */
+  const c=P.ev==='bb'?1.28:X<=10?1.65:X<=15?1.4:1.1, o=Math.pow(Math.max(1e-6,H)/Math.max(1e-6,A),c), sh=o/(1+o);
+  return {home:z*sh,away:z*(1-sh),none:Math.max(0,1-z)};
+}
+
 /* ================= practice state + persistence ================= */
 const KEY='linescout.practice.v1';
 const MAX_LOAD=10000, MIN_LOAD=0.01;
@@ -2192,6 +2278,7 @@ function finalOf(g){
 // useModel=false: the practice "market" baseline: book totals / season averages with a slow pace response. Prices come from the baseline.
 function teamProbs(g,st,useModel){
   const cr=g.crossroads, ln=g.lines, lg=g.key||g.lg;
+  if(GM[lg]){ const q=glProbs(g,st,useModel); if(q) return q; }       // basketball, football: the fitted game-line model (gamemodel.js)
   const f=st.f, r=Math.max(0,1-f); const m=st.home-st.away, tot=st.home+st.away;
   const muM=useModel?cr.projMargin:-ln.sprHome, muT=useModel?cr.projTotal:ln.total;
   let remM=r*muM; let remT=(muT*KAPPA_T+tot)/(KAPPA_T+f)*r - 0; // pace-adjusted remaining total
@@ -2413,6 +2500,7 @@ function finishGame(gid){
 }
 
 /* ================= candidates: best live bets ================= */
+const LIVE_PROPS=false;      // Eddie, 2026-12-27: live bets are game lines only, no player props in any sport
 function candidates(g,st){
   const out=[]; const M=teamProbs(g,st,true), B=teamProbs(g,st,false);
   const add=(tok,why,sides,pace)=>{ const l=legFor(tok); if(!l||l.closed) return; const dec=decOf(l.price); const ev=l.p*dec-1; const cn=ctxNotesFor(g,st,sides||['home','away'],pace); if(cn.length) why+=' Game flow: '+cn.join(' '); out.push({tok,leg:l,ev,why}); };
@@ -2422,7 +2510,7 @@ function candidates(g,st){
   });
   const lineT=Math.floor(M.projTotal)+0.5;
   ['over','under'].forEach(d=>{ add('l:'+g.id+':tot:'+d+':'+g.lines.total,'Model total '+n1(M.projTotal)+' vs baseline '+n1(B.projTotal)+' (line '+g.lines.total+'), '+Math.round((1-st.f)*100)+'% of the game left.',['home','away'],true); if(lineT!==g.lines.total) add('l:'+g.id+':tot:'+d+':'+lineT,'Live line '+lineT+': model total '+n1(M.projTotal)+', baseline '+n1(B.projTotal)+'.',['home','away'],true); });
-  g.players.forEach(pl=>{
+  if(LIVE_PROPS) g.players.forEach(pl=>{
     if(st.act[pl.id]==='dnp'||st.gone[pl.id]) return;
     pl.stats.forEach(s=>{
       const c=(st.cur[pl.id]||{})[s.key]||0; const mu=propMu(g,st,pl,s,true), mb=propMu(g,st,pl,s,false);
@@ -2459,6 +2547,7 @@ function availHtml(g,st){
 }
 function lowBtn(){ return '<button class="linkbtn" data-act="lv-all" aria-pressed="'+!!S.lvAll+'">'+(S.lvAll?'Show only 60%+ bets':'Show lower-chance bets too')+'</button>'; }
 function bestHtml(g){
+  if(GM[g.key||g.lg]) return '';                 // basketball, football: the live game lines card (gamelines.js) replaces this list
   const st=stateOf(g); const rows=candidates(g,st);
   const head='<h3>Best live bets <span class="hint">'+(S.lvAll?'all chances':'60%+ chance')+' · pace, penalties, offense, injuries</span></h3>'+lowBtn();
   if(st.final) return head+'<div class="small muted">The game is final.</div>';
@@ -2467,6 +2556,7 @@ function bestHtml(g){
     '<div class="small muted">Prices here are a practice baseline (season averages and book totals, 4.5% hold). "EV" is how much the model\'s chance beats that price.</div>';
 }
 function marketsHtml(g){
+  if(GM[g.key||g.lg]) return '';
   const st=stateOf(g); const open=!!S.lvOpen[g.id]; const a=g.teams.away,h=g.teams.home;
   const M=teamProbs(g,st,true); const liveLine=Math.floor(M.projTotal)+0.5;
   HID.n=0;
@@ -2476,8 +2566,8 @@ function marketsHtml(g){
     liveBtn('l:'+g.id+':tot:over:'+g.lines.total,'Over '+g.lines.total)+liveBtn('l:'+g.id+':tot:under:'+g.lines.total,'Under '+g.lines.total)+
     (liveLine!==g.lines.total?liveBtn('l:'+g.id+':tot:over:'+liveLine,'Over '+liveLine+' (live line)')+liveBtn('l:'+g.id+':tot:under:'+liveLine,'Under '+liveLine+' (live line)'):'')+
     '</div>'+(HID.n&&!S.lvAll?'<div class="small muted">'+HID.n+' lower-chance market'+(HID.n===1?' is':'s are')+' hidden. <button class="linkbtn" data-act="lv-all">Show them</button></div>':'')+
-    '<button class="linkbtn" data-act="lv-open" data-gid="'+g.id+'">'+(open?'Hide player props':'Show player props ('+g.players.length+' players)')+'</button>';
-  if(open) s+=g.players.map(pl=>playerLive(g,pl,st)).join('');
+    (LIVE_PROPS?'<button class="linkbtn" data-act="lv-open" data-gid="'+g.id+'">'+(open?'Hide player props':'Show player props ('+g.players.length+' players)')+'</button>':'');
+  if(open&&LIVE_PROPS) s+=g.players.map(pl=>playerLive(g,pl,st)).join('');
   return s;
 }
 function playerLive(g,pl,st){
@@ -3232,7 +3322,7 @@ function fsHeadHtml(g){
     '<div class="fst r"><b class="mono">'+st.home+'</b><span class="ab">'+esc(h.abbr)+(poss===h.abbr?' <i class="posb">●</i>':'')+'</span></div></div>';
 }
 function fsBetsHtml(g){
-  return (typeof lfHtml==='function'?'<div class="ousec" id="fs-ou">'+lfHtml(g)+'</div>':'')+'<h3>Live bets <span class="hint">tap to add to your slip</span></h3>'+bestHtml(g)+'<div class="fsmk">'+marketsHtml(g)+'</div>';
+  return (typeof lfHtml==='function'?'<div class="ousec" id="fs-ou">'+lfHtml(g)+'</div>':'')+(GM[g.key||g.lg]?'':'<h3>Live bets <span class="hint">tap to add to your slip</span></h3>'+bestHtml(g)+'<div class="fsmk">'+marketsHtml(g)+'</div>');
 }
 function sndBtnHtml(){ return '<button class="fsb" data-act="snd" aria-pressed="'+SND.on+'">'+(SND.on?'Sound on':'Sound off')+'</button>'; }
 function fsVoiceFill(){
@@ -4478,12 +4568,13 @@ function espnBuild(key,gid,sbEv){
     doc.p={}; Object.keys(p).forEach(k=>{ if(Object.keys(p[k]).length) doc.p[k]=p[k]; });
     const g0=G[gid]; Object.keys(full).forEach(aid=>{ const nk=full[aid]; if(doc.p[aid]&&!doc.p[nk]&&g0&&(g0.players||[]).some(q=>q.id===nk)) doc.p[nk]=doc.p[aid]; if(dnp.indexOf(aid)>=0&&dnp.indexOf(nk)<0) dnp.push(nk); });      // feed-built players carry a name id
     if(dnp.length) doc.dnp=dnp;
-    let plays=[];
+    let plays=[], every=s.plays||[];
     if(lg==='nfl'){
       const dr=s.drives||{}; let allp=[];
       (dr.previous||[]).concat(dr.current?[dr.current]:[]).forEach(d=>{ (d.plays||[]).forEach(pl=>{ pl._dr=d.id; pl._drteam=(d.team||{}).id; allp.push(pl); }); });
       const seen={}; allp.forEach(x=>seen[x.id]=x);
       allp=Object.keys(seen).map(k=>seen[k]).sort((a,b)=>sToi(a.sequenceNumber)-sToi(b.sequenceNumber));
+      every=allp;
       allp.slice(-50).forEach(pl=>{
         const st_=pl.start||{}, en=pl.end||{};
         const tid=(st_.team||{}).id||pl._drteam;
@@ -4525,6 +4616,7 @@ function espnBuild(key,gid,sbEv){
       });
     }
     doc.plays=plays;
+    if(lg==='nfl'||lg==='wnba') { try{ doc.tl=glTimeline(key,every); }catch(e){ doc.tl=[]; } }        // every score change of the game: [second, home, away] (gamelines.js: trend, halves, quarters, races)
     doc.ts=sTeamStats(lg,s,home,away);
     doc.nm={};
     if(lg==='mlb'){ Object.keys(nm).forEach(k=>{ if(plays.some(pp=>pp.bt===k||pp.pi===k)) doc.nm[k]=nm[k]; }); }
@@ -4748,13 +4840,17 @@ function slipHtml(){
   h=h.replace('>Place practice bet</button>','>'+(SOC.user?'Place practice bet':'Sign in to bet')+'</button>').replace('Stake $<input','Stake <input').replace('aria-label="Stake in dollars"','aria-label="Stake in practice coins"').replace(/\$10 pays \$/,'10 coins pay ');
   return h;
 }
+/* FanDuel in-play legs (fl:) the practice server can price: winner and game total. It would settle a live spread at the pregame number and has no team totals, so those stay out */
+const flServerTok=id=>{ const p=String(id).split(':'); return p[0]!=='fl'?id:(p[2]==='ml'||p[2]==='tot')?'l:'+p.slice(1).join(':'):null; };
 async function placeBetServer(){
   if(!SOC.user){ openModal('in'); return; }
   const err=placeCheck(); if(err){ S.slipMsg=err; renderSlip(); return; }
   if(SOC.sending) return; SOC.sending=true;
   const bad=S.slip.filter(l=>l.id.indexOf('o:')===0&&!hpServerTok(l));
-  if(bad.length){ S.slipMsg='The practice server only prices lines on its own slate: '+bad.map(l=>l.label).join(', ')+' use a different line or are not supported, so take them out or open the sportsbook instead.'; renderSlip(); return; }
-  const legs=S.slip.map(l=>l.live?{tok:l.id,price:l.price,label:l.label}:(l.id.indexOf('o:')===0?hpServerTok(l):l.id));
+  if(bad.length){ S.slipMsg='The practice server only prices lines on its own slate: '+bad.map(l=>l.label).join(', ')+' use a different line or are not supported, so take them out or open the sportsbook instead.'; renderSlip(); SOC.sending=false; return; }
+  const badL=S.slip.filter(l=>l.live&&!flServerTok(l.id));
+  if(badL.length){ SOC.sending=false; S.slipMsg='The practice server cannot settle live spreads or team totals yet: take out '+badL.map(l=>l.label).join(', ')+', or open the pick on FanDuel.'; renderSlip(); return; }
+  const legs=S.slip.map(l=>l.live?{tok:flServerTok(l.id),price:l.price,label:l.label}:(l.id.indexOf('o:')===0?hpServerTok(l):l.id));
   const sent={}; S.slip.forEach(l=>{ sent[l.id]=l.price; });
   const bb=S.betMode==='single'?null:activeBoost();
   S.slipMsg='Placing…'; renderSlip();
@@ -9124,16 +9220,20 @@ function lfRows(g,st){
   [['over',o,u],['under',u,o]].forEach(([d,b,x])=>{ if(!b||b.line==null) return; const ln=+b.line, po=M.over(ln), p=d==='over'?po:1-po;
     out.push({tok:'fl:'+g.id+':tot:'+d+':'+ln,kind:'tot',side:d,label:(d==='over'?'Over ':'Under ')+ln+' total points'.replace('points',key==='nhl'||key==='soccer'?'goals':key==='mlb'?'runs':'points'),line:ln,price:+b.odds,link:b.link,p:p,fair:lfFair(b.odds,x&&x.odds),
       why:A.abbr+' '+st.away+', '+H.abbr+' '+st.home+(clk?' ('+clk+')':'')+' · on pace for '+n1(M.projTotal)+' vs '+ln}); });
+  /* moneyline and spread at FanDuel's in-play numbers */
+  if(e.main&&key!=='soccer') ['away','home'].forEach(side=>{ const t=g.teams[side], ml=e.main.ml||{}, sp=e.main.spread||{}, oth=side==='home'?'away':'home', b=lfFd(ml[side]), s2=lfFd(sp[side]);
+    if(b) out.push({tok:'fl:'+g.id+':ml:'+side,kind:'ml',side:side,team:side,label:t.abbr+' to win',price:+b.odds,link:b.link,p:side==='home'?M.win:1-M.win,fair:lfFair(b.odds,(lfFd(ml[oth])||{}).odds),why:''});
+    if(s2&&s2.line!=null){ const ln=+s2.line; out.push({tok:'fl:'+g.id+':spr:'+side+':'+ln,kind:'spr',side:side,team:side,label:t.abbr+' '+sg(ln),line:ln,price:+s2.odds,link:s2.link,p:side==='home'?M.cover(ln):1-M.cover(-ln),fair:lfFair(s2.odds,(lfFd(sp[oth])||{}).odds),why:''}); } });
   /* team totals */
   const TP=lfTeamProj(g,st,M), sdT=Math.max(0.3,(TEAM_SD[key]||10)*Math.sqrt(r));
   ['home','away'].forEach(side=>{ const tt=e.tt&&e.tt[side]; if(!tt) return; const t=g.teams[side], cur=side==='home'?st.home:st.away, pj=TP[side];
     const ov=lfFd(tt.over), un=lfFd(tt.under);
     [['over',ov,un],['under',un,ov]].forEach(([d,b,x])=>{ if(!b||b.line==null) return; const ln=+b.line; if(cur>ln) return;          // already over: settled at FanDuel
-      const po=r<=0?(cur>ln?1:0):1-phi((ln-pj)/sdT), p=d==='over'?po:1-po;
+      const po=GM[key]?glBuild(g).R.game.team(side,ln):r<=0?(cur>ln?1:0):1-phi((ln-pj)/sdT), p=d==='over'?po:1-po;
       out.push({tok:'fl:'+g.id+':tt:'+side+':'+d+':'+ln,kind:'tt',side:d,team:side,label:t.abbr+' '+(d==='over'?'over ':'under ')+ln,line:ln,price:+b.odds,link:b.link,p:p,fair:lfFair(b.odds,x&&x.odds),
         why:t.abbr+' has '+cur+(clk?' ('+clk+')':'')+' · on pace for '+n1(pj)}); }); });
   /* player props */
-  if((g.players||[]).length){
+  if(LIVE_PROPS&&(g.players||[]).length){
     const byName={}; g.players.forEach(pl=>{ byName[odKey(pl.name)]=pl; });
     const opp={}; (e.props||[]).forEach(p=>{ const b=lfFd(p); if(b&&p.type==='ou') opp[odKey(p.name)+'|'+p.stat+'|'+p.side+'|'+b.line]=b; });
     (e.props||[]).forEach(p=>{
@@ -9162,6 +9262,8 @@ function lfLeg(tok){
     const prev=(S.slip||[]).find(l=>l.id===tok); return Object.assign({},prev||{label:'FanDuel live line (no longer listed)',price:-110,p:0.5,group:'FL:'+tok,spec:null},base,{closed:true}); }
   let spec, group;
   if(row.kind==='tot'){ spec={k:'tot',dir:row.side,line:row.line}; group='FL:'+g.id+':tot'; }
+  else if(row.kind==='ml'){ spec={k:'ml',side:row.team}; group='FL:'+g.id+':ml'; }
+  else if(row.kind==='spr'){ spec={k:'spr',side:row.team,line:row.line}; group='FL:'+g.id+':spr'; }
   else if(row.kind==='tt'){ spec={k:'tt',side:row.team,dir:row.side,line:row.line}; group='FL:'+g.id+':tt:'+row.team; }
   else { spec={k:'prop',pid:row.pid,stat:row.stat,T:row.T,dir:row.side==='over'?'ge':'lt'}; group='FL:'+g.id+':'+row.pid+':'+row.stat; }
   return Object.assign(base,{label:row.label+' (live)',price:row.price,p:clamp(row.p,0.01,0.99),pb:row.fair,group:group,pid:row.pid,spec:spec,links:{fanduel:row.link},
@@ -9178,6 +9280,7 @@ function lfRowHtml(x,dir){
 }
 /* the section. compact=true: the home board's live card (2 a side, no team totals) */
 function lfHtml(g,compact){
+  if(GM[keyOf(g)]) return glHtml(g,compact);              // basketball, football: total trend, spread, halves, quarters, races (gamelines.js)
   const st=stateOf(g), f=FEED[g.id];
   const head='<h3>Live overs &amp; unders <span class="hint">'+(typeof fdMark==='function'?fdMark():'FanDuel')+' in-play · tap to add</span></h3>';
   if(!f||f.st.s==='pre'||!st.started) return compact?'':head+'<div class="small muted">FanDuel\'s in-play overs and unders show here once the game starts, with the chance each one hits from how the game is going.</div>';
@@ -9193,7 +9296,7 @@ function lfHtml(g,compact){
   const lo=Math.round(LF.minP*100), stale=age!=null&&age>LF.staleAge;
   const meta='<div class="small lfmeta'+(stale?' llstale':'')+'">FanDuel in-play lines pulled '+esc(llAgeText(age))+(stale?' · they may have moved since; FanDuel shows its current price when you open the pick':' · chances update with every play')+'.</div>';
   const more=compact?'':((ov.length>=LF.n||un.length>=LF.n||big)?'<button class="linkbtn oumore" data-act="lf-more" data-gid="'+esc(g.id)+'">'+(big?'Show fewer':'More live overs &amp; unders ›')+'</button>':'');
-  return head+'<div class="ougrid">'+col('ov',ov,'No FanDuel over is at '+lo+'%+ right now.')+col('un',un,key==='nhl'?'Your book has no hockey player unders.':'No FanDuel under is at '+lo+'%+ right now.')+'</div>'+more+tl+meta;
+  return head+'<div class="ougrid">'+col('ov',ov,'No FanDuel over is at '+lo+'%+ right now.')+col('un',un,'No FanDuel under is at '+lo+'%+ right now.')+'</div>'+more+tl+meta;
 }
 /* slip legs, grading (tt is graded by soccer.js for every sport) */
 (function(){
@@ -9223,6 +9326,147 @@ try{ LFP.at=(window.__LSDATA&&window.__LSDATA.meta&&window.__LSDATA.meta.generat
 setInterval(lfPoll,60e3);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(lfPoll,1500); });
 try{ if(window.__LS) window.__LS.lf={cfg:LF,ev:function(gid){ return G[gid]?lfEvent(G[gid]):null; },anyEv:function(gid){ try{ return bkEvent(G[gid]); }catch(e){ return null; } },game:function(gid){ return G[gid]; },key:function(gid){ return keyOf(G[gid]); },odKey:odKey,newTeam:function(pl){ return typeof botUnder==='function'&&!!botUnder(pl); },rows:lfRows,leg:lfLeg,html:lfHtml,poll:lfPoll,feedIn:function(gid,doc){ feedIn(gid,doc); },state:function(gid){ return stateOf(G[gid]); }}; }catch(e){}
+
+/* ================= live game lines: basketball and football =================
+   Eddie, 2026-12-27: "show if the projected total is trending down or up", a sharper spread, halves and quarters (total, spread, moneyline), race to 15 / 20 each quarter,
+   no player props. One card on the Live tab, the big screen and (short) on the home board, in place of the old live over / under list.
+   - Numbers: src/gamemodel.js on ESPN's score timeline (doc.tl, every score change), so they move with every basket.
+   - Lines: FanDuel's in-play line where the bot's last pull has one (engine/fdapi.py refresh_live: main, tt, per, race). Where it has none the card starts at the
+     model's own number, says so, and shows no price. Any line can be set to what your book shows (minus / plus, or tap the number); the chances follow.
+   - Full-game FanDuel lines go on the practice slip like before (fl: tokens). Half, quarter and race lines open FanDuel: the practice bank cannot settle them yet.
+   - "Leans" need a FanDuel line pulled in the last 3 minutes; against an older one a gap is usually just the line having moved. */
+const GLX={seg:{},line:{},lean:0.55,freshMin:3,maxAge:20};
+const GL_NAME={game:'Game',h1:'1st half',h2:'2nd half',q1:'Q1',q2:'Q2',q3:'Q3',q4:'Q4'};
+const GL_WIN={nba:360,wnba:300,cbb:300,nfl:600,cfb:600};            // the trend looks back this many seconds of game time
+const GL_BAND={bb:[[1,5],[6,10],[11,200]],fb:[[1,6],[7,12],[13,200]]};
+/* ESPN's plays -> every score change: [second, home, away] */
+function glTimeline(key,plays){
+  const P=GM[key]; if(!P) return []; const n=P.halves?2:4, len=P.T/n, out=[], rows=[];
+  (plays||[]).forEach((p,i)=>{ const q=(p.period||{}).number; if(!q||p.homeScore==null||p.awayScore==null) return; const c=parseClock((p.clock||{}).displayValue), left=c[0]*60+c[1];
+    rows.push([q<=n?(q-1)*len+Math.max(0,len-left):P.T+(q-n-1)*P.ot+Math.max(0,P.ot-left),sToi(p.homeScore),sToi(p.awayScore),i]); });
+  rows.sort((a,b)=>a[0]-b[0]||a[3]-b[3]); let h=0,a=0;
+  rows.forEach(r=>{ const H=Math.max(h,r[1]), A=Math.max(a,r[2]); if(H!==h||A!==a){ h=H; a=A; out.push([Math.round(r[0]),h,a]); } });
+  return out;
+}
+function glPre(g,useModel){
+  const cr=g.crossroads||{}, L=g.lines||{}, mix=(book,own)=>book==null||!isFinite(book)?own:(!useModel||own==null||!isFinite(own))?book:0.85*book+0.15*own;
+  const mar=mix(L.sprHome==null?null:-L.sprHome,cr.projMargin), tot=mix(L.total,cr.projTotal); return tot>0&&isFinite(mar)?{mar:mar,tot:tot}:null; }
+/* the live model behind every full-game number on the page (teamProbs) */
+function glProbs(g,st,useModel){
+  const P=GM[g.key||g.lg], pre=glPre(g,useModel); if(!pre) return null; const n=glNow(g,st);
+  const r=gmSeg(P,pre,n.x,st.home+st.away,{h:st.home,a:st.away},'game'); if(n.ot&&!st.final) glOt(P,pre,n,r,st);
+  if(st.final){ const m=st.home-st.away, t=st.home+st.away; return {win:m>0?1:m<0?0:.5,cover:l=>m+l>0?1:m+l<0?0:.5,over:l=>t>l?1:0,projMargin:m,projTotal:t,ctx:CTX_NEUTRAL,projHome:st.home,projAway:st.away}; }
+  return {win:r.win,cover:r.cover,over:r.over,projMargin:r.M,projTotal:r.T,ctx:useModel?ctxOf(g,st):CTX_NEUTRAL,projHome:r.h,projAway:r.a};
+}
+/* overtime: what is left of the extra period at the game's normal scoring rate */
+function glOt(P,pre,n,r,st){ const d=Math.max(0.0005,n.otLeft/P.T), t=pre.tot*d, m=pre.mar*d, sT=Math.sqrt(P.vT[0]*d), sM=Math.sqrt(P.vM[0]*d);
+  r.T=st.home+st.away+t; r.M=st.home-st.away+m; r.h=(r.T+r.M)/2; r.a=(r.T-r.M)/2; r.done=false; r.left=d; r.rest={t:t,m:m,sT:sT,sM:sM,d:d};
+  r.over=L=>1-phi((L-r.T)/sT); r.cover=L=>phi((r.M+L)/sM); r.win=r.cover(0); const s2=Math.sqrt(sT*sT+sM*sM)/2; r.team=(side,L)=>1-phi((L-(side==='home'?r.h:r.a))/s2); r.band=(lo,hi)=>phi((hi+.5-r.M)/sM)-phi((lo-.5-r.M)/sM); }
+function glNow(g,st){
+  const P=GM[g.key||g.lg], f=FEED[g.id], n=P.halves?2:4, sim=st.mode==='sim'||!f||!f.st;
+  if(sim) return {x:st.f,el:st.f*P.T,ot:false,otLeft:0};
+  const per=f.st.per||1, c=parseClock(f.st.clk), left=c[0]*60+c[1];
+  if(per>n) return {x:1,el:P.T,ot:true,otLeft:Math.min(P.ot,left)};
+  const len=P.T/n, el=(per-1)*len+Math.max(0,len-left); return {x:el/P.T,el:el,ot:false,otLeft:0};
+}
+const glAt=(tl,s)=>{ let r=[0,0]; for(let i=0;i<tl.length;i++){ if(tl[i][0]<=s) r=[tl[i][1],tl[i][2]]; else break; } return r; };
+/* everything the card needs for one game */
+function glBuild(g){
+  const st=stateOf(g), P=GM[g.key||g.lg], pre=glPre(g,true), f=FEED[g.id]; if(!pre||!f) return null;
+  const n=glNow(g,st), tl=(f.tl||[]).filter(r=>r[1]<=st.home&&r[2]<=st.away).slice(), known=!!(f.tl&&f.tl.length)||st.home+st.away===0;
+  const last=tl.length?tl[tl.length-1]:[0,0,0]; if(last[1]!==st.home||last[2]!==st.away) tl.push([n.ot?P.T+1:Math.round(n.el),st.home,st.away]);
+  const segs=['game'].concat(P.halves?['h1','h2']:['h1','h2','q1','q2','q3','q4']).filter(s=>s==='game'||(known&&!n.ot&&n.x<GM_SEG[s][1]));
+  const out={g:g,st:st,P:P,pre:pre,now:n,tl:tl,known:known,segs:segs,R:{}};
+  segs.forEach(s=>{ const b=glAt(tl,GM_SEG[s][0]*P.T-(s==='game'?0:.001)), open=n.x>=GM_SEG[s][0], sc=open?{h:st.home-(s==='game'?0:b[0]),a:st.away-(s==='game'?0:b[1])}:{h:0,a:0};
+    const r=gmSeg(P,pre,n.x,st.home+st.away,sc,s); if(s==='game'&&n.ot) glOt(P,pre,n,r,st); r.sc=sc; r.base=b; r.open=open; r.seg=s; out.R[s]=r; });
+  return out;
+}
+/* the projected total of a segment as it stood at second s */
+function glProjAt(D,seg,s){ const P=D.P, x=Math.max(0,Math.min(1,s/P.T)), q=glAt(D.tl,s), b=glAt(D.tl,GM_SEG[seg][0]*P.T-.001), o=x>=GM_SEG[seg][0];
+  return gmSeg(P,D.pre,x,q[0]+q[1],seg==='game'?{h:q[0],a:q[1]}:o?{h:q[0]-b[0],a:q[1]-b[1]}:{h:0,a:0},seg).T; }
+function glTrend(D,seg){
+  const T=D.R[seg].T, s0=GM_SEG[seg][0]*D.P.T, el=D.now.el, start=glProjAt(D,seg,0), W=GL_WIN[D.g.key||D.g.lg], back=Math.max(0,el-W);
+  const ago=glProjAt(D,seg,back), d=T-ago, pts=[]; for(let i=0;i<=28;i++) pts.push(i===28?T:glProjAt(D,seg,el*i/28));
+  return {now:T,start:start,d:d,dir:d>=1.5?'up':d<=-1.5?'down':'flat',mins:Math.round((el-back)/60),pts:pts,sinceStart:T-start,s0:s0};
+}
+/* FanDuel's line for a market of a segment */
+function glEv(g){ const e=lfEvent(g), age=e?lfAge(e):null; return e&&age!=null&&age<=GLX.maxAge?{e:e,age:age}:null; }
+function glBook(F,seg){ if(!F) return {}; const e=F.e, s=seg==='game'?{ml:(e.main||{}).ml,spread:(e.main||{}).spread,total:(e.main||{}).total,tt:e.tt,race:e.race}:((e.per||{})[seg]||{});
+  return {ml:s.ml,spread:s.spread,total:s.total,tt:s.tt||{},race:s.race||{}}; }
+const glPct=p=>p>.99?'99%+':p<.01?'<1%':pct(p);
+const glHalf=x=>Math.floor(x)+.5;
+/* the line shown for a market: yours, FanDuel's, or the model's own number */
+function glLine(g,seg,k,fd,own){ const mine=GLX.line[g.id+'|'+seg+'|'+k]; if(mine!=null) return {v:mine,src:'you'}; if(fd!=null&&isFinite(fd)) return {v:+fd,src:'fd'}; return {v:own,src:'own'}; }
+function glMarkets(D,seg){
+  const g=D.g, r=D.R[seg], F=glEv(g), B=glBook(F,seg), A=g.teams.away, H=g.teams.home, out=[], pr=x=>lfFd(x);
+  const cell=(lab,p,fd,use,tok)=>({lab:lab,p:p,price:use&&fd?+fd.odds:null,link:use&&fd?fd.link:null,tok:use&&fd&&seg==='game'?tok:null});
+  { const o=pr(B.total&&B.total.over), u=pr(B.total&&B.total.under), L=glLine(g,seg,'tot',o&&o.line,glHalf(r.T)), use=L.src==='fd', p=r.over(L.v);
+    out.push({k:'tot',name:'Total points',line:L,cells:[cell('Over '+L.v,p,o,use,'fl:'+g.id+':tot:over:'+L.v),cell('Under '+L.v,1-p,u,use,'fl:'+g.id+':tot:under:'+L.v)]}); }
+  { const h=pr(B.spread&&B.spread.home), a=pr(B.spread&&B.spread.away), L=glLine(g,seg,'spr',h&&h.line,-(Math.round(r.M-.5)+.5)), use=L.src==='fd', p=r.cover(L.v);
+    out.push({k:'spr',name:'Spread',line:L,cells:[cell(A.abbr+' '+sg(-L.v),1-p,a,use,'fl:'+g.id+':spr:away:'+(-L.v)),cell(H.abbr+' '+sg(L.v),p,h,use,'fl:'+g.id+':spr:home:'+L.v)]}); }
+  { const h=pr(B.ml&&B.ml.home), a=pr(B.ml&&B.ml.away); out.push({k:'ml',name:seg==='game'?'To win':'Wins the '+(seg[0]==='h'?'half':'quarter'),note:seg==='game'?'':'a tie is a push',cells:[cell(A.abbr,1-r.win,a,true,'fl:'+g.id+':ml:away'),cell(H.abbr,r.win,h,true,'fl:'+g.id+':ml:home')]}); }
+  const races=D.P.ev==='bb'?(seg[0]==='q'?[15,20]:[]):(seg==='game'?[10,15,20]:[]);
+  races.forEach(X=>{ const fd=B.race[X]||B.race[String(X)]||{}, first=glFirst(D,seg,X), q=first?null:gmRace(D.P,r.rest,r.sc.h,r.sc.a,X);
+    out.push({k:'race'+X,race:X,name:'Race to '+X,first:first,none:q?q.none:0,cells:first?[]:[cell(A.abbr+' first',q.away,pr(fd.away),true,null),cell(H.abbr+' first',q.home,pr(fd.home),true,null)]}); });
+  if(seg==='game'||seg[0]==='h') ['away','home'].forEach(side=>{ const tt=B.tt[side]||{}, o=pr(tt.over), u=pr(tt.under), t=g.teams[side], L=glLine(g,seg,'tt'+side,o&&o.line,glHalf(side==='home'?r.h:r.a)), use=L.src==='fd', p=r.team(side,L.v);
+    out.push({k:'tt'+side,name:t.abbr+' points',line:L,cells:[cell('Over '+L.v,p,o,use,'fl:'+g.id+':tt:'+side+':over:'+L.v),cell('Under '+L.v,1-p,u,use,'fl:'+g.id+':tt:'+side+':under:'+L.v)]}); });
+  return out;
+}
+/* who got to X first in the segment, if someone has */
+function glFirst(D,seg,X){ const s=GM_SEG[seg], b=D.R[seg].base; if(!D.R[seg].open) return null;
+  for(let i=0;i<D.tl.length;i++){ const t=D.tl[i]; if(t[0]<s[0]*D.P.T) continue; if(t[1]-(seg==='game'?0:b[0])>=X) return 'home'; if(t[2]-(seg==='game'?0:b[1])>=X) return 'away'; } return null; }
+const glImpl=o=>o<0?-o/(100-o):100/(100+o);
+/* the few spots where the model is on one side of a FanDuel line that is fresh enough to compare */
+function glLeans(D){ const F=glEv(D.g); if(!F||F.age>GLX.freshMin) return []; const out=[];
+  D.segs.forEach(s=>glMarkets(D,s).forEach(m=>{ if(m.line&&m.line.src!=='fd') return; m.cells.forEach(c=>{ if(c.price==null||c.price<-400||c.price>250||c.p<(m.k==='ml'||m.race?.35:GLX.lean)) return; const e=c.p-glImpl(c.price); if(e>=.03&&e<=.2) out.push({seg:s,m:m,c:c,edge:e}); }); }));
+  const seen={}; return out.sort((a,b)=>b.edge-a.edge).filter(x=>{ const k=x.seg+(x.m.k==='ml'||x.m.k==='spr'?'side':x.m.k); if(seen[k]) return false; seen[k]=1; return true; }).slice(0,3); }
+/* ---------- drawing ---------- */
+function glSpark(t,line,seg){
+  const W=132,H=40, ys=t.pts.concat(line!=null?[line]:[]), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys), sp=Math.max(6,hi-lo), mid=(hi+lo)/2, Y=v=>H/2-(v-mid)/sp*(H-8), X=i=>3+i*(W-8)/(t.pts.length-1);
+  return '<svg class="glsp" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Projected total through the game">'+(line!=null?'<line x1="0" x2="'+W+'" y1="'+Y(line).toFixed(1)+'" y2="'+Y(line).toFixed(1)+'" class="ln"/>':'')+'<path d="'+t.pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')+'"/><circle cx="'+X(t.pts.length-1).toFixed(1)+'" cy="'+Y(t.now).toFixed(1)+'" r="3"/></svg>'; }
+function glHero(D,seg){
+  const t=glTrend(D,seg), r=D.R[seg], B=glBook(glEv(D.g),seg), fd=lfFd(B.total&&B.total.over), L=glLine(D.g,seg,'tot',fd&&fd.line,null);
+  const word=t.dir==='up'?'▲ Trending up':t.dir==='down'?'▼ Trending down':'Holding steady', mv=(t.d>=0?'+':'−')+n1(Math.abs(t.d));
+  const so=r.sc.h+r.sc.a;
+  return '<div class="glhero '+t.dir+'"><div class="glh1"><span class="small muted">'+(seg==='game'?'Projected total':GL_NAME[seg]+' projected total')+'</span><b class="mono">'+n1(t.now)+'</b><span class="gltr">'+word+'</span></div><div class="glh2">'+glSpark(t,L.v,seg)+'<span class="small muted">'+(t.mins>=1?mv+' in the last '+t.mins+' min of play':'just started')+'</span></div>'+
+    '<div class="small muted glh3">'+(r.open?so+' scored so far':'not started yet')+' · expected before the game '+n1(t.start)+(L.v!=null?' · '+(L.src==='you'?'your line ':'FanDuel ')+L.v:'')+'</div></div>'; }
+function glCell(c,lead){
+  const cls='glc'+(lead?' lead':''), inner='<span class="l">'+esc(c.lab)+'</span><b>'+esc(glPct(c.p))+'</b><span class="p mono">'+(c.price!=null?fo(c.price)+(c.tok?'':' ↗'):'')+'</span>';
+  if(c.tok) return '<button class="'+cls+(inSlip(c.tok)?' on':'')+'" data-act="leg" data-tok="'+esc(c.tok)+'" aria-pressed="'+inSlip(c.tok)+'">'+inner+'</button>';
+  if(c.link&&/^https:\/\//i.test(c.link)) return '<a class="'+cls+'" href="'+esc(c.link)+'" target="_blank" rel="noopener" aria-label="'+esc(c.lab)+', open on FanDuel">'+inner+'</a>';
+  return '<div class="'+cls+'">'+inner+'</div>'; }
+function glRow(D,seg,m){
+  const at='data-gid="'+esc(D.g.id)+'" data-seg="'+seg+'" data-k="'+m.k+'"', L=m.line, src=!L?'':L.src==='fd'?'FanDuel':L.src==='you'?'your line':'our number';
+  const step=L?'<span class="glst"><button data-act="gl-dn" '+at+' data-v="'+L.v+'" aria-label="Lower the line">−</button><button class="v mono" data-act="gl-set" '+at+' data-v="'+L.v+'" aria-label="Type a line">'+(m.k==='spr'?esc(D.g.teams.home.abbr)+' '+sg(L.v):L.v)+'</button><button data-act="gl-up" '+at+' data-v="'+L.v+'" aria-label="Raise the line">+</button></span>':'';
+  const head='<div class="glrh"><span><b>'+esc(m.name)+'</b> <span class="small muted">'+(src||esc(m.note||''))+'</span>'+(L&&L.src==='you'?' <button class="linkbtn small" data-act="gl-rs" '+at+'>reset</button>':'')+'</span>'+step+'</div>';
+  if(m.race&&m.first) return '<div class="glr">'+head+'<div class="small muted">'+esc(D.g.teams[m.first].abbr)+' got there first.</div></div>';
+  const hi=m.cells[0].p>=m.cells[1].p?0:1, max=m.cells[hi].p;
+  return '<div class="glr">'+head+'<div class="glcs">'+m.cells.map((c,i)=>glCell(c,i===hi&&max>=GLX.lean)).join('')+'</div>'+(m.race&&m.none>=.05?'<div class="small muted">Nobody gets there: '+pct(m.none)+'</div>':'')+'</div>'; }
+function glMargin(D){ const r=D.R.game, bs=GL_BAND[D.P.ev], one=(side,b)=>side==='home'?r.band(b[0],b[1]):r.band(-b[1],-b[0]);
+  return '<details class="ihow glm" '+(GLX.mopen?'open':'')+'><summary>Winning margin chances</summary><table class="glt"><tr><th></th>'+bs.map(b=>'<th>'+(b[1]>99?b[0]+'+':b[0]+'–'+b[1])+'</th>').join('')+'</tr>'+['away','home'].map(s=>'<tr><th>'+esc(D.g.teams[s].abbr)+' by</th>'+bs.map(b=>'<td class="mono">'+esc(glPct(one(s,b)))+'</td>').join('')+'</tr>').join('')+'</table></details>'; }
+function glHtml(g,compact){
+  const f=FEED[g.id], st=stateOf(g), head='<h3>Live game lines <span class="hint">trend, spread, halves, quarters</span></h3>';
+  if(!f||f.st.s==='pre'||!st.started) return compact?'':head+'<div class="small muted">Once the game starts this shows where the total is heading, the spread, and every half and quarter.</div>';
+  if(st.final||f.st.s==='post') return compact?'':head+'<div class="small muted">The game is over.</div>';
+  const D=glBuild(g); if(!D) return compact?'':head+'<div class="small muted">No pregame line for this game, so there is nothing to project from.</div>';
+  if(compact) return '<h3>Where it is heading</h3>'+glHero(D,'game')+'<div class="small muted">'+D.segs.filter(s=>s!=='game'&&D.R[s].open).map(s=>GL_NAME[s]+': '+(D.R[s].sc.h+D.R[s].sc.a)+' now, projected '+n1(D.R[s].T)).join(' · ')+'</div>';
+  let seg=GLX.seg[g.id]||'game'; if(D.segs.indexOf(seg)<0) seg='game';
+  const F=glEv(g), ln=glLeans(D), T=D.segs.map(s=>'<button data-act="gl-seg" data-gid="'+esc(g.id)+'" data-seg="'+s+'" aria-pressed="'+(s===seg)+'">'+GL_NAME[s]+(s!=='game'&&D.R[s].open?' <i>now</i>':'')+'</button>').join('');
+  const n=F?Object.keys(F.e.per||{}).length:0;
+  const meta=F?'<div class="small lfmeta'+(F.age>GLX.freshMin?' llstale':'')+'">FanDuel lines pulled '+esc(llAgeText(F.age))+(F.age>GLX.freshMin?'. The score has moved since, so set the line your book shows now before you trust a gap.':'.')+(n?'':' No half or quarter lines were posted in that pull.')+'</div>'
+    :'<div class="small lfmeta">No current FanDuel line for this game, so the card starts at our own number (a coin flip by design). Set each line to what your book shows.</div>';
+  const lean=ln.length?'<div class="glle"><b>Leans vs FanDuel</b>'+ln.map(x=>'<button data-act="gl-seg" data-gid="'+esc(g.id)+'" data-seg="'+x.seg+'"><span>'+GL_NAME[x.seg]+' · '+(x.m.k.indexOf('tt')===0||x.m.race?esc(x.m.name)+' ':'')+esc(x.c.lab)+(x.m.k==='ml'?' to win':'')+'</span><span class="mono">'+pct(x.c.p)+' vs '+pct(glImpl(x.c.price))+' at '+fo(x.c.price)+'</span></button>').join('')+'</div>':'';
+  return head+glHero(D,seg)+lean+'<div class="glsg" role="group" aria-label="Part of the game">'+T+'</div>'+glMarkets(D,seg).map(m=>glRow(D,seg,m)).join('')+(seg==='game'?glMargin(D):'')+meta+
+    '<details class="ihow"><summary>How to read this</summary><div class="small muted">The percent is how often that side comes in from this score and clock. At −110 a bet needs 52.4% to break even. A trend tells you where the total is going, not that the bet is good: books move their line with it, and in past games a hot or cold start mostly faded. Only the gap between the percent and the price matters.</div></details>'; }
+/* taps */
+function glPaint(gid){ const g=G[gid]; if(!g) return; const el=document.getElementById('lv-ou-'+gid); if(el) el.innerHTML=lfHtml(g); if(typeof FSV!=='undefined'&&FSV.gid===gid){ const f=document.getElementById('fs-ou'); if(f) f.innerHTML=lfHtml(g); } }
+document.addEventListener('click',function(e){ const t=e.target.closest&&e.target.closest('[data-act^="gl-"]'); if(!t) return; e.preventDefault(); e.stopPropagation();
+  const a=t.getAttribute('data-act'), gid=t.getAttribute('data-gid'), seg=t.getAttribute('data-seg'), key=gid+'|'+seg+'|'+t.getAttribute('data-k'), v=parseFloat(t.getAttribute('data-v'));
+  if(a==='gl-seg') GLX.seg[gid]=seg; else if(a==='gl-up') GLX.line[key]=v+1; else if(a==='gl-dn') GLX.line[key]=v-1; else if(a==='gl-rs') delete GLX.line[key];
+  else if(a==='gl-set'){ const spr=t.getAttribute('data-k')==='spr', s=window.prompt(spr?'Spread for '+G[gid].teams.home.abbr+' on your book (for example -6.5)':'The line on your book',String(v)); if(s==null) return; const x=parseFloat(String(s).replace('−','-').replace(/[^0-9.\-]/g,'')); if(isFinite(x)&&Math.abs(x)<400&&(spr||x>=0)) GLX.line[key]=x; }
+  glPaint(gid); },true);
+document.addEventListener('toggle',function(e){ if(e.target&&e.target.classList&&e.target.classList.contains('glm')) GLX.mopen=e.target.open; },true);
+try{ if(window.__LS) window.__LS.gl={build:gid=>glBuild(G[gid]),markets:(gid,s)=>glMarkets(glBuild(G[gid]),s),trend:(gid,s)=>glTrend(glBuild(G[gid]),s),leans:gid=>glLeans(glBuild(G[gid])),timeline:glTimeline,cfg:GLX,GM:GM}; }catch(e){}
 
 /* ================= Overs & Unders on past days: how the picks each game card showed did =================
    tools/ou_snap.py writes down each card's Overs & Unders (top 2 overs, top 2 unders, the game-total lean) on every bot run until the game

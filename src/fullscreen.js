@@ -8,7 +8,7 @@ function fsHeadHtml(g){
     '<div class="fst r"><b class="mono">'+st.home+'</b><span class="ab">'+esc(h.abbr)+(poss===h.abbr?' <i class="posb">●</i>':'')+'</span></div></div>';
 }
 function fsBetsHtml(g){
-  return (typeof lfHtml==='function'?'<div class="ousec" id="fs-ou">'+lfHtml(g)+'</div>':'')+'<h3>Live bets <span class="hint">tap to add to your slip</span></h3>'+bestHtml(g)+'<div class="fsmk">'+marketsHtml(g)+'</div>';
+  return (typeof lfHtml==='function'?'<div class="ousec" id="fs-ou">'+lfHtml(g)+'</div>':'')+(GM[g.key||g.lg]?'':'<h3>Live bets <span class="hint">tap to add to your slip</span></h3>'+bestHtml(g)+'<div class="fsmk">'+marketsHtml(g)+'</div>');
 }
 function sndBtnHtml(){ return '<button class="fsb" data-act="snd" aria-pressed="'+SND.on+'">'+(SND.on?'Sound on':'Sound off')+'</button>'; }
 function fsVoiceFill(){

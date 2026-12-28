@@ -42,16 +42,20 @@ function lfRows(g,st){
   [['over',o,u],['under',u,o]].forEach(([d,b,x])=>{ if(!b||b.line==null) return; const ln=+b.line, po=M.over(ln), p=d==='over'?po:1-po;
     out.push({tok:'fl:'+g.id+':tot:'+d+':'+ln,kind:'tot',side:d,label:(d==='over'?'Over ':'Under ')+ln+' total points'.replace('points',key==='nhl'||key==='soccer'?'goals':key==='mlb'?'runs':'points'),line:ln,price:+b.odds,link:b.link,p:p,fair:lfFair(b.odds,x&&x.odds),
       why:A.abbr+' '+st.away+', '+H.abbr+' '+st.home+(clk?' ('+clk+')':'')+' · on pace for '+n1(M.projTotal)+' vs '+ln}); });
+  /* moneyline and spread at FanDuel's in-play numbers */
+  if(e.main&&key!=='soccer') ['away','home'].forEach(side=>{ const t=g.teams[side], ml=e.main.ml||{}, sp=e.main.spread||{}, oth=side==='home'?'away':'home', b=lfFd(ml[side]), s2=lfFd(sp[side]);
+    if(b) out.push({tok:'fl:'+g.id+':ml:'+side,kind:'ml',side:side,team:side,label:t.abbr+' to win',price:+b.odds,link:b.link,p:side==='home'?M.win:1-M.win,fair:lfFair(b.odds,(lfFd(ml[oth])||{}).odds),why:''});
+    if(s2&&s2.line!=null){ const ln=+s2.line; out.push({tok:'fl:'+g.id+':spr:'+side+':'+ln,kind:'spr',side:side,team:side,label:t.abbr+' '+sg(ln),line:ln,price:+s2.odds,link:s2.link,p:side==='home'?M.cover(ln):1-M.cover(-ln),fair:lfFair(s2.odds,(lfFd(sp[oth])||{}).odds),why:''}); } });
   /* team totals */
   const TP=lfTeamProj(g,st,M), sdT=Math.max(0.3,(TEAM_SD[key]||10)*Math.sqrt(r));
   ['home','away'].forEach(side=>{ const tt=e.tt&&e.tt[side]; if(!tt) return; const t=g.teams[side], cur=side==='home'?st.home:st.away, pj=TP[side];
     const ov=lfFd(tt.over), un=lfFd(tt.under);
     [['over',ov,un],['under',un,ov]].forEach(([d,b,x])=>{ if(!b||b.line==null) return; const ln=+b.line; if(cur>ln) return;          // already over: settled at FanDuel
-      const po=r<=0?(cur>ln?1:0):1-phi((ln-pj)/sdT), p=d==='over'?po:1-po;
+      const po=GM[key]?glBuild(g).R.game.team(side,ln):r<=0?(cur>ln?1:0):1-phi((ln-pj)/sdT), p=d==='over'?po:1-po;
       out.push({tok:'fl:'+g.id+':tt:'+side+':'+d+':'+ln,kind:'tt',side:d,team:side,label:t.abbr+' '+(d==='over'?'over ':'under ')+ln,line:ln,price:+b.odds,link:b.link,p:p,fair:lfFair(b.odds,x&&x.odds),
         why:t.abbr+' has '+cur+(clk?' ('+clk+')':'')+' · on pace for '+n1(pj)}); }); });
   /* player props */
-  if((g.players||[]).length){
+  if(LIVE_PROPS&&(g.players||[]).length){
     const byName={}; g.players.forEach(pl=>{ byName[odKey(pl.name)]=pl; });
     const opp={}; (e.props||[]).forEach(p=>{ const b=lfFd(p); if(b&&p.type==='ou') opp[odKey(p.name)+'|'+p.stat+'|'+p.side+'|'+b.line]=b; });
     (e.props||[]).forEach(p=>{
@@ -80,6 +84,8 @@ function lfLeg(tok){
     const prev=(S.slip||[]).find(l=>l.id===tok); return Object.assign({},prev||{label:'FanDuel live line (no longer listed)',price:-110,p:0.5,group:'FL:'+tok,spec:null},base,{closed:true}); }
   let spec, group;
   if(row.kind==='tot'){ spec={k:'tot',dir:row.side,line:row.line}; group='FL:'+g.id+':tot'; }
+  else if(row.kind==='ml'){ spec={k:'ml',side:row.team}; group='FL:'+g.id+':ml'; }
+  else if(row.kind==='spr'){ spec={k:'spr',side:row.team,line:row.line}; group='FL:'+g.id+':spr'; }
   else if(row.kind==='tt'){ spec={k:'tt',side:row.team,dir:row.side,line:row.line}; group='FL:'+g.id+':tt:'+row.team; }
   else { spec={k:'prop',pid:row.pid,stat:row.stat,T:row.T,dir:row.side==='over'?'ge':'lt'}; group='FL:'+g.id+':'+row.pid+':'+row.stat; }
   return Object.assign(base,{label:row.label+' (live)',price:row.price,p:clamp(row.p,0.01,0.99),pb:row.fair,group:group,pid:row.pid,spec:spec,links:{fanduel:row.link},
@@ -96,6 +102,7 @@ function lfRowHtml(x,dir){
 }
 /* the section. compact=true: the home board's live card (2 a side, no team totals) */
 function lfHtml(g,compact){
+  if(GM[keyOf(g)]) return glHtml(g,compact);              // basketball, football: total trend, spread, halves, quarters, races (gamelines.js)
   const st=stateOf(g), f=FEED[g.id];
   const head='<h3>Live overs &amp; unders <span class="hint">'+(typeof fdMark==='function'?fdMark():'FanDuel')+' in-play · tap to add</span></h3>';
   if(!f||f.st.s==='pre'||!st.started) return compact?'':head+'<div class="small muted">FanDuel\'s in-play overs and unders show here once the game starts, with the chance each one hits from how the game is going.</div>';
@@ -111,7 +118,7 @@ function lfHtml(g,compact){
   const lo=Math.round(LF.minP*100), stale=age!=null&&age>LF.staleAge;
   const meta='<div class="small lfmeta'+(stale?' llstale':'')+'">FanDuel in-play lines pulled '+esc(llAgeText(age))+(stale?' · they may have moved since; FanDuel shows its current price when you open the pick':' · chances update with every play')+'.</div>';
   const more=compact?'':((ov.length>=LF.n||un.length>=LF.n||big)?'<button class="linkbtn oumore" data-act="lf-more" data-gid="'+esc(g.id)+'">'+(big?'Show fewer':'More live overs &amp; unders ›')+'</button>':'');
-  return head+'<div class="ougrid">'+col('ov',ov,'No FanDuel over is at '+lo+'%+ right now.')+col('un',un,key==='nhl'?'Your book has no hockey player unders.':'No FanDuel under is at '+lo+'%+ right now.')+'</div>'+more+tl+meta;
+  return head+'<div class="ougrid">'+col('ov',ov,'No FanDuel over is at '+lo+'%+ right now.')+col('un',un,'No FanDuel under is at '+lo+'%+ right now.')+'</div>'+more+tl+meta;
 }
 /* slip legs, grading (tt is graded by soccer.js for every sport) */
 (function(){

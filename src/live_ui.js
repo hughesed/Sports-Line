@@ -159,6 +159,7 @@ function finishGame(gid){
 }
 
 /* ================= candidates: best live bets ================= */
+const LIVE_PROPS=false;      // Eddie, 2026-12-27: live bets are game lines only, no player props in any sport
 function candidates(g,st){
   const out=[]; const M=teamProbs(g,st,true), B=teamProbs(g,st,false);
   const add=(tok,why,sides,pace)=>{ const l=legFor(tok); if(!l||l.closed) return; const dec=decOf(l.price); const ev=l.p*dec-1; const cn=ctxNotesFor(g,st,sides||['home','away'],pace); if(cn.length) why+=' Game flow: '+cn.join(' '); out.push({tok,leg:l,ev,why}); };
@@ -168,7 +169,7 @@ function candidates(g,st){
   });
   const lineT=Math.floor(M.projTotal)+0.5;
   ['over','under'].forEach(d=>{ add('l:'+g.id+':tot:'+d+':'+g.lines.total,'Model total '+n1(M.projTotal)+' vs baseline '+n1(B.projTotal)+' (line '+g.lines.total+'), '+Math.round((1-st.f)*100)+'% of the game left.',['home','away'],true); if(lineT!==g.lines.total) add('l:'+g.id+':tot:'+d+':'+lineT,'Live line '+lineT+': model total '+n1(M.projTotal)+', baseline '+n1(B.projTotal)+'.',['home','away'],true); });
-  g.players.forEach(pl=>{
+  if(LIVE_PROPS) g.players.forEach(pl=>{
     if(st.act[pl.id]==='dnp'||st.gone[pl.id]) return;
     pl.stats.forEach(s=>{
       const c=(st.cur[pl.id]||{})[s.key]||0; const mu=propMu(g,st,pl,s,true), mb=propMu(g,st,pl,s,false);
@@ -205,6 +206,7 @@ function availHtml(g,st){
 }
 function lowBtn(){ return '<button class="linkbtn" data-act="lv-all" aria-pressed="'+!!S.lvAll+'">'+(S.lvAll?'Show only 60%+ bets':'Show lower-chance bets too')+'</button>'; }
 function bestHtml(g){
+  if(GM[g.key||g.lg]) return '';                 // basketball, football: the live game lines card (gamelines.js) replaces this list
   const st=stateOf(g); const rows=candidates(g,st);
   const head='<h3>Best live bets <span class="hint">'+(S.lvAll?'all chances':'60%+ chance')+' · pace, penalties, offense, injuries</span></h3>'+lowBtn();
   if(st.final) return head+'<div class="small muted">The game is final.</div>';
@@ -213,6 +215,7 @@ function bestHtml(g){
     '<div class="small muted">Prices here are a practice baseline (season averages and book totals, 4.5% hold). "EV" is how much the model\'s chance beats that price.</div>';
 }
 function marketsHtml(g){
+  if(GM[g.key||g.lg]) return '';
   const st=stateOf(g); const open=!!S.lvOpen[g.id]; const a=g.teams.away,h=g.teams.home;
   const M=teamProbs(g,st,true); const liveLine=Math.floor(M.projTotal)+0.5;
   HID.n=0;
@@ -222,8 +225,8 @@ function marketsHtml(g){
     liveBtn('l:'+g.id+':tot:over:'+g.lines.total,'Over '+g.lines.total)+liveBtn('l:'+g.id+':tot:under:'+g.lines.total,'Under '+g.lines.total)+
     (liveLine!==g.lines.total?liveBtn('l:'+g.id+':tot:over:'+liveLine,'Over '+liveLine+' (live line)')+liveBtn('l:'+g.id+':tot:under:'+liveLine,'Under '+liveLine+' (live line)'):'')+
     '</div>'+(HID.n&&!S.lvAll?'<div class="small muted">'+HID.n+' lower-chance market'+(HID.n===1?' is':'s are')+' hidden. <button class="linkbtn" data-act="lv-all">Show them</button></div>':'')+
-    '<button class="linkbtn" data-act="lv-open" data-gid="'+g.id+'">'+(open?'Hide player props':'Show player props ('+g.players.length+' players)')+'</button>';
-  if(open) s+=g.players.map(pl=>playerLive(g,pl,st)).join('');
+    (LIVE_PROPS?'<button class="linkbtn" data-act="lv-open" data-gid="'+g.id+'">'+(open?'Hide player props':'Show player props ('+g.players.length+' players)')+'</button>':'');
+  if(open&&LIVE_PROPS) s+=g.players.map(pl=>playerLive(g,pl,st)).join('');
   return s;
 }
 function playerLive(g,pl,st){

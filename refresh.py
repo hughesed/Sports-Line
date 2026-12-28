@@ -331,7 +331,9 @@ def main():
         log(f"  feed cards failed: {type(ex).__name__}: {ex}"[:200])
 
     try:      # FanDuel's CURRENT lines for games in play: the page shows these on a live game (never the frozen pregame lines, which stay on the card only so open bets settle)
-        live_status = ODDS.refresh_live(f"{DATA}/odds.json", games, now, log)
+        import fdapi          # straight from FanDuel first (game, half and quarter lines); the odds feed only when that brings nothing
+        live_status, n_live = fdapi.refresh_live(f"{DATA}/fdodds.json", f"{DATA}/odds.json", games)
+        if not n_live: live_status += " | feed: " + ODDS.refresh_live(f"{DATA}/odds.json", games, now, log)
     except Exception as ex:
         live_status = f"error: {type(ex).__name__}"[:60]
     log(f"  odds live: {live_status}")
