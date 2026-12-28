@@ -502,10 +502,11 @@ function liveCard(g){
     (started?'<div class="sec" id="lv-viz-'+g.id+'"><h3>Live field <span class="hint">replays each new play</span></h3>'+(FSV.gid===g.id?'<div class="small muted">Playing in full screen.</div>':vizHtml(g))+'</div><div class="sec" id="lv-wp-'+g.id+'">'+wpChartHtml(g)+'</div><div class="sec" id="lv-log-'+g.id+'">'+logHtml(g)+'</div>':'')+
     '<div class="sec" id="lv-best-'+g.id+'">'+bestHtml(g)+'</div><div class="sec" id="lv-mk-'+g.id+'">'+marketsHtml(g)+'</div></article>';
 }
+function liveCardSafe(g){ try{ return liveCard(g); }catch(e){ try{ console.warn('live card',g&&g.id,e); }catch(_){} return '<article class="game"><div class="sec"><b>'+esc(g.title||'Game')+'</b><div class="small muted">This game could not be drawn right now.</div></div></article>'; } }
 function liveView(){
   const order={in:0,pre:1,post:2};
   const gs=DATA.games.filter(g=>S.league==='all'||(g.key||g.lg)===S.league).slice().sort((x,y)=>(order[(FEED[x.id]||{st:{s:'pre'}}).st.s]||0)-(order[(FEED[y.id]||{st:{s:'pre'}}).st.s]||0));
-  return '<div id="lv-status">'+statusHtml()+'</div>'+gs.map(liveCard).join('');
+  return '<div id="lv-status">'+statusHtml()+'</div>'+gs.map(liveCardSafe).join('');
 }
 const RF=(id,html)=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; };
 function refreshLive(gid,full){

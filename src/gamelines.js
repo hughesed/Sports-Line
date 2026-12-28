@@ -62,7 +62,7 @@ function glTrend(D,seg){
 }
 /* FanDuel's line for a market of a segment */
 function glEv(g){ const e=lfEvent(g), age=e?lfAge(e):null; return e&&age!=null&&age<=GLX.maxAge?{e:e,age:age}:null; }
-function glBook(F,seg){ if(!F) return {}; const e=F.e, s=seg==='game'?{ml:(e.main||{}).ml,spread:(e.main||{}).spread,total:(e.main||{}).total,tt:e.tt,race:e.race}:((e.per||{})[seg]||{});
+function glBook(F,seg){ if(!F) return {tt:{},race:{}}; const e=F.e, s=seg==='game'?{ml:(e.main||{}).ml,spread:(e.main||{}).spread,total:(e.main||{}).total,tt:e.tt,race:e.race}:((e.per||{})[seg]||{});
   return {ml:s.ml,spread:s.spread,total:s.total,tt:s.tt||{},race:s.race||{}}; }
 const glPct=p=>p>.99?'99%+':p<.01?'<1%':pct(p);
 const glHalf=x=>Math.floor(x)+.5;
@@ -115,7 +115,11 @@ function glRow(D,seg,m){
   return '<div class="glr">'+head+'<div class="glcs">'+m.cells.map((c,i)=>glCell(c,i===hi&&max>=GLX.lean)).join('')+'</div>'+(m.race&&m.none>=.05?'<div class="small muted">Nobody gets there: '+pct(m.none)+'</div>':'')+'</div>'; }
 function glMargin(D){ const r=D.R.game, bs=GL_BAND[D.P.ev], one=(side,b)=>side==='home'?r.band(b[0],b[1]):r.band(-b[1],-b[0]);
   return '<details class="ihow glm" '+(GLX.mopen?'open':'')+'><summary>Winning margin chances</summary><table class="glt"><tr><th></th>'+bs.map(b=>'<th>'+(b[1]>99?b[0]+'+':b[0]+'–'+b[1])+'</th>').join('')+'</tr>'+['away','home'].map(s=>'<tr><th>'+esc(D.g.teams[s].abbr)+' by</th>'+bs.map(b=>'<td class="mono">'+esc(glPct(one(s,b)))+'</td>').join('')+'</tr>').join('')+'</table></details>'; }
+/* a problem in one game's card stays in that card: it never stops the Live page or the home board from drawing */
 function glHtml(g,compact){
+  try{ return glHtmlRaw(g,compact); }catch(e){ try{ console.warn('live lines',g&&g.id,e); }catch(_){} return compact?'':'<h3>Live game lines</h3><div class="small muted">These lines could not be worked out right now. The score still updates.</div>'; }
+}
+function glHtmlRaw(g,compact){
   const f=FEED[g.id], st=stateOf(g), head='<h3>Live game lines <span class="hint">trend, spread, halves, quarters</span></h3>';
   if(!f||f.st.s==='pre'||!st.started) return compact?'':head+'<div class="small muted">Once the game starts this shows where the total is heading, the spread, and every half and quarter.</div>';
   if(st.final||f.st.s==='post') return compact?'':head+'<div class="small muted">The game is over.</div>';
