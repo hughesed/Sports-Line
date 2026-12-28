@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7133,
+ "runNumber": 7134,
  "deadlineHit": false,
- "generatedAt": "2026-12-28T04:25:51Z",
- "generatedAtET": "Sun Dec 27, 11:25 PM ET",
+ "generatedAt": "2026-12-28T04:35:58Z",
+ "generatedAtET": "Sun Dec 27, 11:35 PM ET",
  "today": "2026-12-27",
- "lastRunAt": "2026-12-28T04:25:51Z",
+ "lastRunAt": "2026-12-28T04:35:58Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -49,8 +49,8 @@
    "teamLevel": 2,
    "carried": 9,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 3107,
+   "newFinals": 2,
+   "storeGames": 3109,
    "lastFinal": "2026-12-28"
   },
   "cfb": {
@@ -111,8 +111,8 @@
   "sched": 316,
   "pastp": 19,
   "predictions": 1866,
-  "graded": 1784,
-  "storeGames": 18019
+  "graded": 1786,
+  "storeGames": 18021
  },
  "calibration": {
   "slopes": {
@@ -122,9 +122,9 @@
    "nba": 1.0,
    "cbb": 1.0393
   },
-  "graded": 1784,
+  "graded": 1786,
   "accML": 0.671,
-  "accBook": 0.668
+  "accBook": 0.669
  },
  "social": {
   "enabled": true,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 6,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.1,
+  "seconds": 3.7,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 0,
+  "gamesUploaded": 1,
+  "simTeamsUploaded": 1243,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 475 graded",
- "propBot": "ok: 59162 legs graded in 21 days (0 this run), 937 waiting; researched 99 players, moved 35, kept out 0; calibration on: cfb, nba, nfl, nhl",
- "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NCAAF: skipped (rate limited); NBA: skipped (rate limited); NCAAB: skipped (rate limited); NHL: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-12-28T08:26:16Z",
- "oddsLive": "ok: FanDuel in-play lines for 2 of 14 started games, 2 half/quarter boards (1s)",
+ "firstBasket": "0 new snapshots, 2 graded, wnba 6 graded, nba 477 graded",
+ "propBot": "ok: 59436 legs graded in 21 days (274 this run), 661 waiting; researched 99 players, moved 35, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (odds feed backing off until 08:26Z after 23 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
+ "oddsLive": "ok: FanDuel in-play lines for 0 of 14 started games, 0 half/quarter boards (1s) | feed: kept (odds feed backing off until 08:26Z)",
  "fanduel": "ok: FanDuel lines on 14 cards, 264 player stats, FanDuel-only players on 0 cards; not in the feed (7): UVA@CLEM, ECU@SC, OKST@CLEM, SYR@FSU, NCSU@MIA, HOU@ORE...",
- "fanduelDirect": "kept (16 FanDuel games in odds.json, pulled 2026-12-28T04:15:50Z; 0s)",
+ "fanduelDirect": "ok: 14 games, 392 player markets; main lines of 68 games on the league pages (16 FanDuel games in odds.json, pulled 2026-12-28T04:35:58Z; 3s)",
  "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
- "fanduelClosing": "ok: 0 closing prices updated (46 upcoming games checked); past days: FanDuel prices on 1301 of 1881 games",
- "finals": "ok: 309 finals for the page (184 with box scores), 0 new this run, 3 ended games waiting",
- "oversUnders": "ok: 308 games on file, 0 legs graded this run, record 702-294, 28 pending",
+ "fanduelClosing": "ok: 24 closing prices updated (46 upcoming games checked); past days: FanDuel prices on 1301 of 1881 games",
+ "finals": "ok: 312 finals for the page (187 with box scores), 3 new this run, 0 ended games waiting",
+ "oversUnders": "ok: 308 games on file, 6 legs graded this run, record 708-294, 22 pending",
  "errors": [],
- "requests": 366,
- "failedRequests": 9,
- "retries": 9,
- "seconds": 47.6
+ "requests": 371,
+ "failedRequests": 7,
+ "retries": 7,
+ "seconds": 41.1
 }
