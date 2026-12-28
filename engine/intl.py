@@ -15,6 +15,7 @@ def _row(x, now):
     s = ((x.get("liveData") or {}).get("score")) or {}
     for b in x.get("betOffers") or []:
         if (b.get("betOfferType") or {}).get("id") != 6 or b.get("suspended"): continue
+        if (x.get("event") or {}).get("sport") == "TENNIS" and (b.get("criterion") or {}).get("englishLabel") != "Total Games": continue      # not service breaks or sets
         o = {c.get("type"): c for c in b.get("outcomes") or []}; ov, un = o.get("OT_OVER"), o.get("OT_UNDER")
         if not ov or not un or not ov.get("oddsAmerican") or not un.get("oddsAmerican") or ov.get("line") is None: continue
         am = lambda c: 100 if c["oddsAmerican"] == "Evens" else int(c["oddsAmerican"])

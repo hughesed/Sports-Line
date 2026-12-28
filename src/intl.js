@@ -92,7 +92,7 @@ function ilKind(b,ev){
   if(t===12) return {k:'dc',seg:seg};
   if(t===18){ if(/both teams to score/i.test(L)) return {k:'btts',seg:seg}; if(/tie ?break in set/i.test(L)) return {k:'tb',seg:seg}; if(/win at least one set/i.test(L)) return {k:'oneset',seg:'game',side:team}; return null; }
   if(t===3) return /^set betting/i.test(L)?{k:'setbet',seg:'game'}:null;
-  if(t===6){ if(!/total/i.test(L)) return null; const what=/sets/i.test(L)?'sets':sp==='table_tennis'&&/total games/i.test(L)?'games':''; return {k:team?'tt':what?'tot'+what:'tot',seg:seg,side:team,reg:reg}; }
+  if(t===6){ if(!/total/i.test(L)||(sp==='tennis'&&!/\b(games|sets)\b/i.test(L))) return null; const what=/sets/i.test(L)?'sets':sp==='table_tennis'&&/total games/i.test(L)?'games':''; return {k:team?'tt':what?'tot'+what:'tot',seg:seg,side:team,reg:reg}; }
   if(t===1) return {k:/set handicap/i.test(L)?'sprsets':'spr',seg:seg,reg:reg};
   if(t===2){ if(/draw no bet|tie no bet/i.test(L)) return {k:sp==='ice_hockey'&&seg!=='game'?'ml':'dnb',seg:seg};
     if(/(first|next) goal/i.test(L)||/^goal \d/i.test(L)) return {k:'next',seg:'game'};
@@ -139,9 +139,9 @@ function ilModel(ev){
    Against what it was some minutes ago: samples taken while the page is open (kept in the browser for a while) plus the bot's (data/intl.json, every ~10 minutes).
    Before there is history: against the total the game's scoring rate from here on would give over a whole game, which is about where it stood at the start. */
 const TR={h:{},win:{table_tennis:240,def:480},min:{ice_hockey:.25,football:.2,tennis:.7,table_tennis:1.5,basketball:1.5,american_football:1.5},bot:0,saved:0};
-try{ const o=JSON.parse(localStorage.getItem('ls.trend')||'{}'), t=Date.now()/1000; Object.keys(o).forEach(k=>{ const v=(o[k]||[]).filter(x=>t-x[0]<3600&&isFinite(x[1])); if(v.length) TR.h[k]=v; }); }catch(e){}
+try{ const o=JSON.parse(localStorage.getItem('ls.trend2')||'{}'), t=Date.now()/1000; Object.keys(o).forEach(k=>{ const v=(o[k]||[]).filter(x=>t-x[0]<3600&&isFinite(x[1])); if(v.length) TR.h[k]=v; }); }catch(e){}
 function trAdd(key,val,at){ if(val==null||!isFinite(val)) return; const t=at||Date.now()/1000, h=TR.h[key]=TR.h[key]||[], l=h[h.length-1]; if(at){ if(!h.some(x=>Math.abs(x[0]-t)<20)){ h.push([Math.round(t),+val.toFixed(2)]); h.sort((a,b)=>a[0]-b[0]); } } else if(!l||t-l[0]>=30) h.push([Math.round(t),+val.toFixed(2)]); if(h.length>90) h.splice(0,h.length-90);
-  if(Date.now()-TR.saved>20000){ TR.saved=Date.now(); try{ const n=Date.now()/1000, o={}; Object.keys(TR.h).forEach(k=>{ const v=TR.h[k].filter(x=>n-x[0]<3600); if(v.length) o[k]=v.slice(-40); else delete TR.h[k]; }); localStorage.setItem('ls.trend',JSON.stringify(o)); }catch(e){} } }
+  if(Date.now()-TR.saved>20000){ TR.saved=Date.now(); try{ const n=Date.now()/1000, o={}; Object.keys(TR.h).forEach(k=>{ const v=TR.h[k].filter(x=>n-x[0]<3600); if(v.length) o[k]=v.slice(-40); else delete TR.h[k]; }); localStorage.setItem('ls.trend2',JSON.stringify(o)); }catch(e){} } }
 function trRead(key,val,sp,base){
   if(val==null||!isFinite(val)) return null; const t=Date.now()/1000, win=TR.win[sp]||TR.win.def, h=(TR.h[key]||[]).filter(x=>t-x[0]<=win*2.5), min=TR.min[sp]||1.5; let ref=null;
   h.forEach(x=>{ if(t-x[0]>=win) ref=x; }); if(!ref&&h.length&&t-h[0][0]>=120) ref=h[0];
