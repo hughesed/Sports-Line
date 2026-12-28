@@ -439,11 +439,16 @@ def live_lines(ev, mks):
         ou = _ou(m, rs); team = None
         n = _norm(nm)
         if ou:
+            nick = lambda t: re.search(r"\b" + re.escape((t or "?").split()[-1]) + r"\b", nm, re.I) is not None          # "3rd Quarter MIN Timberwolves Total Pts"
             h, a = _norm(ev["homeName"]) in n, _norm(ev["awayName"]) in n
+            if h == a: h, a = nick(ev["homeName"]), nick(ev["awayName"])
             if h != a: team = "home" if h else "away"
             elif re.search(r"\bhome\b", nm, re.I): team = "home"
             elif re.search(r"\baway\b", nm, re.I): team = "away"
-            if not re.search(r"total|points|over", nm, re.I): missed.append(nm); continue
+            rest = re.sub(r"(1st|2nd|3rd|4th|first|second|third|fourth)|half|quarter|qtr|total|points|pts|over|under|game|goals|runs|[^a-z]", "", nm.lower())
+            if not re.search(r"total|points|pts|over", nm, re.I) or (team is None and rest):          # a name with words left over is about something else, never the period's own total
+                if sg != "game": missed.append(nm)
+                continue
             if sg == "game":
                 if team: ev.setdefault("tt", {}).setdefault(team, ou)
                 elif not M.get("total") and re.search(r"^(total|game total|total points|over/under)", nm, re.I): M["total"] = ou

@@ -12,7 +12,7 @@ def markets(A, H):
         m("6", "X", "4th Quarter Moneyline", [r(A, 102), r(H, -124)]), m("7", "X", "4th Quarter Total", [r("Over 55.5", -108), r("Under 55.5", -114)]),
         m("8", "X", "4th Quarter Spread", [r(A + " +1.5", -115), r(H + " -1.5", -105)]), m("9", "X", "4th Quarter Race To 20 Points", [r(A, 110), r(H, -140), r("Neither", 5000)]),
         m("10", "X", "Race To 15 Points - 4th Quarter", [r(A, 105), r(H, -135)]), m("11", "X", A + " 4th Quarter Total Points", [r("Over", -110, 27.5), r("Under", -110, 27.5)]),
-        m("12", "X", "4th Quarter Winner (3-Way)", [r(A, 115), r("Tie", 1600), r(H, -115)]), m("13", "X", "4th Quarter Total Odd/Even", [r("Odd", -110), r("Even", -110)]),
+        m("17", "X", "4th Quarter DEN Nuggets Total Pts", [r("Over", -110, 28.5), r("Under", -110, 28.5)]), m("18", "X", "2nd Quarter Mystery Total Points", [r("Over", -110, 9.5), r("Under", -110, 9.5)]), m("12", "X", "4th Quarter Winner (3-Way)", [r(A, 115), r("Tie", 1600), r(H, -115)]), m("13", "X", "4th Quarter Total Odd/Even", [r("Odd", -110), r("Even", -110)]),
         m("14", "X", "Pascal Siakam - 4th Quarter Points", [r("Over", -110, 5.5), r("Under", -110, 5.5)]), m("15", "X", "3rd Quarter Spread", [r(A, -110, 1.5), r(H, -110, -1.5)], "SUSPENDED"),
         m("16", "X", "Pascal Siakam - Points", [r("Pascal Siakam Over", -110, 20.5), r("Pascal Siakam Under", -110, 20.5)])]
 A, H = "Indiana Pacers", "Denver Nuggets"
@@ -35,6 +35,7 @@ if __name__ == "__main__":
         check(fd(p["q4"]["total"]["under"]) ["line"] == 55.5 and fd(p["q4"]["spread"]["home"])["line"] == -1.5 and fd(p["q4"]["ml"]["home"])["odds"] == -124, "4th quarter: line read from the runner's name, 3-way winner not mixed in")
         check(set(p["q4"]["race"]) == {"15", "20"} and fd(p["q4"]["race"]["20"]["away"])["odds"] == 110, "race to 15 and 20 in the 4th quarter")
         check(fd(p["q4"]["tt"]["away"]["over"])["line"] == 27.5, "team total of the quarter")
+        check(fd(p["q4"]["tt"]["home"]["over"])["line"] == 28.5 and "q2" not in p, "team total by nickname; a total with unknown words is not taken for the period total")
         check("q3" not in p, "a suspended market is left out"); check(e["props"] == [] and fd(p["q4"]["total"]["over"])["line"] != 5.5, "no player props")
         fdapi._event = lambda *a: (_ for _ in ()).throw(RuntimeError("HTTP 500"))
         st, n = fdapi.refresh_live("x", o, [g], NOW + datetime.timedelta(minutes=10)); check(n == 0 and len(json.load(open(o))["events"]) == 1, "a failed pull keeps the last lines: " + st)

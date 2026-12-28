@@ -1497,7 +1497,7 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="e47d24754d">
+<body data-build="63efec07a0">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -9408,7 +9408,7 @@ function glMarkets(D,seg){
   const races=D.P.ev==='bb'?(seg[0]==='q'?[15,20]:[]):(seg==='game'?[10,15,20]:[]);
   races.forEach(X=>{ const fd=B.race[X]||B.race[String(X)]||{}, first=glFirst(D,seg,X), q=first?null:gmRace(D.P,r.rest,r.sc.h,r.sc.a,X);
     out.push({k:'race'+X,race:X,name:'Race to '+X,first:first,none:q?q.none:0,cells:first?[]:[cell(A.abbr+' first',q.away,pr(fd.away),true,null),cell(H.abbr+' first',q.home,pr(fd.home),true,null)]}); });
-  if(seg==='game'||seg[0]==='h') ['away','home'].forEach(side=>{ const tt=B.tt[side]||{}, o=pr(tt.over), u=pr(tt.under), t=g.teams[side], L=glLine(g,seg,'tt'+side,o&&o.line,glHalf(side==='home'?r.h:r.a)), use=L.src==='fd', p=r.team(side,L.v);
+  if(seg==='game'||seg[0]==='h'||B.tt.home||B.tt.away) ['away','home'].forEach(side=>{ const tt=B.tt[side]||{}, o=pr(tt.over), u=pr(tt.under), t=g.teams[side], L=glLine(g,seg,'tt'+side,o&&o.line,glHalf(side==='home'?r.h:r.a)), use=L.src==='fd', p=r.team(side,L.v);
     out.push({k:'tt'+side,name:t.abbr+' points',line:L,cells:[cell('Over '+L.v,p,o,use,'fl:'+g.id+':tt:'+side+':over:'+L.v),cell('Under '+L.v,1-p,u,use,'fl:'+g.id+':tt:'+side+':under:'+L.v)]}); });
   return out;
 }
