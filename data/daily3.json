@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T16:30:02Z",
+ "updatedAt": "2026-12-28T17:06:12Z",
  "rules": "Three researched 3-leg parlay slips a day, posted about 11 AM ET after about 40 minutes of research (ESPN injury reports and game logs, team and beat-writer news, goalies and weather, matchups, line movement, FanDuel's prices from the app's odds feed). Each leg comes from a different game, uses a real FanDuel line, and our estimated chance has to beat FanDuel's implied chance. No props on players whose role is still settling (new team, just back from injury, minutes changing), and no sides or totals that hinge on a questionable player. Each leg's reasons start with the one fact or proven segment FanDuel's price has not caught; a player's hit rate in his game log, or a moneyline that looks cheap next to the spread, is support, not the edge, and a bet type only counts as a proven segment while it is still beating FanDuel over the last week. A 10 AM review session spends about 20 minutes grading yesterday's slips, finding out why each leg won or lost, and updating the rules. Practice only.",
  "days": [
   {
@@ -15,8 +15,116 @@
     "parlay": {
      "units": 1
     },
-    "note": "No slip today: only one NBA 3-pointer over passed, and it is on the Overs & Unders tab (James Harden 3+, plus money). Real ESPN logs struck the -250..-176 options: Jayson Tatum 3+ (-210) 16 of 29, Ja'Kobe Walter 2+ (-194) 15 of 27, Ayo Dosunmu 2+ (-200) 18 of 32, Paul George 3+ (-215) and LaMelo Ball 3+ (-245) at about 2 threes a game over the last 20. Will Richard 1+ (-205) is out by the role rule (Curry, Green, Horford and Melton all out tonight). Plus-money options: Devin Booker 3+ 8 of 27, Collin Gillespie 3+ 11 of 26 and just back from an absence. That band (-250..-176) is -2.7% over the last 7 days on 112 bot legs, so each needed a fresh fact; none had one.",
-    "picks": []
+    "note": "Rebuilt at 17:00 UTC after Eddie's message: 3-pointer legs can go as short as -430, mostly 2+ threes, as many players as needed, slip +200 or better. Only three legs passed the real logs: Harden 2+ (27 of 30), Mitchell 2+ (25 of 31) and Podziemski (2+ in 24 of 28, 3+ in 18 of 28). The three 2+ legs only make about +120, so Podziemski is at 3+ to reach +200. Struck: Paul George 2+ and Tatum 2+ (-770, -720, shorter than -430), Jamal Murray 2+ (-480, 21 of 29), Derrick White 2+ (-310, 14 of 23), Sam Merrill 2+ (-295, 8 of 17), Devin Booker 2+ (-280, 19 of 27), Immanuel Quickley 2+ (-400, 17 of 24), Michael Porter Jr. 2+ (traded to New Orleans about a week ago, under 10 games), Collin Gillespie (just back), Christian Braun 1+ (-350, 22 of 28). Watch: over 30 days the bot's 3PM overs at -430..-251 hit 72% vs 77% implied (-5.9% on 580 legs), so short 3PM legs need a real log edge.",
+    "picks": [
+     {
+      "line": 1.5,
+      "result": null,
+      "final": null,
+      "rank": 1,
+      "league": "nba",
+      "game": "CLE @ BOS",
+      "gid": "401910208",
+      "start": "2026-12-29T01:00:00Z",
+      "bet": "James Harden 2+ made threes",
+      "market": "prop",
+      "odds": -295,
+      "prob": 0.84,
+      "conf": "high",
+      "why": [
+       "Real ESPN log: 2+ threes in 27 of 30 games and 18 of his last 20 (only misses: 1, 1, 1); about 7.5 attempts a game",
+       "Second night of back-to-backs this month: 3 (Dec 21) and 4 (Dec 16); he played 36 min Sunday and took 8 threes",
+       "Not on Cleveland's injury report (only Tyson and Tomlin out), so he and Mitchell carry the creation",
+       "FanDuel -295 = 74.7%; we have 84% (+9.3) after taking points off for Boston's No. 2 defense and the back-to-back"
+      ],
+      "risk": "Cleveland is a 10.5-pt underdog on a back-to-back against a rested Boston team that has won 11 straight; a blowout could cut his fourth-quarter minutes. He is 37.",
+      "sources": [
+       {
+        "t": "ESPN: Harden game log",
+        "u": "https://www.espn.com/nba/player/gamelog/_/id/3992"
+       },
+       {
+        "t": "Digest Sports: Cavs-Wizards box (Dec 27)",
+        "u": "https://digestsports.com/nba/games/wizards-vs-cavaliers-2026-12-27/"
+       },
+       {
+        "t": "ESPN: Cavaliers injuries",
+        "u": "https://www.espn.com/nba/team/injuries/_/name/cle"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204414731&selectionId=3910853"
+     },
+     {
+      "line": 1.5,
+      "result": null,
+      "final": null,
+      "rank": 2,
+      "league": "nba",
+      "game": "CLE @ BOS",
+      "gid": "401910208",
+      "start": "2026-12-29T01:00:00Z",
+      "bet": "Donovan Mitchell 2+ made threes",
+      "market": "prop",
+      "odds": -400,
+      "prob": 0.82,
+      "conf": "medium",
+      "why": [
+       "Real ESPN log: 2+ threes in 25 of 31 games and 11 of 12 in December (5 of 12 Sunday vs Washington)",
+       "Takes 6-13 threes a night (at least 5 attempts in 27 of 31 games), Cleveland's lead scorer with Tyson out",
+       "Eddie's pick (screenshot, Dec 28), same game as Harden: both need Cleveland's shooting volume, so the two legs move together",
+       "FanDuel -400 = 80.0%; we have 82% (+2.0, the edge floor for legs shorter than -250)"
+      ],
+      "risk": "Same back-to-back, same Boston defense and same blowout risk as the Harden leg. His November was 9 of 13.",
+      "sources": [
+       {
+        "t": "ESPN: Mitchell game log",
+        "u": "https://www.espn.com/nba/player/gamelog/_/id/3908809/donovan-mitchell"
+       },
+       {
+        "t": "Predictem: Cavaliers at Celtics",
+        "u": "https://www.predictem.com/nba/cavaliers-at-celtics-nba-prediction-odds-pick-for-dec-28/"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204414731&selectionId=14921442"
+     },
+     {
+      "line": 2.5,
+      "result": null,
+      "final": null,
+      "rank": 3,
+      "league": "nba",
+      "game": "GS @ PHX",
+      "gid": "401910209",
+      "start": "2026-12-29T02:00:00Z",
+      "bet": "Brandin Podziemski 3+ made threes",
+      "market": "prop",
+      "odds": -106,
+      "prob": 0.6,
+      "conf": "medium",
+      "why": [
+       "Fresh fact (Monday 10 AM report): Golden State is without Stephen Curry (hyperextended knee, MRI), Draymond Green, Al Horford and De'Anthony Melton on the back-to-back, so Podziemski is the top shooter left",
+       "In the Dec 23 game Curry missed, he hit 7 of 9 threes; 3+ in 18 of 28 games this season (64%), 33-37 min a night",
+       "3+ rung, not 2+ (24 of 28): the three 2+ legs only make about +120, and Eddie asked for +200 or better",
+       "FanDuel -106 = 51.5%; we have 60% (+8.5)"
+      ],
+      "risk": "Phoenix is a 9.5-pt favorite against a short-handed team, so a blowout could end his night early; with no Curry or Green he will also see Phoenix's best perimeter defender. The playbook's role rule would normally strike a player whose teammates are newly out; kept because his minutes go up, not down, and Eddie picked him.",
+      "sources": [
+       {
+        "t": "ESPN: Podziemski game log",
+        "u": "https://africa.espn.com/nba/player/gamelog/_/id/4709138"
+       },
+       {
+        "t": "NBA.com: Curry out vs Suns",
+        "u": "https://www.nba.com/news/warriors-stephen-curry-to-get-mri-on-right-knee-will-miss-game-vs-suns"
+       },
+       {
+        "t": "Hot Takes: Warriors and Raptors injury report",
+        "u": "https://hottakes.com/articles/nba-injury-report-raptors-and-warriors-are-fielding-g-league-rosters-ton-cbd9e2d1-4f14-4bee-a6ae-96691621f558"
+       }
+      ],
+      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=726.204410175&selectionId=52263972"
+     }
+    ]
    },
    "ou": {
     "parlay": {
@@ -1252,7 +1360,7 @@
  ],
  "rulesBy": {
   "ml": "Daily 3 (since Dec 26): moneyline only, three teams. Each leg priced -300 or longer (favorite or underdog, whichever is the best option), our chance at least 2 pts above FanDuel's implied (capped at 80%), at most two legs from one league. Skip any line that already moved toward our side by 3+ spread points in football, 2+ in the NBA, or 6+ pts of implied chance. The edge must be a named fact the price has not caught (not just the moneyline looking cheap next to the spread); legs at -201 to -300 need fresh news from the last 48 hours.",
-  "threes": "3 Pointers: NBA made-threes overs priced -250 to -176 (or plus money, at most one plus-money leg; nothing from -175 to -101, where 3PM overs have lost to FanDuel), edge of at least 4 pts (chance capped at 75%), with the player's real game log checked, his role settled, and the edge named first.",
+  "threes": "3 Pointers (Eddie, Dec 28): NBA made-threes overs, mostly 2+ threes, any leg from -430 to +150 (at most one plus-money leg), as many players as needed (more than one per game allowed), and the slip pays +200 or better. Every leg's real game log must beat its price: edge of at least 2 pts on legs shorter than -250 (chance capped at 88%), 4 pts otherwise (capped at 75%). Role settled, not questionable, edge named first.",
   "ou": "Overs & Unders: any over or under, game totals or player props, -250 to +150 per leg, edge of at least 4 pts (capped at 75%), at most two legs from one league, from bet types that have beaten FanDuel's price and are still beating it over the last 7 days at that price; same-morning weather for outdoor football. Each leg names the fact or winning segment the price has missed; a game-log hit rate alone is not an edge. No over on a player who missed a practice this week with a new injury and whose snaps or minutes just dropped."
  }
 }
