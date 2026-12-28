@@ -337,6 +337,10 @@ def main():
     except Exception as ex:
         live_status = f"error: {type(ex).__name__}"[:60]
     log(f"  odds live: {live_status}")
+    try:      # world games in play: the history of each live total, for the up / down / steady tag on the Live tab
+        import intl
+        log(f"  world games: {intl.refresh(f'{DATA}/intl.json')}")
+    except Exception as ex: log(f"  world games: error {type(ex).__name__}")
 
     # ---------------------------------------------------------------- social: battle data file, uploads, wait for the background work
     social_info = runner.finish(((T0 + deadline + 3) - time.time()) if deadline else 90)

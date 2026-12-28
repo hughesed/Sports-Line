@@ -74,6 +74,7 @@ const HID={n:0};
 function liveBtn(tok,title){
   const l=legFor(tok); if(!l) return '';
   const on=inSlip(tok);
+  if(l.closed&&!on) return '';                 // a closed market is left out, not grayed out
   if(!S.lvAll&&!on&&!l.closed&&l.p<LIVE_P){ HID.n++; return ''; }
   return '<button class="leg'+(on?' on':'')+'" data-act="leg" data-tok="'+esc(tok)+'" aria-pressed="'+on+'"'+((l.closed&&!on)?' disabled':'')+'><span class="t">'+esc(title)+'</span><span class="pr">'+(l.closed?'closed':fo(l.price)+' · '+pct(l.p))+'</span></button>';
 }

@@ -18,8 +18,7 @@
 .srv{font-style:normal;font-size:8px;color:var(--over);vertical-align:2px}
 .ils{flex:none;display:flex;gap:3px;align-items:baseline}.ilp{min-width:16px;text-align:center;font-size:13px;color:var(--muted)}.ilp.big{font-size:17px;font-weight:800;color:var(--ink)}.ilp.now{color:var(--accent);font-weight:700;min-width:19px}
 .ilo{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:42px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);font-size:12px;line-height:1.25}
-.ilo i{font-style:normal;font-weight:700}.ilo b{font-weight:600;color:var(--accent);font-size:12px}.ilo.off b{color:var(--muted)}
-.ilf{font-size:12px;color:var(--muted)}.ilf b{color:var(--ink)}
+.ilo i{font-style:normal;font-weight:700}.ilo b{font-weight:600;color:var(--accent);font-size:12px}
 .game.op>.ilh{border-bottom:1px solid var(--line)}
 .ilb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:14px}
 .ilscore{color:var(--muted);line-height:1.5}
@@ -29,7 +28,7 @@
 .ilcs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ilcs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.ilcs.n1{grid-template-columns:1fr}
 .ilc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;align-items:center;min-height:46px;padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .ilc .l{grid-column:1/-1;font-size:12px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}.ilc b{font-size:15px;font-weight:800}.ilc .p{font-size:12px;color:var(--accent);text-align:right}
-.ilc.lead{border-color:var(--over);background:var(--over-soft)}.ilc.lead b{color:var(--over)}.ilc.off{opacity:.65}.ilc.off .p{color:var(--muted)}
+.ilc.lead{border-color:var(--over);background:var(--over-soft)}.ilc.lead b{color:var(--over)}
 .ilcs.n3 .ilc{grid-template-columns:1fr;padding:6px 7px}.ilcs.n3 .ilc .p{text-align:left}
 .ilmore>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);min-height:32px;display:flex;align-items:center}.ilmore .ilcs{margin-bottom:6px}
 .ilnote{border-top:1px solid var(--line);padding-top:10px}
@@ -37,3 +36,7 @@
 .game.il.islive{border-color:var(--line);box-shadow:var(--shadow);animation:none;outline:0}
 .ilv .livedot{flex:none;width:8px;height:8px;box-shadow:none;animation:none}
 .ilt:has(.ilp.now) .iln{font-size:13px;letter-spacing:-.01em}.ilt:has(.ilp.now) .ils{gap:1px}
+.ilf{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;font-size:12px;color:var(--muted)}.ilf b{color:var(--ink)}
+.trt{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
+.trt.up{background:var(--over-soft);color:var(--over)}.trt.down{background:var(--under-soft);color:var(--under)}.trn{font-size:11px;color:var(--muted)}
+.ilo b.chance{color:var(--ink)}
