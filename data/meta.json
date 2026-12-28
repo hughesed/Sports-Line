@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "runNumber": 7113,
+ "runNumber": 7114,
  "deadlineHit": false,
- "generatedAt": "2026-12-28T01:05:16Z",
- "generatedAtET": "Sun Dec 27, 8:05 PM ET",
+ "generatedAt": "2026-12-28T01:15:20Z",
+ "generatedAtET": "Sun Dec 27, 8:15 PM ET",
  "today": "2026-12-27",
- "lastRunAt": "2026-12-28T01:05:16Z",
+ "lastRunAt": "2026-12-28T01:15:20Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
   "nfl": {
    "status": "ok",
-   "games": 4,
+   "games": 2,
    "playerLevel": 2,
    "teamLevel": 0,
-   "carried": 2,
+   "carried": 0,
    "error": null,
    "newFinals": 0,
    "storeGames": 523,
@@ -45,9 +45,9 @@
   "nba": {
    "status": "ok",
    "games": 11,
-   "playerLevel": 4,
+   "playerLevel": 3,
    "teamLevel": 0,
-   "carried": 7,
+   "carried": 8,
    "error": null,
    "newFinals": 0,
    "storeGames": 3098,
@@ -104,8 +104,8 @@
   }
  },
  "counts": {
-  "slate": 38,
-  "playerCards": 30,
+  "slate": 36,
+  "playerCards": 28,
   "teamCards": 8,
   "window": 1881,
   "sched": 316,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 3.5,
+  "seconds": 3.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 859,
    "nhl": 32
   },
-  "gamesUploaded": 7,
+  "gamesUploaded": 8,
+  "simTeamsUploaded": 1243,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 466 graded",
- "propBot": "ok: 56403 legs graded in 21 days (0 this run), 3712 waiting; researched 152 players, moved 61, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 56403 legs graded in 21 days (0 this run), 3728 waiting; researched 153 players, moved 61, kept out 1; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 04:25Z after 22 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "kept (odds feed backing off until 04:25Z)",
- "fanduel": "ok: FanDuel lines on 16 cards, 475 player stats, FanDuel-only players on 0 cards; not in the feed (6): PHI@LAC, UVA@CLEM, ECU@SC, OKST@CLEM, SYR@FSU, NCSU@MIA",
- "fanduelDirect": "ok: 15 games, 755 player markets; errors: URLError: <urlopen error [Errno 104] Connection reset by peer>; main lines of 73 games on the league pages (19 FanDuel games in odds.json, pulled 2026-12-28T01:05:16Z; 3s)",
- "espnXref": "ok: 4 FanDuel players added from ESPN rosters on 1 cards {'nfl': 4}; 7 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
- "fanduelClosing": "ok: 24 closing prices updated (50 upcoming games checked); past days: FanDuel prices on 1301 of 1881 games",
+ "fanduel": "ok: FanDuel lines on 16 cards, 476 player stats, FanDuel-only players on 0 cards; not in the feed (6): PHI@LAC, UVA@CLEM, ECU@SC, OKST@CLEM, SYR@FSU, NCSU@MIA",
+ "fanduelDirect": "ok: 15 games, 638 player markets; main lines of 70 games on the league pages (17 FanDuel games in odds.json, pulled 2026-12-28T01:15:20Z; 4s)",
+ "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 2 cards {'nfl': 4, 'nba': 1}; 10 stats from game logs, 0 from FanDuel's price only; 3 not on either ESPN roster",
+ "fanduelClosing": "ok: 23 closing prices updated (50 upcoming games checked); past days: FanDuel prices on 1301 of 1881 games",
  "finals": "ok: 295 finals for the page (170 with box scores), 0 new this run, 6 ended games waiting",
  "oversUnders": "ok: 308 games on file, 0 legs graded this run, record 666-282, 77 pending",
  "errors": [],
- "requests": 525,
+ "requests": 500,
  "failedRequests": 7,
  "retries": 7,
- "seconds": 36.8
+ "seconds": 33.8
 }
