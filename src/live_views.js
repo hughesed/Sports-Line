@@ -159,7 +159,7 @@ function toast(msg){ S.flash=msg; renderBank(); }
 document.addEventListener('click',function(e){
   const t=e.target.closest('[data-act]'); if(!t) return;
   const act=t.getAttribute('data-act'); const gid=t.getAttribute('data-gid');
-  if(act==='view'){ S.view=t.getAttribute('data-k'); const fg=(S.view==='live'&&gid&&G[gid])?gid:''; if(fg){ const gg=G[fg]; if(S.league!=='all'&&(gg.key||gg.lg)!==S.league) S.league='all'; } render(); if(fg) liveGoto(fg); else window.scrollTo(0,0); return; }
+  if(act==='view'){ S.view=t.getAttribute('data-k'); const fg=(S.view==='live'&&gid&&G[gid])?gid:''; if(fg){ const gg=G[fg]; if(S.league!=='all'&&(gg.key||gg.lg)!==S.league) S.league='all'; if(IL.f!=='all'&&IL.f!=='us') IL.f='all'; IL.us[fg]=true; } render(); if(fg) liveGoto(fg); else window.scrollTo(0,0); return; }
   if(act==='fs'){ openFS(t.getAttribute('data-g')); return; }
   if(act==='fsclose'){ closeFS(); return; }
   if(act==='snd'){ fsToggleSound(); return; }

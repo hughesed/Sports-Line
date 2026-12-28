@@ -42,7 +42,7 @@ def main():
                 left = pl - el % pl; per = int(el // pl) + 1
                 pg.evaluate("""([gid,k,rows,h,a,per,clk])=>{ const L=window.__LS; L.lf.feedIn(gid,{t:Date.now(),st:{s:'in',per:per,clk:clk,det:clk+' - Q'+per},hs:h,as:a,plays:[],p:{},tl:L.gl.timeline(k,rows)}); }""", [gid, k, rows, h, a, per, f"{int(left // 60)}:{int(left % 60):02d}"])
                 pg.wait_for_timeout(300); home = pg.evaluate("id=>{const e=document.querySelector('#game-'+id+' .llou');return e?e.innerText:''}", gid); check(f"{k}: home card shows where the total is heading", "projected total" in home.lower(), home)
-                pg.locator('.bnav [data-k="live"]').click(); pg.wait_for_timeout(500); card = pg.locator(f"#lv-ou-{gid}"); txt = card.inner_text()
+                pg.locator('.bnav [data-k="live"]').click(); pg.wait_for_timeout(500); op = pg.locator(f'#live-{gid} .ilh[aria-expanded="false"]'); (op.click() if op.count() else None); pg.wait_for_timeout(300); card = pg.locator(f"#lv-ou-{gid}"); txt = card.inner_text()
                 check(f"{k}: trend word", any(w in txt for w in ("Trending up", "Trending down", "Holding steady")), txt)
                 check(f"{k}: no player props on the live card", "player prop" not in pg.locator(f"#live-{gid}").inner_text().lower())
                 R = pg.evaluate("id=>{const D=__LS.gl.build(id);return {segs:D.segs,tl:D.tl.length,sums:D.segs.map(s=>{const m=__LS.gl.markets(id,s);return m.filter(x=>x.cells.length).map(x=>x.cells[0].p+x.cells[1].p+(x.none||0));})}}", gid)

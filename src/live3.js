@@ -447,11 +447,11 @@ function statusHtml(){
   if(FS.conn==='nodb') return '<div class="livenote">The live feed comes through the page\'s shared database, which is not available in this view. Open the page signed in to claude.ai to see live games.</div>';
   if(FS.conn==='err') return '<div class="livenote">The live feed could not connect'+(FS.err?' ('+esc(FS.err)+')':'')+'.</div>';
   const n=Object.keys(FEED).length;
-  if(!n&&FS.conn==='idle') return '<div class="livenote"><i class="livedot dim"></i> <b>No games live right now.</b> The live feed starts by itself about 20 minutes before the next kickoff on the slate.</div>';
+  if(!n&&FS.conn==='idle') return '<div class="livenote"><i class="livedot dim"></i> <b>No US games live right now.</b> Their live feed starts by itself about 20 minutes before the next kickoff on the slate.</div>';
   if(!n) return '<div class="livenote"><i class="livedot dim"></i> Connecting to the ESPN feed…</div>';
   const live=DATA.games.filter(g=>isLive(g.id)).length;
   const age=Math.round((Date.now()-FS.last)/1000);
-  return '<div class="livenote"><i class="livedot'+(live?'':' dim')+'"></i> <b>'+(live?live+' game'+(live>1?'s':'')+' live now':'No games live right now')+'.</b> Scores, plays and stats come from ESPN and reach this page about every 30–60 seconds. Win chances and prices below recalculate on every update. Plays replay in order, so the picture can run a little behind the scoreboard.</div>';
+  return '<div class="livenote"><i class="livedot'+(live?'':' dim')+'"></i> <b>'+(live?live+' US game'+(live>1?'s':'')+' live now':'No US games live right now')+'.</b> Scores, plays and stats come from ESPN and reach this page about every 30–60 seconds. Win chances and prices below recalculate on every update. Plays replay in order, so the picture can run a little behind the scoreboard.</div>';
 }
 function boardHtml(g){
   const f=FEED[g.id], a=g.teams.away,h=g.teams.home; const st=stateOf(g); const live=f&&f.st.s==='in';
@@ -493,11 +493,11 @@ function logHtml(g){
   }).join('');
   return '<h3>Play-by-play <span class="hint">'+(V.queue.length?V.queue.length+' more to replay':'live')+'</span></h3><div class="feed2">'+(rows||'<div class="small muted">No plays yet.</div>')+'</div>';
 }
+/* closed: teams, points, spread, total, moneyline and the projected total (lvTop, intl.js). Tapped open: everything else */
 function liveCard(g){
-  const a=g.teams.away,h=g.teams.home; const f=FEED[g.id]; const started=f&&f.st.s!=='pre';
-  const hs='<div class="ghead"><div class="meta"><span class="lg">'+esc(g.league)+'</span>'+liveBadge(g.id)+'<span>'+esc(g.startDate)+' · '+esc(g.start)+'</span><span>'+esc(g.venue)+'</span></div>'+
-    '<div class="matchup"><div class="team">'+chipOf(a)+'<div class="tn"><div class="n">'+esc(a.short)+'</div><div class="r">'+esc(a.record)+'</div></div></div><span class="at">at</span><div class="team" style="flex-direction:row-reverse;text-align:right">'+chipOf(h)+'<div class="tn"><div class="n">'+esc(h.short)+'</div><div class="r">'+esc(h.record)+'</div></div></div></div></div>';
-  return '<article class="game'+(isLive(g.id)?' islive':'')+'" id="live-'+g.id+'">'+hs+'<div class="sec" id="lv-board-'+g.id+'">'+boardHtml(g)+'</div>'+
+  const f=FEED[g.id]; const started=f&&f.st.s!=='pre', open=!!IL.us[g.id];
+  const top='<article class="game il'+(isLive(g.id)?' islive':'')+(open?' op':'')+'" id="live-'+g.id+'">'+lvTop(g); if(!open) return top+'</article>';
+  return top+'<div class="sec" id="lv-board-'+g.id+'">'+boardHtml(g)+'</div>'+
     (typeof lfHtml==='function'?'<div class="sec ousec" id="lv-ou-'+g.id+'">'+lfHtml(g)+'</div>':'')+
     (started?'<div class="sec" id="lv-viz-'+g.id+'"><h3>Live field <span class="hint">replays each new play</span></h3>'+(FSV.gid===g.id?'<div class="small muted">Playing in full screen.</div>':vizHtml(g))+'</div><div class="sec" id="lv-wp-'+g.id+'">'+wpChartHtml(g)+'</div><div class="sec" id="lv-log-'+g.id+'">'+logHtml(g)+'</div>':'')+
     '<div class="sec" id="lv-best-'+g.id+'">'+bestHtml(g)+'</div><div class="sec" id="lv-mk-'+g.id+'">'+marketsHtml(g)+'</div></article>';
@@ -506,12 +506,16 @@ function liveCardSafe(g){ try{ return liveCard(g); }catch(e){ try{ console.warn(
 function liveView(){
   const order={in:0,pre:1,post:2};
   const gs=DATA.games.filter(g=>S.league==='all'||(g.key||g.lg)===S.league).slice().sort((x,y)=>(order[(FEED[x.id]||{st:{s:'pre'}}).st.s]||0)-(order[(FEED[y.id]||{st:{s:'pre'}}).st.s]||0));
-  return '<div id="lv-status">'+statusHtml()+'</div>'+gs.map(liveCardSafe).join('');
+  /* US games in play, then the world games (intl.js), then the slate games that are not on yet or are over */
+  const usOff=S.league==='all'&&IL.f!=='all'&&IL.f!=='us', on=gs.filter(g=>isLive(g.id)), rest=gs.filter(g=>!isLive(g.id)); IL.sig=''; setTimeout(ilPull,0);
+  return '<div id="lv-status">'+statusHtml()+'</div><div class="ilchips" id="il-chips" role="group" aria-label="Sport">'+ilChips()+'</div>'+(usOff?'':on.map(liveCardSafe).join(''))+'<div id="il-list">'+ilList()+'</div>'+
+    (usOff||!rest.length?'':'<h3 class="ilsp">US games <span class="hint">later today and finished</span></h3>'+rest.map(liveCardSafe).join(''));
 }
 const RF=(id,html)=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; };
 function refreshLive(gid,full){
   if(S.view!=='live') return; if(S.pressing){ S.pendingLive[gid]=2; return; }
   const g=G[gid]; if(!E('live-'+gid)) return;
+  lvRetop(gid); if(!IL.us[gid]){ RF('lv-status',statusHtml()); const c=E('live-'+gid); if(c) c.classList.toggle('islive',isLive(gid)); fsRefresh(g); return; }
   RF('lv-board-'+gid,boardHtml(g)); RF('lv-wp-'+gid,wpChartHtml(g)); RF('lv-status',statusHtml());
   RF('lv-best-'+gid,bestHtml(g)); RF('lv-mk-'+gid,marketsHtml(g)); if(typeof lfHtml==='function') RF('lv-ou-'+gid,lfHtml(g));
   const art=E('live-'+gid); if(art) art.classList.toggle('islive',isLive(gid));
