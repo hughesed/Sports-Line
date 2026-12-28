@@ -281,3 +281,5 @@ document.addEventListener('click',function(e){ const t=e.target.closest&&e.targe
   if(IL.open[id]){ delete IL.open[id]; delete IL.det[id]; } else { IL.open[id]=Date.now(); ilDetail(id); } ilPaint(); },true);
 document.addEventListener('toggle',function(e){ const t=e.target; if(t&&t.classList&&t.classList.contains('ilmore')) IL.more[t.getAttribute('data-k')]=t.open; },true);
 try{ if(window.__LS) window.__LS.il={IL:IL,event:ilEvent,markets:ilMarkets,model:ilModel,ttGame:ilTTGame,ttMatch:ilTTMatch,ttRace:ilTTRace,goalRace:ilGoalRace,goals:ilGoals,setOdds:ilSetOdds,paint:ilPaint,pull:ilPull}; }catch(e){}
+/* a link that opens straight on the Live tab, with a sport if wanted: .../#live or .../#live=tennis */
+try{ const m=/^#live(?:=(\w+))?$/.exec(location.hash); if(m){ S.view='live'; if(m[1]&&(m[1]==='us'||IL_SP.some(s=>s[0]===m[1]))) IL.f=m[1]; } }catch(e){}
