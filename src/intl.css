@@ -40,3 +40,10 @@
 .trt{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
 .trt.up{background:var(--over-soft);color:var(--over)}.trt.down{background:var(--under-soft);color:var(--under)}.trn{font-size:11px;color:var(--muted)}
 .ilo b.chance{color:var(--ink)}
+/* tennis: full name on top, points and sets under it */
+.iltours{margin-top:0}.iltours button{min-height:40px;font-size:12px}.iltour{margin:4px 0 -2px;font-size:13px;font-weight:800;color:var(--muted)}
+.ilt.tn{flex-direction:column;align-items:flex-start;gap:2px}.ilt.tn .iln{flex:none;max-width:100%;font-size:13px}.ilg .ilr .ilt.tn .ils,.ilsh{display:flex;gap:4px;justify-content:flex-start}
+.ilt.tn .ilp,.ilsh .ilp{min-width:18px;text-align:center;font-size:14px}.ilt.tn .ilp.now,.ilsh .ilp.now{min-width:26px;text-align:left}.ilsh .ilp{font-size:11px;font-weight:600}.ilt.tn .srv{margin-right:2px}.ilsh .ilp.now{color:var(--muted)}
+.ilt.tn .ilp.cur,.ilt.tn .ilp.won{color:var(--ink);font-weight:800}
+.ildk{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+@media (max-width:359px){.ilg .ilr .ilt.tn .ils,.ilsh{gap:0}.ilt.tn .ilp,.ilsh .ilp{min-width:12px;font-size:12px}.ilsh .ilp{font-size:10px}.ilt.tn .ilp.now,.ilsh .ilp.now{min-width:19px}}

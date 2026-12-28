@@ -172,20 +172,27 @@ const ilOther=(m,c)=>{ if(!m||!c||c.o!=null||m.cells.length!==2) return null; co
 function ilPts(ev,s){
   if(!ev.sets) return '<span class="ilp big">'+ev.sc[s]+'</span>'; const S=ev.sets, raw=s==='h'?ev.sc.rh:ev.sc.ra;
   return '<span class="ilp big" title="'+(ev.sp==='tennis'?'Sets':'Games')+' won">'+S[s]+'</span>'+(S.g?'<span class="ilp" title="Games in this set">'+S.g[s==='h'?0:1]+'</span>':'')+'<span class="ilp now" title="Points now">'+esc(raw===''?'0':raw)+'</span>'; }
+/* tennis, the way the books list it: points now, then the games of every set so far */
+const ilSetCols=ev=>ev.sets.H.map((x,i)=>i).filter(i=>i<=ev.sets.cur);
+function ilTnPts(ev,s){ const S=ev.sets, raw=s==='h'?ev.sc.rh:ev.sc.ra, V=s==='h'?S.H:S.A, O=s==='h'?S.A:S.H;
+  return '<span class="ilp now" title="Points now">'+esc(raw===''?'0':raw)+'</span>'+ilSetCols(ev).map(i=>'<span class="ilp'+(i===S.cur?' cur':V[i]>O[i]?' won':'')+'" title="Set '+(i+1)+'">'+Math.max(0,V[i])+'</span>').join(''); }
+/* the tour a match belongs to: UTR, ITF, ATP, Six Kings Slam... */
+function ilTour(ev){ const L=ev.lg.split(' · '), a=L[0]||'Tennis', m=/^(UTR|ITF|ATP|WTA|Challenger)\b/i.exec(a); return m?(/^c/i.test(m[1])?'Challenger':m[1].toUpperCase()):/^exhibition/i.test(a)&&L[1]?L[1]:a; }
+const IL_TOURS=['UTR','ITF','Six Kings Slam','Challenger','ATP','WTA'], ilTRank=t=>{ const i=IL_TOURS.indexOf(t); return i<0?50:i; };
 /* one closed row for any game: {id, act, open, tag, when, live, rows:[{n,chip,pts,spr,tot,ml}], foot, sprName} */
 function ilTop(x){
   const cols=[['spr',x.sprName,'58px'],['tot','Total','62px'],['ml','Win','58px']].filter(c=>x.rows.some(r=>r[c[0]])), st=' style="grid-template-columns:minmax(0,1fr)'+cols.map(c=>' '+c[2]).join('')+'"';
   return '<button class="ilh" data-act="'+x.act+'" data-id="'+esc(x.id)+'" aria-expanded="'+x.open+'"><span class="ilm"><span class="illg">'+esc(x.tag)+'</span>'+(x.live?'<span class="ilv"><i class="livedot"></i>'+esc(x.when)+'</span>':'<span class="ilw">'+esc(x.when)+'</span>')+'<span class="ilx" aria-hidden="true">'+(x.open?'▴':'▾')+'</span></span>'+
-    '<span class="ilg">'+(cols.length?'<span class="ilgh"'+st+'><span></span>'+cols.map(c=>'<span>'+esc(c[1])+'</span>').join('')+'</span>':'')+x.rows.map(r=>'<span class="ilr"'+st+'><span class="ilt">'+(r.chip||'')+'<span class="iln">'+esc(r.n)+(r.srv?' <i class="srv" title="Serving">●</i>':'')+'</span><span class="ils mono">'+r.pts+'</span></span>'+cols.map(c=>r[c[0]]||'<span></span>').join('')+'</span>').join('')+'</span>'+
+    '<span class="ilg">'+(cols.length?'<span class="ilgh"'+st+'><span class="ilsh mono">'+(x.head||'')+'</span>'+cols.map(c=>'<span>'+esc(c[1])+'</span>').join('')+'</span>':'')+x.rows.map(r=>'<span class="ilr"'+st+'><span class="ilt'+(x.head?' tn':'')+'">'+(r.chip||'')+'<span class="iln">'+(r.srv&&x.head?'<i class="srv" title="Serving">●</i> ':'')+esc(r.n)+(r.srv&&!x.head?' <i class="srv" title="Serving">●</i>':'')+'</span><span class="ils mono">'+r.pts+'</span></span>'+cols.map(c=>r[c[0]]||'<span></span>').join('')+'</span>').join('')+'</span>'+
     (x.foot||x.tr?'<span class="ilf">'+(x.foot?'<span>'+x.foot+'</span>':'')+trTag(x.tr)+'</span>':'')+(x.note?'<span class="ilf">'+x.note+'</span>':'')+'</button>';
 }
 /* the three prices of one side, for the closed row */
 function ilTrio(H,s,i){ const pick=(m,k)=>m&&m.cells.find(c=>c.s===k), W=H.ml||H.ml3, sp=pick(H.spr,s), t=pick(H.tot,i?'under':'over'), w=pick(W,s); return {spr:sp?ilOdd(sg(sp.ln),sp.o,ilOther(H.spr,sp)):'',tot:t?ilOdd((i?'U ':'O ')+t.ln,t.o,ilOther(H.tot,t)):'',ml:w?ilOdd('',w.o,ilOther(W,w)):''}; }
 function ilCard(ev){
-  const open=!!IL.open[ev.id], H=ilHead(ev), M=ilModel(ev), ord=ev.awayTop?['a','h']:['h','a'], held=M.total==null?(TR.h[ev.id]||[]).slice(-1)[0]:null, tot=M.total!=null?M.total:held&&Date.now()/1000-held[0]<240?held[1]:null;
-  const rows=ord.map((s,i)=>Object.assign({n:ilLast(ev,s),srv:ev.sets&&ev.sets.serve===s,pts:ilPts(ev,s)},ilTrio(H,s,i)));
+  const tn=ev.sp==='tennis'&&!!ev.sets, open=!!IL.open[ev.id], H=ilHead(ev), M=ilModel(ev), ord=ev.awayTop?['a','h']:['h','a'], held=M.total==null?(TR.h[ev.id]||[]).slice(-1)[0]:null, tot=M.total!=null?M.total:held&&Date.now()/1000-held[0]<240?held[1]:null;
+  const rows=ord.map((s,i)=>Object.assign({n:tn?ev[s]:ilLast(ev,s),srv:ev.sets&&ev.sets.serve===s,pts:tn?ilTnPts(ev,s):ilPts(ev,s)},ilTrio(H,s,i)));
   const dr=H.ml3&&H.ml3.cells.find(c=>c.s==='x'), foot=(tot!=null?'Projected total <b class="mono">'+n1(tot)+'</b> '+IL_UNIT[ev.sp]:'')+(dr&&dr.o!=null&&!H.ml?(tot!=null?' · ':'')+'Draw <b class="mono">'+fo(dr.o)+'</b>':'');
-  return '<article class="game il islive'+(open?' op':'')+'" id="il-'+ev.id+'">'+ilTop({id:ev.id,act:'il-open',open:open,tag:ev.lg,when:ilWhen(ev),live:true,rows:rows,foot:foot,tr:tot!=null?ilTrend(ev,{total:tot,p:M.p}):null,note:rows.some(x=>x.spr||x.tot||x.ml)?'':'Betting is paused on this game right now',sprName:ev.sp==='ice_hockey'?'Puck line':'Spread'})+(open?'<div class="ilb">'+ilBody(ev,H,M)+'</div>':'')+'</article>';
+  return '<article class="game il islive'+(open?' op':'')+'" id="il-'+ev.id+'">'+ilTop({id:ev.id,act:'il-open',open:open,tag:ev.lg,when:ilWhen(ev),live:true,rows:rows,head:tn?'<span class="ilp now">Pts</span>'+ilSetCols(ev).map(i=>'<span class="ilp">'+(i+1)+'</span>').join(''):'',foot:foot,tr:tot!=null?ilTrend(ev,{total:tot,p:M.p}):null,note:rows.some(x=>x.spr||x.tot||x.ml)?'':'Betting is paused on this game right now',sprName:ev.sp==='ice_hockey'?'Puck line':'Spread'})+(open?'<div class="ilb">'+ilBody(ev,H,M)+'</div>':'')+'</article>';
 }
 function ilCell(c,lead){ return '<div class="ilc'+(lead?' lead':'')+'"><span class="l">'+esc(c.lab)+'</span><b>'+ilPct(c.p)+'</b><span class="p mono">'+(c.own?'fair '+fo(ilFair(c.p)):fo(c.o))+'</span></div>'; }
 /* cells follow the order of the teams at the top of the card */
@@ -250,6 +257,7 @@ function ilBody(ev,H,M){
   }
   if(!loaded) out+='<div class="small muted ilload">Loading every line for this game…</div>';
   if(loaded&&!/ilsec/.test(out)) out+='<div class="small muted">The book has paused every bet on this game for the moment. The lines come back by themselves.</div>';
+  if(ev.sp==='tennis') out+='<a class="ildk" href="https://sportsbook.draftkings.com/sports/tennis" target="_blank" rel="noopener">Compare on DraftKings ↗</a>';
   return out+'<div class="small muted ilnote">Live odds from BetRivers Michigan. The percent is the chance those odds imply with the book\'s cut removed. “Our number” means the book has no price, so it is worked out from the live score and odds. FanDuel and DraftKings will price it a little differently, so check your book before you bet. The up, down or steady tag compares the projected total with a few minutes ago, or with about where it stood at the start until the page has watched the game for a while. Books move their line with it, so a rising total is not a bet by itself.</div>';
 }
 /* exact set scores from the live match price when the book has none: one chance per set from here on */
@@ -268,13 +276,20 @@ function ilList(){
   if(IL.f==='us'&&S.league==='all') return ''; const w=ilWanted(); if(!w.length) return '';
   if(!IL.at) return '<div class="livenote">'+(IL.err>1?'<b>The world games feed is not answering.</b> Trying again every few seconds.':'<i class="livedot dim"></i> Loading live games from around the world…')+'</div>';
   const late=Date.now()-IL.at>45000?'<div class="livenote"><b>World games last updated '+Math.round((Date.now()-IL.at)/1000)+' seconds ago.</b> The feed is not answering, so scores and odds may have moved.</div>':'';
-  const h=w.map(sp=>{ const L=IL.ids.map(id=>IL.ev[id]).filter(e=>e&&e.sp===sp), d=IL_SP.find(s=>s[0]===sp); return L.length?'<h3 class="ilsp">'+d[2]+' '+d[1]+' <span class="hint">'+L.length+' live</span></h3>'+L.map(ilSafe).join(''):''; }).join('');
+  const h=w.map(sp=>{ if(sp==='tennis') return ilTennis(); const L=IL.ids.map(id=>IL.ev[id]).filter(e=>e&&e.sp===sp), d=IL_SP.find(s=>s[0]===sp); return L.length?'<h3 class="ilsp">'+d[2]+' '+d[1]+' <span class="hint">'+L.length+' live</span></h3>'+L.map(ilSafe).join(''):''; }).join('');
   return late+(h||'<div class="livenote">No '+(IL.f==='all'?'world':esc((IL_SP.find(s=>s[0]===IL.f)||['',''])[1].toLowerCase()))+' games are live right now.</div>');
+}
+/* tennis is split by tour, with a button for each one that is live */
+function ilTennis(){
+  const L=IL.ids.map(id=>IL.ev[id]).filter(e=>e&&e.sp==='tennis'), by={}; if(!L.length) return ''; L.forEach(e=>{ const t=ilTour(e); (by[t]=by[t]||[]).push(e); });
+  const T=Object.keys(by).sort((a,b)=>ilTRank(a)-ilTRank(b)||(a<b?-1:1)), on=by[IL.tour]?IL.tour:'all', b=(k,l,n)=>'<button data-act="il-tour" data-k="'+esc(k)+'" aria-pressed="'+(on===k)+'">'+esc(l)+' <i>'+n+'</i></button>';
+  return '<h3 class="ilsp">🎾 Tennis <span class="hint">'+L.length+' live · BetRivers odds</span></h3>'+(T.length>1?'<div class="ilchips iltours" role="group" aria-label="Tennis tour">'+b('all','All tours',L.length)+T.map(t=>b(t,t,by[t].length)).join('')+'</div>':'')+
+    T.filter(t=>on==='all'||t===on).map(t=>'<h4 class="iltour">'+esc(t)+'</h4>'+by[t].map(ilSafe).join('')).join('');
 }
 function ilSafe(ev){ try{ return ilCard(ev); }catch(e){ try{ console.warn('world game',ev&&ev.id,e); }catch(_){} return '<article class="game il" id="il-'+ev.id+'"><div class="sec"><b>'+esc(ev.h+' vs '+ev.a)+'</b><div class="small muted">This game could not be drawn right now.</div></div></article>'; } }
 function ilPaint(){
   if(S.view!=='live'||S.pressing) return; const box=E('il-list'), ch=E('il-chips'); if(!box) return; if(ch){ const c=ilChips(); if(ch.getAttribute('data-h')!==c){ const x=ch.scrollLeft; ch.innerHTML=c; ch.setAttribute('data-h',c); ch.scrollLeft=x; } }
-  const w=ilWanted(), stale=IL.at&&Date.now()-IL.at>45000, sig=S.league+IL.f+(IL.at?'':'0'+IL.err)+stale+IL.ids.filter(id=>IL.ev[id]&&w.indexOf(IL.ev[id].sp)>=0).join();
+  const w=ilWanted(), stale=IL.at&&Date.now()-IL.at>45000, sig=S.league+IL.f+(IL.tour||'')+(IL.at?'':'0'+IL.err)+stale+IL.ids.filter(id=>IL.ev[id]&&w.indexOf(IL.ev[id].sp)>=0).join();
   if(sig!==IL.sig||!box.firstChild||stale){ IL.sig=sig; box.innerHTML=ilList(); return; }
   IL.ids.forEach(id=>{ const el=E('il-'+id), ev=IL.ev[id]; if(!el||!ev) return; const h=ilSafe(ev); if(el._h===h) return; const t=document.createElement('div'); t.innerHTML=h; const nx=t.firstElementChild; nx._h=h;
     const f=document.activeElement&&el.contains(document.activeElement)&&document.activeElement.classList.contains('ilh'); el.replaceWith(nx); if(f){ const b=nx.querySelector('.ilh'); if(b) b.focus({preventScroll:true}); } });
@@ -314,9 +329,10 @@ function lvTop(g){
 }
 function lvRetop(gid){ const a=E('live-'+gid), b=a&&a.querySelector('.ilh'); if(!b) return; try{ const h=lvTop(G[gid]); if(b._h===h) return; const t=document.createElement('div'); t.innerHTML=h; t.firstElementChild._h=h; b.replaceWith(t.firstElementChild); }catch(e){} }
 /* taps: opening a card must not jump the page */
-document.addEventListener('click',function(e){ const t=e.target.closest&&e.target.closest('[data-act="il-open"],[data-act="il-f"],[data-act="lv-card"]'); if(!t) return; e.preventDefault(); e.stopPropagation(); S.pressing=false;
+document.addEventListener('click',function(e){ const t=e.target.closest&&e.target.closest('[data-act="il-open"],[data-act="il-f"],[data-act="il-tour"],[data-act="lv-card"]'); if(!t) return; e.preventDefault(); e.stopPropagation(); S.pressing=false;
   const a=t.getAttribute('data-act'), id=t.getAttribute('data-id');
   if(a==='il-f'){ IL.f=t.getAttribute('data-k'); IL.sig=''; const c=E('il-chips'), x=c?c.scrollLeft:0; render(); const c2=E('il-chips'); if(c2) c2.scrollLeft=x; return; }
+  if(a==='il-tour'){ const o=document.querySelector('.iltours'), x=o?o.scrollLeft:0; IL.tour=t.getAttribute('data-k'); IL.sig=''; ilPaint(); const n=document.querySelector('.iltours'); if(n){ n.scrollLeft=x; const f=n.querySelector('[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); } return; }
   if(a==='lv-card'){ IL.us[id]=!IL.us[id]; redrawCard(id); const b=document.querySelector('#live-'+CSS.escape(id)+' .ilh'); if(b) b.focus({preventScroll:true}); return; }
   if(IL.open[id]){ delete IL.open[id]; delete IL.det[id]; } else { IL.open[id]=Date.now(); ilDetail(id); } ilPaint(); },true);
 document.addEventListener('toggle',function(e){ const t=e.target; if(t&&t.classList&&t.classList.contains('ilmore')) IL.more[t.getAttribute('data-k')]=t.open; },true);
