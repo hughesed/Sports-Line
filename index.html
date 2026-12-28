@@ -1537,7 +1537,7 @@ a.btn{text-decoration:none;color:var(--accent);font-weight:700;display:inline-fl
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style></head>
-<body data-build="1db3c95448">
+<body data-build="a530944c6d">
 <div id="lsbar" class="lsbar" role="status">Loading data…</div>
 <header class="hd" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -9526,7 +9526,7 @@ try{ if(window.__LS) window.__LS.gl={build:gid=>glBuild(G[gid]),markets:(gid,s)=
    - Worked out here: table tennis race / odd-even / total points (one chance per point, fitted to the live match price and score), hockey race to 5 (goal rates fitted to
      the live total and moneyline), soccer draw no bet / double chance (from the 3-way price) when the book has none.
    - View only: the practice bank settles from ESPN, which does not carry these leagues. */
-const IL={host:'https://eu-offering-api.kambicdn.com/offering/v2018/rsiusmi/',q:'lang=en_US&market=US-MI&client_id=2&channel_id=1',f:'all',ev:{},ids:[],det:{},open:{},more:{},us:{},at:0,err:0,busy:false,busyD:{},unread:{},every:8000,sig:''};
+const IL={host:'https://eu-offering-api.kambicdn.com/offering/v2018/rsiusmi/',q:'lang=en_US&market=US-MI&client_id=2&channel_id=1',f:'all',ev:{},ids:[],det:{},sup:{},open:{},more:{},us:{},at:0,err:0,busy:false,busyD:{},unread:{},every:8000,sig:''};
 const IL_SP=[['ice_hockey','Hockey','🏒'],['tennis','Tennis','🎾'],['table_tennis','Table Tennis','🏓'],['football','Soccer','⚽'],['basketball','Basketball','🏀']];
 const IL_HOME=/^(NHL|NHL .*|NBA|WNBA|NCAAB|NCAAB .*|NCAA.*|NBA .*)$/i;             // leagues the slate already covers
 const IL_UNIT={ice_hockey:'goals',football:'goals',tennis:'games',table_tennis:'points',basketball:'points'};
@@ -9643,7 +9643,7 @@ function ilShort(ev,s){ const n=ev[s]; if(ev.sp!=='tennis'&&ev.sp!=='table_tenni
 function ilLast(ev,s){ const n=ilShort(ev,s); return n===ev[s]?n:n.replace(/^\S\. /,''); }
 /* the full menu once the card has been opened, else the few lines of the list */
 function ilMk(ev){ const d=IL.det[ev.id]; return d&&IL.open[ev.id]&&Date.now()-d.t<40000?d.mk:ev.mk; }
-function ilHead(ev){ const mk=ilMk(ev), any=(k)=>ilFind(mk,k)||ilFind(ev.mk,k); return {ml:any('ml'),ml3:any('ml3'),spr:any('spr'),tot:any('tot')}; }
+function ilHead(ev){ const mk=ilMk(ev), sp=IL.sup[ev.id], any=(k)=>ilFind(mk,k)||ilFind(ev.mk,k)||(sp&&Date.now()-sp.t<40000?ilFind(sp.mk,k):null); return {ml:any('ml'),ml3:any('ml3'),spr:any('spr'),tot:any('tot')}; }
 /* projected total, and the model behind the "ours" lines */
 function ilModel(ev){
   const H=ilHead(ev), out={};
@@ -9772,10 +9772,13 @@ function ilPull(){
   if(IL.busy||S.view!=='live'||document.hidden) return; const w=ilWanted().length||IL.f==='us'?IL_SP.map(s=>s[0]):[]; if(!w.length||Date.now()-(IL.last||0)<3000) return; IL.busy=true; IL.last=Date.now();
   Promise.all(w.map(sp=>ilGet('listView/'+sp+'/all/all/all/in-play.json','&useCombined=true').then(d=>({sp:sp,ok:true,ev:(d.events||[]).map(x=>{ try{ return ilEvent(x); }catch(e){ return null; } }).filter(Boolean)})).catch(()=>({sp:sp,ok:false})))).then(rs=>{
     const good=rs.filter(r=>r.ok); if(good.length){ const ev={}; rs.forEach(r=>{ if(r.ok) r.ev.forEach(e=>{ ev[e.id]=e; }); else Object.keys(IL.ev).forEach(id=>{ if(IL.ev[id].sp===r.sp) ev[id]=IL.ev[id]; }); });
-      IL.ev=ev; IL.ids=Object.keys(ev).sort((x,y)=>{ const a=ev[x],b=ev[y]; return a.lg<b.lg?-1:a.lg>b.lg?1:a.start<b.start?-1:a.start>b.start?1:+x-+y; }); Object.keys(IL.det).forEach(id=>{ if(!ev[id]) delete IL.det[id]; }); if(good.length===rs.length){ IL.at=Date.now(); IL.err=0; } else { IL.err++; if(!IL.at) IL.at=Date.now(); } } else IL.err++;
-    IL.busy=false; ilPaint(); Object.keys(IL.open).filter(id=>IL.open[id]&&IL.ev[id]).slice(-6).forEach(ilDetail);
+      IL.ev=ev; IL.ids=Object.keys(ev).sort((x,y)=>{ const a=ev[x],b=ev[y]; return a.lg<b.lg?-1:a.lg>b.lg?1:a.start<b.start?-1:a.start>b.start?1:+x-+y; }); Object.keys(IL.det).forEach(id=>{ if(!ev[id]) delete IL.det[id]; }); Object.keys(IL.sup).forEach(id=>{ if(!ev[id]) delete IL.sup[id]; }); if(good.length===rs.length){ IL.at=Date.now(); IL.err=0; } else { IL.err++; if(!IL.at) IL.at=Date.now(); } } else IL.err++;
+    IL.busy=false; ilPaint(); ilSup('football',1); ilSup('table_tennis',6); Object.keys(IL.open).filter(id=>IL.open[id]&&IL.ev[id]).slice(-6).forEach(ilDetail);
   }).catch(()=>{ IL.busy=false; IL.err++; });
 }
+/* the list leaves out the soccer spread and the table tennis point total: one more request brings them for every live game of that sport */
+function ilSup(sp,type){ const ids=IL.ids.filter(id=>IL.ev[id]&&IL.ev[id].sp===sp).slice(0,40), k='sup'+sp; if(!ids.length||IL.busyD[k]||ilWanted().indexOf(sp)<0) return; IL.busyD[k]=1;
+  ilGet('betoffer/event/'+ids.join(',')+'.json','&includeParticipants=false&type='+type).then(d=>{ const by={}; (d.betOffers||[]).forEach(b=>{ (by[b.eventId]=by[b.eventId]||[]).push(b); }); ids.forEach(id=>{ const ev=IL.ev[id]; if(ev) IL.sup[id]={t:Date.now(),mk:ilMarkets(by[id]||[],ev)}; }); }).catch(()=>{}).then(()=>{ delete IL.busyD[k]; ilPaint(); }); }
 function ilDetail(id){ if(IL.busyD[id]) return; const e0=IL.ev[id]; if(!e0) return; IL.busyD[id]=1;
   ilGet('betoffer/event/'+id+'.json','&includeParticipants=false'+(e0.sp==='tennis'?'':'&type=1,2,6,10,12,18')).then(d=>{ const ev=IL.ev[id]; if(ev) IL.det[id]={t:Date.now(),mk:ilMarkets(d.betOffers||[],ev)}; }).catch(()=>{}).then(()=>{ delete IL.busyD[id]; ilPaint(); }); }
 setInterval(ilPull,IL.every); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) ilPull(); });

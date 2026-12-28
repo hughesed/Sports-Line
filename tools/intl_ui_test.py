@@ -36,7 +36,7 @@ LIST = {"ice_hockey": [hk, nhl], "table_tennis": [tt], "tennis": [tn], "football
 def route(r):
     u = r.request.url; m = re.search(r"listView/(\w+)/", u)
     if m: return r.fulfill(json=dict(events=LIST[m.group(1)]), headers={"access-control-allow-origin": "*"})
-    m = re.search(r"betoffer/event/(\d+)", u); return r.fulfill(json=dict(betOffers=DET[int(m.group(1))]), headers={"access-control-allow-origin": "*"}) if m else r.abort()
+    m = re.search(r"betoffer/event/([\d,]+)", u); ty = re.search(r"type=([\d,]+)", u); ty = [int(x) for x in ty.group(1).split(",")] if ty else None; return r.fulfill(json=dict(betOffers=[dict(o, eventId=int(i)) for i in m.group(1).split(",") for o in DET[int(i)] if not ty or o["betOfferType"]["id"] in ty]), headers={"access-control-allow-origin": "*"}) if m else r.abort()
 def main():
     site = tempfile.mkdtemp(); shutil.copytree(ROOT + "/data", site + "/data"); shutil.copy(ROOT + "/index.html", site); s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "-d", site], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.8)
@@ -44,12 +44,13 @@ def main():
         with sync_playwright() as p:
             exe = shutil.which("google-chrome"); b = p.chromium.launch(**({"executable_path": exe} if exe else {})); pg = b.new_page(viewport=dict(width=390, height=844), device_scale_factor=2); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:300])); pg.on("console", lambda m: errs.append(m.text[:300]) if "world game" in m.text or "live card" in m.text else None)
             pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(f"http://127.0.0.1:{port}") else route(r) if "kambicdn" in r.request.url else r.abort())
-            pg.goto(f"http://127.0.0.1:{port}/index.html"); pg.wait_for_timeout(2000); pg.locator('.bnav [data-k="live"]').click(); pg.wait_for_selector("#il-1"); pg.wait_for_timeout(300)
+            pg.goto(f"http://127.0.0.1:{port}/index.html"); pg.wait_for_timeout(2000); pg.locator('.bnav [data-k="live"]').click(); pg.wait_for_selector("#il-1"); pg.wait_for_timeout(900)
             T = lambda i: pg.locator(f"#il-{i}").inner_text()
             t = T(1); check("hockey closed: teams, points, puck line, total, moneyline, clock, projected total", all(x in t for x in (LI, CB, "+2.5", "+110", "-140", "O 7.5", "+160", "U 7.5", "-210", "+2000", "-8500", "3rd period 11:27", "Projected total")), t)
             check("away team on top, as the book lists it", t.index(LI) < t.index(CB)); check("closed cards hold nothing else", pg.locator(".ilb").count() == 0 and pg.locator("#app .boardx, #app [id^=lv-board-]").count() == 0)
             check("NHL is left to the slate", pg.locator("#il-2").count() == 0); check("five sports, five games", pg.locator("article.il.islive").count() == 5, pg.locator("article.il").count())
             if shots: pg.screenshot(path=shots + "/closed.png")
+            t = T(5); check("soccer closed card has its spread", "+0.5" in t and "-127" in t, t); t = T(3); check("table tennis closed card has total points", "O 74.5" in t, t)
             def op(i, nm):
                 pg.evaluate("window.scrollTo(0,0)"); pg.locator(f"#il-{i} .ilh").click(); pg.wait_for_timeout(700); x = T(i)
                 if shots: pg.locator(f"#il-{i}").screenshot(path=f"{shots}/{nm}.png")
