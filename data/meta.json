@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7237,
+ "runNumber": 7238,
  "deadlineHit": false,
- "generatedAt": "2026-12-29T04:52:18Z",
- "generatedAtET": "Mon Dec 28, 11:52 PM ET",
- "today": "2026-12-28",
- "lastRunAt": "2026-12-29T04:52:18Z",
+ "generatedAt": "2026-12-29T05:02:22Z",
+ "generatedAtET": "Tue Dec 29, 12:02 AM ET",
+ "today": "2026-12-29",
+ "lastRunAt": "2026-12-29T05:02:22Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,8 +71,8 @@
    "teamLevel": 1,
    "carried": 7,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 9095,
+   "newFinals": 1,
+   "storeGames": 9096,
    "lastFinal": "2026-12-29"
   },
   "nhl": {
@@ -105,14 +105,14 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 21,
-  "teamCards": 17,
-  "window": 1818,
-  "sched": 311,
+  "playerCards": 22,
+  "teamCards": 16,
+  "window": 1718,
+  "sched": 435,
   "pastp": 16,
   "predictions": 1893,
-  "graded": 1805,
-  "storeGames": 18068
+  "graded": 1806,
+  "storeGames": 18069
  },
  "calibration": {
   "slopes": {
@@ -120,11 +120,11 @@
    "nfl": 1.1138,
    "nhl": 1.081,
    "nba": 1.0207,
-   "cbb": 1.0394
+   "cbb": 1.0591
   },
-  "graded": 1805,
+  "graded": 1806,
   "accML": 0.673,
-  "accBook": 0.67
+  "accBook": 0.671
  },
  "social": {
   "enabled": true,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 6,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.2,
+  "seconds": 7.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 863,
    "nhl": 32
   },
-  "gamesUploaded": 0,
+  "gamesUploaded": 13,
+  "simTeamsUploaded": 1247,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 480 graded",
- "propBot": "ok: 57270 legs graded in 21 days (0 this run), 2186 waiting; researched 147 players, moved 67, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "firstBasket": "1 new snapshots, 0 graded, wnba 6 graded, nba 480 graded",
+ "propBot": "ok: 55981 legs graded in 21 days (0 this run), 2317 waiting; researched 153 players, moved 88, kept out 0; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 08:42Z after 29 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
- "oddsLive": "ok: FanDuel in-play lines for 3 of 14 started games, 3 half/quarter boards (1s)",
- "fanduel": "ok: FanDuel lines on 19 cards, 692 player stats, FanDuel-only players on 0 cards; not in the feed (5): LAC@IND, LOU@AUB, PSU@UK, MIA@UTAH, BAL@CIN",
- "fanduelDirect": "kept (19 FanDuel games in odds.json, pulled 2026-12-29T04:42:25Z; 0s)",
- "espnXref": "ok: 0 FanDuel players added from ESPN rosters on 0 cards {}; 0 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
- "fanduelClosing": "ok: 0 closing prices updated (99 upcoming games checked); past days: FanDuel prices on 1300 of 1818 games",
- "finals": "ok: 310 finals for the page (181 with box scores), 0 new this run, 2 ended games waiting",
+ "oddsLive": "ok: FanDuel in-play lines for 2 of 14 started games, 3 half/quarter boards (2s)",
+ "fanduel": "ok: FanDuel lines on 19 cards, 733 player stats, FanDuel-only players on 0 cards; not in the feed (5): LAC@IND, LOU@AUB, PSU@UK, MIA@UTAH, BAL@CIN",
+ "fanduelDirect": "ok: 19 games, 1408 player markets; main lines of 101 games on the league pages (19 FanDuel games in odds.json, pulled 2026-12-29T05:02:22Z; 4s)",
+ "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 1 cards {'nba': 6}; 41 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
+ "fanduelClosing": "ok: 72 closing prices updated (100 upcoming games checked); past days: FanDuel prices on 1299 of 1718 games",
+ "finals": "ok: 293 finals for the page (163 with box scores), 1 new this run, 2 ended games waiting",
  "oversUnders": "ok: 322 games on file, 0 legs graded this run, record 733-306, 32 pending",
  "errors": [],
- "requests": 472,
- "failedRequests": 10,
- "retries": 10,
- "seconds": 35.1
+ "requests": 593,
+ "failedRequests": 11,
+ "retries": 11,
+ "seconds": 51.0
 }
