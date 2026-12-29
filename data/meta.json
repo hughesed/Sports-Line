@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7211,
+ "runNumber": 7212,
  "deadlineHit": false,
- "generatedAt": "2026-12-29T00:31:33Z",
- "generatedAtET": "Mon Dec 28, 7:31 PM ET",
+ "generatedAt": "2026-12-29T00:41:54Z",
+ "generatedAtET": "Mon Dec 28, 7:41 PM ET",
  "today": "2026-12-28",
- "lastRunAt": "2026-12-29T00:31:33Z",
+ "lastRunAt": "2026-12-29T00:41:54Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 7,
+  "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.6,
+  "seconds": 6.3,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,22 +149,23 @@
    "cbb": 862,
    "nhl": 32
   },
-  "gamesUploaded": 9,
+  "gamesUploaded": 11,
+  "simTeamsUploaded": 1246,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 477 graded",
- "propBot": "ok: 55808 legs graded in 21 days (0 this run), 2866 waiting; researched 172 players, moved 76, kept out 0; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (odds feed backing off until 00:36Z after 27 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
- "oddsLive": "ok: FanDuel in-play lines for 8 of 11 started games, 12 half/quarter boards (4s)",
- "fanduel": "ok: FanDuel lines on 19 cards, 765 player stats, FanDuel-only players on 0 cards; not in the feed (5): SJ@WPG, LAC@IND, LOU@AUB, PSU@UK, MIA@UTAH",
- "fanduelDirect": "ok: 19 games, 1462 player markets; main lines of 106 games on the league pages (22 FanDuel games in odds.json, pulled 2026-12-29T00:31:33Z; 6s)",
- "espnXref": "ok: 9 FanDuel players added from ESPN rosters on 3 cards {'nba': 8, 'nfl': 1}; 59 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
+ "propBot": "ok: 55808 legs graded in 21 days (0 this run), 2874 waiting; researched 172 players, moved 76, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NCAAF: skipped (rate limited); NBA: skipped (rate limited); NHL: skipped (rate limited); NCAAB: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-12-29T04:42:16Z",
+ "oddsLive": "ok: FanDuel in-play lines for 8 of 12 started games, 10 half/quarter boards (4s)",
+ "fanduel": "ok: FanDuel lines on 18 cards, 765 player stats, FanDuel-only players on 0 cards; not in the feed (5): SJ@WPG, LAC@IND, LOU@AUB, PSU@UK, MIA@UTAH",
+ "fanduelDirect": "ok: 18 games, 1462 player markets; main lines of 105 games on the league pages (21 FanDuel games in odds.json, pulled 2026-12-29T00:41:54Z; 5s)",
+ "espnXref": "ok: 1 FanDuel players added from ESPN rosters on 1 cards {'nba': 1}; 3 stats from game logs, 0 from FanDuel's price only; 7 not on either ESPN roster",
  "fanduelClosing": "ok: 62 closing prices updated (114 upcoming games checked); past days: FanDuel prices on 1300 of 1818 games",
  "finals": "ok: 292 finals for the page (171 with box scores), 0 new this run, 1 ended games waiting",
  "oversUnders": "ok: 322 games on file, 0 legs graded this run, record 711-297, 63 pending",
  "errors": [],
- "requests": 531,
- "failedRequests": 7,
- "retries": 7,
- "seconds": 56.7
+ "requests": 520,
+ "failedRequests": 9,
+ "retries": 9,
+ "seconds": 54.9
 }
