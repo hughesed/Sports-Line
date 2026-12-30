@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7391,
+ "runNumber": 7392,
  "deadlineHit": false,
- "generatedAt": "2026-12-30T20:40:55Z",
- "generatedAtET": "Wed Dec 30, 3:40 PM ET",
+ "generatedAt": "2026-12-30T20:50:57Z",
+ "generatedAtET": "Wed Dec 30, 3:50 PM ET",
  "today": "2026-12-30",
- "lastRunAt": "2026-12-30T20:40:55Z",
+ "lastRunAt": "2026-12-30T20:50:57Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,8 +71,8 @@
    "teamLevel": 3,
    "carried": 9,
    "error": null,
-   "newFinals": 1,
-   "storeGames": 9176,
+   "newFinals": 2,
+   "storeGames": 9178,
    "lastFinal": "2026-12-30"
   },
   "nhl": {
@@ -112,7 +112,7 @@
   "pastp": 16,
   "predictions": 1921,
   "graded": 1837,
-  "storeGames": 18175
+  "storeGames": 18177
  },
  "calibration": {
   "slopes": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 4.5,
+  "seconds": 2.2,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +149,23 @@
    "cbb": 865,
    "nhl": 32
   },
-  "gamesUploaded": 10,
+  "gamesUploaded": 9,
   "simTeamsUploaded": 1249,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 490 graded",
- "propBot": "ok: 58836 legs graded in 21 days (0 this run), 2699 waiting; researched 238 players, moved 151, kept out 5; calibration on: cfb, nba, nfl, nhl",
+ "propBot": "ok: 58836 legs graded in 21 days (0 this run), 2708 waiting; researched 239 players, moved 152, kept out 5; calibration on: cfb, nba, nfl, nhl",
  "odds": "kept (odds feed backing off until 21:44Z after 38 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
- "oddsLive": "ok: FanDuel in-play lines for 5 of 9 started games, 5 half/quarter boards (2s)",
- "fanduel": "ok: FanDuel lines on 22 cards, 904 player stats, FanDuel-only players on 0 cards; not in the feed (2): MIA@UTAH, IOWA@ND",
- "fanduelDirect": "ok: 22 games, 1616 player markets; main lines of 128 games on the league pages (25 FanDuel games in odds.json, pulled 2026-12-30T20:40:55Z; 5s)",
- "espnXref": "ok: 8 FanDuel players added from ESPN rosters on 5 cards {'nba': 5, 'nfl': 3}; 23 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
- "fanduelClosing": "ok: 81 closing prices updated (121 upcoming games checked); past days: FanDuel prices on 1342 of 1748 games",
- "finals": "ok: 298 finals for the page (158 with box scores), 1 new this run, 4 ended games waiting",
+ "oddsLive": "ok: FanDuel in-play lines for 2 of 9 started games, 4 half/quarter boards (2s)",
+ "fanduel": "ok: FanDuel lines on 22 cards, 902 player stats, FanDuel-only players on 0 cards; not in the feed (2): MIA@UTAH, IOWA@ND",
+ "fanduelDirect": "ok: 22 games, 1606 player markets; main lines of 133 games on the league pages (25 FanDuel games in odds.json, pulled 2026-12-30T20:50:57Z; 5s)",
+ "espnXref": "ok: 8 FanDuel players added from ESPN rosters on 5 cards {'nba': 4, 'cfb': 1, 'nfl': 3}; 23 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
+ "fanduelClosing": "ok: 86 closing prices updated (121 upcoming games checked); past days: FanDuel prices on 1342 of 1748 games",
+ "finals": "ok: 299 finals for the page (158 with box scores), 1 new this run, 3 ended games waiting",
  "oversUnders": "ok: 357 games on file, 0 legs graded this run, record 792-321, 68 pending",
  "errors": [],
- "requests": 598,
+ "requests": 596,
  "failedRequests": 4,
  "retries": 4,
- "seconds": 46.7
+ "seconds": 50.3
 }
