@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7444,
+ "runNumber": 7445,
  "deadlineHit": false,
- "generatedAt": "2026-12-31T05:58:51Z",
- "generatedAtET": "Thu Dec 31, 12:58 AM ET",
+ "generatedAt": "2026-12-31T06:28:53Z",
+ "generatedAtET": "Thu Dec 31, 1:28 AM ET",
  "today": "2026-12-31",
- "lastRunAt": "2026-12-31T05:58:51Z",
+ "lastRunAt": "2026-12-31T06:28:53Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -49,7 +49,7 @@
    "teamLevel": 2,
    "carried": 10,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 3128,
    "lastFinal": "2026-12-31"
   },
@@ -82,7 +82,7 @@
    "teamLevel": 0,
    "carried": 10,
    "error": null,
-   "newFinals": 1,
+   "newFinals": 0,
    "storeGames": 643,
    "lastFinal": "2026-12-31"
   },
@@ -105,8 +105,8 @@
  },
  "counts": {
   "slate": 38,
-  "playerCards": 29,
-  "teamCards": 9,
+  "playerCards": 30,
+  "teamCards": 8,
   "window": 1784,
   "sched": 352,
   "pastp": 16,
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 3.3,
+  "seconds": 4.0,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +149,22 @@
    "cbb": 868,
    "nhl": 32
   },
-  "gamesUploaded": 11,
-  "simTeamsUploaded": 1252,
+  "gamesUploaded": 10,
   "configured": true
  },
- "firstBasket": "0 new snapshots, 1 graded, wnba 6 graded, nba 496 graded",
- "propBot": "ok: 60959 legs graded in 21 days (370 this run), 2288 waiting; researched 210 players, moved 157, kept out 0; calibration on: cfb, nba, nfl, nhl",
- "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NCAAF: skipped (rate limited); NBA: skipped (rate limited); NHL: skipped (rate limited); NCAAB: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2026-12-31T09:59:19Z",
- "oddsLive": "ok: FanDuel in-play lines for 0 of 11 started games, 0 half/quarter boards (0s) | feed: kept (odds feed backing off until 09:59Z)",
- "fanduel": "ok: FanDuel lines on 18 cards, 860 player stats, FanDuel-only players on 0 cards; not in the feed (6): LAC@CLE, IOWA@ND, BYU@UGA, TEX@WAKE, WSH@JAX, KC@LAC",
- "fanduelDirect": "ok: 18 games, 1602 player markets; main lines of 92 games on the league pages (18 FanDuel games in odds.json, pulled 2026-12-31T05:58:51Z; 4s)",
- "espnXref": "ok: 6 FanDuel players added from ESPN rosters on 2 cards {'nba': 3, 'nfl': 3}; 30 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
+ "firstBasket": "1 new snapshots, 0 graded, wnba 6 graded, nba 496 graded",
+ "propBot": "ok: 60959 legs graded in 21 days (0 this run), 2406 waiting; researched 215 players, moved 162, kept out 0; calibration on: cfb, nba, nfl, nhl",
+ "odds": "kept (odds feed backing off until 09:59Z after 41 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
+ "oddsLive": "no in-play lines for 9 games | feed: kept (odds feed backing off until 09:59Z)",
+ "fanduel": "ok: FanDuel lines on 18 cards, 899 player stats, FanDuel-only players on 0 cards; not in the feed (6): LAC@CLE, IOWA@ND, BYU@UGA, TEX@WAKE, WSH@JAX, KC@LAC",
+ "fanduelDirect": "ok: 18 games, 1680 player markets; main lines of 92 games on the league pages (18 FanDuel games in odds.json, pulled 2026-12-31T06:28:53Z; 5s)",
+ "espnXref": "ok: 11 FanDuel players added from ESPN rosters on 3 cards {'nba': 8, 'nfl': 3}; 69 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
  "fanduelClosing": "ok: 56 closing prices updated (70 upcoming games checked); past days: FanDuel prices on 1376 of 1784 games",
- "finals": "ok: 267 finals for the page (152 with box scores), 2 new this run, 0 ended games waiting",
- "oversUnders": "ok: 364 games on file, 7 legs graded this run, record 822-331, 45 pending",
+ "finals": "ok: 267 finals for the page (152 with box scores), 0 new this run, 0 ended games waiting",
+ "oversUnders": "ok: 367 games on file, 0 legs graded this run, record 822-331, 57 pending",
  "errors": [],
- "requests": 686,
+ "requests": 685,
  "failedRequests": 10,
  "retries": 10,
- "seconds": 59.3
+ "seconds": 53.6
 }
