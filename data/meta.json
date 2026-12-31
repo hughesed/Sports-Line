@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7434,
+ "runNumber": 7435,
  "deadlineHit": false,
- "generatedAt": "2026-12-31T03:38:31Z",
- "generatedAtET": "Wed Dec 30, 10:38 PM ET",
+ "generatedAt": "2026-12-31T03:48:45Z",
+ "generatedAtET": "Wed Dec 30, 10:48 PM ET",
  "today": "2026-12-30",
- "lastRunAt": "2026-12-31T03:38:31Z",
+ "lastRunAt": "2026-12-31T03:48:45Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -71,8 +71,8 @@
    "teamLevel": 0,
    "carried": 3,
    "error": null,
-   "newFinals": 1,
-   "storeGames": 9217,
+   "newFinals": 2,
+   "storeGames": 9219,
    "lastFinal": "2026-12-31"
   },
   "nhl": {
@@ -112,7 +112,7 @@
   "pastp": 16,
   "predictions": 1936,
   "graded": 1849,
-  "storeGames": 18223
+  "storeGames": 18225
  },
  "calibration": {
   "slopes": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 5.2,
+  "seconds": 5.3,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,7 +149,7 @@
    "cbb": 867,
    "nhl": 32
   },
-  "gamesUploaded": 5,
+  "gamesUploaded": 2,
   "simTeamsUploaded": 1251,
   "configured": true
  },
@@ -158,14 +158,14 @@
  "odds": "kept (odds feed backing off until 05:55Z after 40 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "ok: FanDuel in-play lines for 5 of 14 started games, 11 half/quarter boards (2s)",
  "fanduel": "ok: FanDuel lines on 18 cards, 773 player stats, FanDuel-only players on 0 cards; not in the feed (6): LAC@CLE, IOWA@ND, BYU@UGA, TEX@WAKE, WSH@JAX, KC@LAC",
- "fanduelDirect": "ok: 18 games, 1414 player markets; main lines of 89 games on the league pages (18 FanDuel games in odds.json, pulled 2026-12-31T03:38:31Z; 4s)",
+ "fanduelDirect": "kept (18 FanDuel games in odds.json, pulled 2026-12-31T03:38:31Z; 0s)",
  "espnXref": "ok: 3 FanDuel players added from ESPN rosters on 1 cards {'nfl': 3}; 6 stats from game logs, 0 from FanDuel's price only; 2 not on either ESPN roster",
- "fanduelClosing": "ok: 54 closing prices updated (69 upcoming games checked); past days: FanDuel prices on 1342 of 1748 games",
- "finals": "ok: 322 finals for the page (166 with box scores), 1 new this run, 4 ended games waiting",
+ "fanduelClosing": "ok: 0 closing prices updated (69 upcoming games checked); past days: FanDuel prices on 1342 of 1748 games",
+ "finals": "ok: 322 finals for the page (166 with box scores), 0 new this run, 4 ended games waiting",
  "oversUnders": "ok: 358 games on file, 0 legs graded this run, record 810-327, 47 pending",
  "errors": [],
- "requests": 671,
- "failedRequests": 10,
- "retries": 10,
- "seconds": 48.2
+ "requests": 668,
+ "failedRequests": 12,
+ "retries": 12,
+ "seconds": 38.0
 }
