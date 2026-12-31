@@ -87,7 +87,7 @@ function d3Pane(D,k,lab){
   if(pd.length){
     const rows=pd.slice(0,30).map(d=>{ const s=d3Slip(d);
       const sum=!s?'no slip':s.res==='W'?'<span class="okc">won '+esc(d3Am(s.price))+' · +$'+s.net.toFixed(2)+'</span>':s.res==='L'?'<span class="badc">lost · '+s.won+'/'+s.n+' legs</span>':s.res==='P'?'push':'waiting on finals';
-      return '<details class="d3day"><summary><b>'+esc(d.date)+'</b> · '+sum+'</summary>'+(s?d3SlipHtml(d):(d.note?'<div class="small muted">'+esc(d.note)+'</div>':''))+'</details>'; }).join('');
+      return '<details class="d3day"><summary><b>'+esc(d.date)+'</b> · '+sum+'</summary>'+(s?d3SlipHtml(d):(d.note?'<div class="small muted">'+esc(d.note)+'</div>':'')+(d.review?'<div class="small d3les"><b>Morning review:</b> '+esc(d.review)+'</div>':''))+'</details>'; }).join('');
     h+='<details class="d3past"'+(D3.open.past?' open':'')+'><summary class="small"><b>Past days</b> ('+pd.length+')</summary>'+rows+'</details>';
   }
   return h;
