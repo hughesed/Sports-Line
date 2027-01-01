@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7580,
+ "runNumber": 7581,
  "deadlineHit": false,
- "generatedAt": "2027-01-01T17:53:07Z",
- "generatedAtET": "Fri Jan 1, 12:53 PM ET",
+ "generatedAt": "2027-01-01T18:02:49Z",
+ "generatedAtET": "Fri Jan 1, 1:02 PM ET",
  "today": "2027-01-01",
- "lastRunAt": "2027-01-01T17:53:07Z",
+ "lastRunAt": "2027-01-01T18:02:49Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -137,9 +137,9 @@
    "settled": 0,
    "cancelled": 0
   },
-  "calls": 10,
+  "calls": 7,
   "failedCalls": 2,
-  "seconds": 6.2,
+  "seconds": 2.1,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -150,7 +150,6 @@
    "nhl": 32
   },
   "gamesUploaded": 9,
-  "simTeamsUploaded": 1252,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 505 graded",
@@ -158,14 +157,14 @@
  "odds": "kept (odds feed backing off until 19:33Z after 49 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
  "oddsLive": "ok: FanDuel in-play lines for 1 of 1 started games, 4 half/quarter boards (2s)",
  "fanduel": "ok: FanDuel lines on 11 cards, 501 player stats, FanDuel-only players on 0 cards; not in the feed (13): LAC@TOR, ISU@LSU, KC@LAC, LAR@TB, BUF@MIA, IND@CLE...",
- "fanduelDirect": "ok: 11 games, 1017 player markets; main lines of 73 games on the league pages (14 FanDuel games in odds.json, pulled 2027-01-01T17:53:07Z; 4s)",
+ "fanduelDirect": "kept (14 FanDuel games in odds.json, pulled 2027-01-01T17:53:07Z; 0s)",
  "espnXref": "ok: 5 FanDuel players added from ESPN rosters on 3 cards {'nba': 2, 'nfl': 3}; 14 stats from game logs, 0 from FanDuel's price only; 4 not on either ESPN roster",
- "fanduelClosing": "ok: 50 closing prices updated (197 upcoming games checked); past days: FanDuel prices on 1405 of 1771 games",
+ "fanduelClosing": "ok: 0 closing prices updated (197 upcoming games checked); past days: FanDuel prices on 1405 of 1771 games",
  "finals": "ok: 223 finals for the page (157 with box scores), 0 new this run, 0 ended games waiting",
  "oversUnders": "ok: 386 games on file, 0 legs graded this run, record 880-344, 53 pending",
  "errors": [],
  "requests": 1082,
  "failedRequests": 2,
  "retries": 2,
- "seconds": 45.7
+ "seconds": 46.8
 }
