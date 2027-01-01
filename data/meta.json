@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "runNumber": 7615,
+ "runNumber": 7616,
  "deadlineHit": false,
- "generatedAt": "2027-01-01T23:30:35Z",
- "generatedAtET": "Fri Jan 1, 6:30 PM ET",
+ "generatedAt": "2027-01-01T23:40:39Z",
+ "generatedAtET": "Fri Jan 1, 6:40 PM ET",
  "today": "2027-01-01",
- "lastRunAt": "2027-01-01T23:30:35Z",
+ "lastRunAt": "2027-01-01T23:40:39Z",
  "lastRunError": null,
  "ok": true,
  "leagues": {
@@ -82,8 +82,8 @@
    "teamLevel": 0,
    "carried": 9,
    "error": null,
-   "newFinals": 0,
-   "storeGames": 653,
+   "newFinals": 2,
+   "storeGames": 655,
    "lastFinal": "2027-01-01"
   },
   "tennis": {
@@ -111,8 +111,8 @@
   "sched": 339,
   "pastp": 16,
   "predictions": 1965,
-  "graded": 1881,
-  "storeGames": 18318
+  "graded": 1882,
+  "storeGames": 18320
  },
  "calibration": {
   "slopes": {
@@ -122,8 +122,8 @@
    "nba": 1.0626,
    "cbb": 1.0595
   },
-  "graded": 1881,
-  "accML": 0.674,
+  "graded": 1882,
+  "accML": 0.673,
   "accBook": 0.672
  },
  "social": {
@@ -139,7 +139,7 @@
   },
   "calls": 10,
   "failedCalls": 2,
-  "seconds": 2.3,
+  "seconds": 4.4,
   "simTeams": {
    "nfl": 32,
    "nba": 30,
@@ -149,23 +149,23 @@
    "cbb": 868,
    "nhl": 32
   },
-  "gamesUploaded": 7,
+  "gamesUploaded": 10,
   "simTeamsUploaded": 1252,
   "configured": true
  },
  "firstBasket": "0 new snapshots, 0 graded, wnba 6 graded, nba 505 graded",
- "propBot": "ok: 60516 legs graded in 21 days (0 this run), 2499 waiting; researched 162 players, moved 114, kept out 4; calibration on: cfb, nba, nfl, nhl",
- "odds": "kept (odds feed backing off until 23:33Z after 50 failed pull(s): RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit e)",
- "oddsLive": "ok: FanDuel in-play lines for 4 of 7 started games, 4 half/quarter boards (1s)",
- "fanduel": "ok: FanDuel lines on 13 cards, 580 player stats, FanDuel-only players on 0 cards; not in the feed (11): LAC@TOR, LAR@TB, BUF@MIA, IND@CLE, MIN@NYJ, NO@ATL...",
- "fanduelDirect": "ok: 11 games, 851 player markets; main lines of 124 games on the league pages (13 FanDuel games in odds.json, pulled 2027-01-01T23:30:35Z; 3s)",
- "espnXref": "ok: 10 FanDuel players added from ESPN rosters on 4 cards {'nba': 2, 'nfl': 8}; 27 stats from game logs, 0 from FanDuel's price only; 4 not on either ESPN roster",
- "fanduelClosing": "ok: 100 closing prices updated (178 upcoming games checked); past days: FanDuel prices on 1405 of 1771 games",
- "finals": "ok: 226 finals for the page (160 with box scores), 0 new this run, 4 ended games waiting",
+ "propBot": "ok: 60550 legs graded in 21 days (34 this run), 2500 waiting; researched 163 players, moved 115, kept out 2; calibration on: cfb, nba, nfl, nhl",
+ "odds": "error: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"} (NFL: RateLimited: HTTP 429 {\"success\":false,\"error\":\"Rate limit exceeded\"}; NCAAF: skipped (rate limited); NBA: skipped (rate limited); NHL: skipped (rate limited); NCAAB: skipped (rate limited); MLB: skipped (rate limited); WNBA: skipped (rate limited); ATP: skipped (rate limited); WTA: skipped (ra); next try 2027-01-02T03:41:27Z",
+ "oddsLive": "ok: FanDuel in-play lines for 3 of 7 started games, 4 half/quarter boards (1s)",
+ "fanduel": "ok: FanDuel lines on 13 cards, 588 player stats, FanDuel-only players on 0 cards; not in the feed (11): LAC@TOR, LAR@TB, BUF@MIA, IND@CLE, MIN@NYJ, NO@ATL...",
+ "fanduelDirect": "ok: 12 games, 1047 player markets; main lines of 136 games on the league pages (13 FanDuel games in odds.json, pulled 2027-01-01T23:40:39Z; 3s)",
+ "espnXref": "ok: 13 FanDuel players added from ESPN rosters on 5 cards {'nba': 5, 'nfl': 8}; 46 stats from game logs, 0 from FanDuel's price only; 4 not on either ESPN roster",
+ "fanduelClosing": "ok: 111 closing prices updated (178 upcoming games checked); past days: FanDuel prices on 1405 of 1771 games",
+ "finals": "ok: 228 finals for the page (161 with box scores), 2 new this run, 2 ended games waiting",
  "oversUnders": "ok: 387 games on file, 0 legs graded this run, record 882-344, 55 pending",
  "errors": [],
- "requests": 1141,
- "failedRequests": 1,
- "retries": 1,
- "seconds": 50.6
+ "requests": 1129,
+ "failedRequests": 3,
+ "retries": 3,
+ "seconds": 77.0
 }
